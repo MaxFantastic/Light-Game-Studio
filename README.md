@@ -13,7 +13,7 @@
 
 ### 01 · AIMFORGE / 准星计划
 
-[![AIMFORGE 训练场](games/aimforge/docs/screenshots/06-gameplay-dark.png)](games/aimforge/README.md)
+[![AIMFORGE 训练场](https://raw.githubusercontent.com/MaxFantastic/Light-Game-Studio/main/games/aimforge/docs/screenshots/06-gameplay-dark.png)](games/aimforge/README.md)
 
 一款 Aim Lab 风格的**第一人称瞄准训练游戏**。在霓虹训练舱里完成六种短局科目，把甩枪、微调和跟枪变成可复盘的分数与段位。
 
@@ -34,7 +34,7 @@
 
 | 暗色霓虹 | 亮色日光 |
 | --- | --- |
-| ![AIMFORGE 暗色](games/aimforge/docs/screenshots/06-gameplay-dark.png) | ![AIMFORGE 亮色](games/aimforge/docs/screenshots/10-gameplay-light.png) |
+| ![AIMFORGE 暗色](https://raw.githubusercontent.com/MaxFantastic/Light-Game-Studio/main/games/aimforge/docs/screenshots/06-gameplay-dark.png) | ![AIMFORGE 亮色](games/aimforge/docs/screenshots/10-gameplay-light.png) |
 
 ---
 
