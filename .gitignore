@@ -1,0 +1,22 @@
+# Godot editor cache and imported resources
+.godot/
+aimforge/.godot/
+
+# Build outputs
+aimforge/build/
+*.pck
+*.exe
+
+# Runtime saves and verification output
+aimforge/artifacts/*
+!aimforge/artifacts/.gdignore
+aimforge/aimforge_save.cfg
+aimforge/aimforge.cfg
+*.log
+
+# Local tools / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
