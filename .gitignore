@@ -1,17 +1,17 @@
 # Godot editor cache and imported resources
 .godot/
-aimforge/.godot/
+games/*/.godot/
 
 # Build outputs
-aimforge/build/
+games/*/build/
 *.pck
 *.exe
 
 # Runtime saves and verification output
-aimforge/artifacts/*
-!aimforge/artifacts/.gdignore
-aimforge/aimforge_save.cfg
-aimforge/aimforge.cfg
+games/*/artifacts/*
+!games/*/artifacts/.gdignore
+games/*/aimforge_save.cfg
+games/*/aimforge.cfg
 *.log
 
 # Local tools / OS

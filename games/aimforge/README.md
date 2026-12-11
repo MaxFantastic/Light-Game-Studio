@@ -12,7 +12,7 @@ Godot 4.7.2 / Forward+ · Windows PC · 单机 · 零外部素材（场景、枪
 
 ## 立即开始
 
-这是一个**完全独立的 Godot 项目**，代码与资源位于当前仓库的 `aimforge/` 目录，不与其他工程共享场景、脚本或素材。
+这是一个**完全独立的 Godot 项目**，代码与资源位于当前仓库的 `games/aimforge/` 目录，不与其他工程共享场景、脚本或素材。
 
 双击项目根目录的 **`PlayAimForge.cmd`** 启动；也可以在 Godot 4.7.2 中打开 `project.godot` 后按 F5。工程默认窗口为 1280×720，可拉伸或按 F11 全屏。
 
@@ -102,7 +102,7 @@ Godot 4.7.2 / Forward+ · Windows PC · 单机 · 零外部素材（场景、枪
 powershell -ExecutionPolicy Bypass -File .\tools\verify.ps1
 ```
 
-脚本会依次执行导入、无头自测和窗口化自动截图。它默认在 `..\..\tools\godot-4.7.2\` 查找 Godot 4.7.2，也可以按你的实际安装位置修改脚本顶部的候选路径。
+脚本会依次执行导入、无头自测和窗口化自动截图。它会在项目上方的 `tools\godot-4.7.2\` 候选路径中查找 Godot 4.7.2，也可以按你的实际安装位置修改脚本顶部的候选路径。
 
 - 自测覆盖全部 6 个科目、真实射线命中、靶位补充、移动/跟枪/超时、UI 全部界面、三种灵敏度曲线、房间主题切换与持久化、设置、存档回读、段位逻辑、分层音效和核心命中精度；当前成功输出 `PASS 78/78`（随测试项增加会自动变化）。
 - 自动截图写入 `artifacts\`：`01-menu.png`、`02-menu-motionshot.png`、`03-settings.png`、`04-stats.png`、`05-countdown.png`、`06-gameplay.png`、`07-pause.png`、`08-results.png`、`09-menu-light.png`、`10-gameplay-light.png`。
@@ -118,7 +118,7 @@ godot --path . -- --autoplay
 ## 工程结构
 
 ```
-AIMFORGE/
+games/aimforge/
   PlayAimForge.cmd        # 独立启动脚本
   scenes/main.tscn        # 唯一场景，根节点挂 main.gd
   scripts/
@@ -149,3 +149,7 @@ AIMFORGE/
 这是**单机瞄准训练器**，不是完整战术射击游戏：没有移动、敌人 AI、武器管理或联网排行。目标是把 Aim Lab 的核心训练循环——选科目、短局、即时反馈、结算、PB、再练——做扎实。
 
 本项目是 Light Game Studio 下的独立 Godot 项目，目录自包含：独立 `project.godot`、独立启动脚本、独立存档目录和独立验证脚本。
+
+---
+
+[返回游戏目录](../../games/README.md) · [工作室首页](../../README.md)

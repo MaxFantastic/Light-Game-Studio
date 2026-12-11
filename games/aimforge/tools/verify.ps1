@@ -8,14 +8,18 @@ $root = Split-Path -Parent $PSScriptRoot
 $project = $root
 $artifacts = Join-Path $root 'artifacts'
 
-# Standalone project: first look for a tools\godot-4.7.2 folder two levels up,
-# then beside the project, then inside it.
+# Standalone project: first look for a tools\godot-4.7.2 folder above the
+# project (up to four levels), then beside it, then inside it.
 $consoleCandidates = @(
+    (Join-Path $root '..\..\..\..\tools\godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe'),
+    (Join-Path $root '..\..\..\tools\godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe'),
     (Join-Path $root '..\..\tools\godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe'),
     (Join-Path $root '..\tools\godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe'),
     (Join-Path $root 'tools\godot-4.7.2\Godot_v4.7.2-stable_win64_console.exe')
 )
 $windowedCandidates = @(
+    (Join-Path $root '..\..\..\..\tools\godot-4.7.2\Godot_v4.7.2-stable_win64.exe'),
+    (Join-Path $root '..\..\..\tools\godot-4.7.2\Godot_v4.7.2-stable_win64.exe'),
     (Join-Path $root '..\..\tools\godot-4.7.2\Godot_v4.7.2-stable_win64.exe'),
     (Join-Path $root '..\tools\godot-4.7.2\Godot_v4.7.2-stable_win64.exe'),
     (Join-Path $root 'tools\godot-4.7.2\Godot_v4.7.2-stable_win64.exe')
@@ -23,7 +27,7 @@ $windowedCandidates = @(
 $console = $consoleCandidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
 $windowed = $windowedCandidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
 if (-not $console -or -not $windowed) {
-    throw 'Could not find Godot 4.7.2. Put it in ..\..\tools\godot-4.7.2\ or edit the candidate paths at the top of tools\verify.ps1.'
+    throw 'Could not find Godot 4.7.2. Put it in a tools\godot-4.7.2 folder above or beside the project, or edit the candidate paths at the top of tools\verify.ps1.'
 }
 
 foreach ($path in @($project, $artifacts)) {

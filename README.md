@@ -2,67 +2,84 @@
 
 **Small games. Sharp feel.**
 
-一个独立游戏开发空间，专注小型、直接、手感优先的游戏项目。每个项目在仓库内拥有独立目录、独立工程配置和独立说明。
+一个独立游戏开发空间：每个项目独立成篇，能运行、能验证、能持续迭代。<br>
+仓库以游戏为单位组织，不把所有原型堆在一个工程里。
+
+[游戏目录](games/) · [制作手册](docs/studio-handbook.md) · [新增游戏](docs/adding-a-game.md)
 
 ---
 
-## 当前项目
+## Games
 
 ### 01 · AIMFORGE / 准星计划
 
-[![AIMFORGE 训练场](aimforge/docs/screenshots/06-gameplay.png)](aimforge/README.md)
+[![AIMFORGE 训练场](games/aimforge/docs/screenshots/06-gameplay.png)](games/aimforge/README.md)
 
 一款 Aim Lab 风格的**第一人称瞄准训练游戏**。在霓虹训练舱里完成六种短局科目，把甩枪、微调和跟枪变成可复盘的分数与段位。
 
-- **六种训练**：GRIDSHOT、MICROSHOT、FLICKSHOT、MOTIONSHOT、TRACKSHOT、REACTSHOT
-- **手感优先**：分层合成音效、命中碎片/火花/冲击光、核心命中金色反馈与镜头冲击
-- **可调设置**：三种鼠标加速度曲线、FOV、目标尺寸、准星自定义
-- **两种训练舱**：暗色霓虹 / 亮色日光
-- **技术栈**：Godot 4.7.2 / Forward+ / GDScript / 零外部素材
+| 项目 | 信息 |
+| --- | --- |
+| 类型 | FPS / 瞄准训练 |
+| 引擎 | Godot 4.7.2 · Forward+ |
+| 平台 | Windows 10 / 11 x64 |
+| 版本 | `1.0.0` |
+| 状态 | 可玩 / 持续打磨 |
+
+- 六种科目：GRIDSHOT、MICROSHOT、FLICKSHOT、MOTIONSHOT、TRACKSHOT、REACTSHOT
+- 分层合成音效、核心命中反馈、镜头冲击与连击系统
+- 暗色霓虹 / 亮色日光双训练舱
+- 三种鼠标加速度曲线、准星自定义、独立 PB 与段位
+
+[项目说明](games/aimforge/README.md) · [源码](games/aimforge/) · [启动脚本](games/aimforge/PlayAimForge.cmd)
 
 | 暗色霓虹 | 亮色日光 |
 | --- | --- |
-| ![AIMFORGE 暗色](aimforge/docs/screenshots/06-gameplay.png) | ![AIMFORGE 亮色](aimforge/docs/screenshots/10-gameplay-light.png) |
-
-[项目说明](aimforge/README.md) · [源码目录](aimforge/) · [启动脚本](aimforge/PlayAimForge.cmd)
+| ![AIMFORGE 暗色](games/aimforge/docs/screenshots/06-gameplay.png) | ![AIMFORGE 亮色](games/aimforge/docs/screenshots/10-gameplay-light.png) |
 
 ---
 
-## 仓库结构
+## 一座仓库，多个独立世界
 
 ```text
 Light-Game-Studio/
-  README.md                 # 工作室入口
-  aimforge/                 # AIMFORGE 独立项目
-    project.godot
-    scenes/
-    scripts/
-    docs/screenshots/
-    tools/
-    README.md
+├─ games/
+│  ├─ README.md              # 游戏目录
+│  └─ aimforge/              # 01 · AIMFORGE
+│     ├─ project.godot
+│     ├─ scenes/
+│     ├─ scripts/
+│     ├─ docs/screenshots/
+│     └─ tools/
+├─ docs/
+│  ├─ README.md              # 文档索引
+│  ├─ studio-handbook.md     # 目录、命名、版本与提交规范
+│  ├─ adding-a-game.md       # 新增游戏清单
+│  ├─ game-readme-template.md
+│  └─ release-checklist.md
+└─ README.md
 ```
 
-每个项目目录都可以单独用 Godot 打开，不依赖仓库中的其他项目。
+每个 `games/<name>/` 都是一个**自包含项目**：独立 `project.godot`、独立场景与脚本、独立 README、独立验证脚本。根目录只负责工作室入口和跨项目文档，不承载游戏运行逻辑。
 
-## 本地运行
+## 开发方式
 
-需要 **Godot 4.7.2**（Forward+ 渲染器）。
+- **先能跑，再变好**：每个项目至少有一条可重复的验证命令。
+- **手感优先**：输入、反馈、音效和镜头必须先于内容量。
+- **零外部素材优先**：能用程序化生成的场景、图标、音效，就不引入额外依赖。
+- **干净发布**：仓库只保留源码、文档与展示图；缓存、构建产物、存档和日志不提交。
 
-1. 克隆仓库。
-2. 用 Godot 打开 `aimforge/project.godot`，按 `F5`。
-3. 或在 Windows 下双击 `aimforge/PlayAimForge.cmd`，脚本会在项目附近或 `PATH` 中查找 Godot。
+新增项目请按 [新增游戏](docs/adding-a-game.md) 的清单执行；目录和发布规范见 [制作手册](docs/studio-handbook.md)。
 
-自动验证：
+## 技术栈
 
-```powershell
-cd aimforge
-powershell -ExecutionPolicy Bypass -File .\tools\verify.ps1
-```
+- Godot 4.7.2 / Forward+
+- GDScript
+- Windows 10 / 11 x64
 
-验证脚本会执行无头自测并生成 10 张自动截图；详细说明见 [AIMFORGE README](aimforge/README.md)。
+## 当前状态
 
-## 说明
+| 项目 | 版本 | 验证 | 下一步 |
+| --- | --- | --- | --- |
+| AIMFORGE | 1.0.0 | `PASS 78/78` | 继续打磨手感与科目 |
 
-- 游戏资产、枪械、训练舱、准星和音效均在运行时程序化生成。
-- 当前仓库以源码为主，不包含构建产物、运行存档或本地编辑器缓存。
-- AIMFORGE 是单机瞄准训练器，不含联网、敌人 AI 或战术射击玩法。
+更多项目将在完成到可玩、可验证的状态后加入 `games/`。
