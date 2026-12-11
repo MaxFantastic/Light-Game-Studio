@@ -4,7 +4,7 @@
 
 Godot 4.7.2 / Forward+ · Windows PC · 单机 · 零外部素材（场景、枪械、音效、准星全部运行时生成）。
 
-![AIMFORGE 暗色训练场](docs/screenshots/06-gameplay.png)
+![AIMFORGE 暗色训练场](docs/screenshots/06-gameplay-dark.png)
 
 | 暗色霓虹 · 主菜单 | 亮色日光 · 训练场 |
 | --- | --- |
