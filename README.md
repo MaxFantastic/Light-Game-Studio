@@ -91,6 +91,33 @@
 
 ---
 
+### 04 · BLOCKFALL / 方块坠落
+
+[![BLOCKFALL 训练场](https://raw.githubusercontent.com/MaxFantastic/Light-Game-Studio/main/games/blockfall/docs/screenshots/hero.png)](games/blockfall/README.md)
+
+一款**方块像素风第一人称射击**垂直切片。硬边体素几何配 32×32 像素贴图，走跑蹲跳滑铲探头、8 种装备的射击与弹道、栓动狙击开镜、CS:GO 式压枪与急停、近战背刺、手雷与燃烧瓶，全部在运行时由脚本生成，仓库里没有任何素材文件。
+
+| 项目 | 信息 |
+| --- | --- |
+| 类型 | FPS / 像素风射击 |
+| 引擎 | Godot 4.7.2 · Forward+ |
+| 平台 | Windows 10 / 11 x64 |
+| 版本 | `0.2.0` |
+| 状态 | 原型 / 射击循环可玩 |
+
+- 8 种装备 3 个槽位：4 把主武器、1 把副武器、3 个道具，各自独立弹匣与备弹
+- 打击感：trauma 震屏、按枪种变化的 FOV 冲击、枪口烟与抛壳
+- 三层防卡模的角色控制器，台阶自动抬升，卡进模型 0.2 秒内自己脱困
+- 60 × 100 m、10 个功能区的训练场：射击 / 移动 / 低姿 / 近身 / 狙击台 / 远距靶场 / 街区 / 垂直区 / 集装箱场
+
+[项目说明](games/blockfall/README.md) · [源码](games/blockfall/) · [启动脚本](games/blockfall/PlayBlockfall.cmd)
+
+| 轻机枪连发 | 栓动狙击开镜 |
+| --- | --- |
+| ![轻机枪](https://raw.githubusercontent.com/MaxFantastic/Light-Game-Studio/main/games/blockfall/docs/screenshots/02-lmg-fire.png) | ![狙击开镜](games/blockfall/docs/screenshots/03-sniper-scope.png) |
+
+---
+
 ## 一座仓库，多个独立世界
 
 ```text
@@ -110,11 +137,16 @@ Light-Game-Studio/
 │  │  ├─ installer/
 │  │  ├─ tests/
 │  │  └─ docs/screenshots/
-│  └─ neon-city/             # 03 · NEON CITY 2089 (Godot 4.7.2)
+│  ├─ neon-city/             # 03 · NEON CITY 2089 (Godot 4.7.2)
+│  │  ├─ project.godot
+│  │  ├─ assets/ & shaders/
+│  │  ├─ tools/
+│  │  └─ docs/screenshots/
+│  └─ blockfall/             # 04 · BLOCKFALL (Godot 4.7.2)
 │     ├─ project.godot
-│     ├─ assets/ & shaders/
-│     ├─ tools/
-│     └─ docs/screenshots/
+│     ├─ scenes/ & scripts/
+│     ├─ docs/ & screenshots/
+│     └─ tools/
 ├─ docs/
 │  ├─ README.md              # 文档索引
 │  ├─ studio-handbook.md     # 目录、命名、版本与提交规范
@@ -137,7 +169,7 @@ Light-Game-Studio/
 
 ## 技术栈
 
-- **Godot 4.7.2 / Forward+ · GDScript**（AIMFORGE、NEON CITY 2089）
+- **Godot 4.7.2 / Forward+ · GDScript**（AIMFORGE、NEON CITY 2089、BLOCKFALL）
 - **HTML / CSS / ES Modules + .NET 10 / WPF / WebView2 + Inno Setup**（BALANCE）
 - **Windows 10 / 11 x64**
 
@@ -148,5 +180,6 @@ Light-Game-Studio/
 | AIMFORGE | 1.0.0 | `PASS 78/78` | 继续打磨手感与科目 |
 | BALANCE | 1.4.9 | `19/19 逻辑 · 72/72 桌面 · 18/18 安装` | 推进后续经济自由与阶段扩展 |
 | NEON CITY 2089 | 0.1.0 | `PASS 14/14` · 巡航与截图 | 打磨交通互动与漫游路线 |
+| BLOCKFALL | 0.2.0 | `PASS 59/59` · 54 张自动截图 | 敌人 AI、关卡流程与主菜单 |
 
 更多项目将在完成到可玩、可验证的状态后加入 `games/`。

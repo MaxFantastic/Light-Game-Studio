@@ -7,6 +7,7 @@
 | 01 | [AIMFORGE / 准星计划](aimforge/README.md) | FPS 瞄准训练 | Godot 4.7.2 | `1.0.0` | 可玩 | [aimforge/](aimforge/) |
 | 02 | [BALANCE / 余额](balance/README.md) | 文字经济模拟 | HTML/JS + .NET 10 WebView2 | `1.4.9` | 可玩 | [balance/](balance/) |
 | 03 | [NEON CITY 2089 / 霓虹之城 2089](neon-city/README.md) | 3D 自由漫游 | Godot 4.7.2 | `0.1.0` | 可玩 | [neon-city/](neon-city/) |
+| 04 | [BLOCKFALL / 方块坠落](blockfall/README.md) | 像素风 FPS | Godot 4.7.2 | `0.2.0` | 原型 | [blockfall/](blockfall/) |
 
 ## 约定
 
