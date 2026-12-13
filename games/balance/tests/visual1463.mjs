@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const html=fs.readFileSync('index.html','utf8');
+const css=fs.readFileSync('css/visual1463.css','utf8');
+const offline='artifacts/browser-compatibility/BALANCE_v1.4.9_Standalone.html';
+assert.equal(JSON.parse(fs.readFileSync('package.json')).version,'1.4.9');
+assert(html.includes('css/visual1463.css'));
+for (const phase of ['day','dawn','dusk','night']) assert(css.includes('body[data-theme="'+phase+'"]'),phase+' theme missing');
+assert(css.includes('--text:#18222e'),'foreground text contrast variables must remain dark in each phase');
+assert(css.includes('body:not(.wallpaper-enabled)::before'),'scene should not override custom wallpapers');
+assert(css.includes('body:not(.wallpaper-enabled)::after'),'night overlay missing');
+assert(css.includes('background:var(--balance-wallpaper) center/cover no-repeat!important'),'custom wallpaper image layer missing');
+assert(css.includes('opacity:var(--wallpaper-image-opacity,.55)!important'),'custom wallpaper opacity control missing');
+assert(css.includes('opacity:var(--wallpaper-cover-alpha,.4)!important'),'custom wallpaper tint control missing');
+assert(css.includes('.pause-btn-label'), 'primary pause button text contrast missing');
+assert(fs.existsSync(offline));
+assert(fs.readFileSync(offline,'utf8').includes('visual system'));
+console.log('PASS v1.4.9 four-phase contrast, isolated ambient layers, wallpaper preservation, offline build');

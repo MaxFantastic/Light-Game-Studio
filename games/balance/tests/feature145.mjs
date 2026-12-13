@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const r=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const html=r('index.html'),css=r('css/refinement145.css'),wallpaper=r('js/ui/wallpaper.js'),main=r('js/main.js');
+assert(html.includes('v1.4.9') && r('package.json').includes('1.4.9'),'release identity');
+assert(html.includes('id="boardWorkspace"'),'right pane must exist');
+assert(css.includes('grid-template-columns:205px minmax(0,1fr)') && css.includes('flex-direction:column'),'vertical sub-tabs');
+assert(css.includes('Microsoft YaHei UI') && css.includes('font-size:15px'),'new font family and larger text');
+assert(html.includes('id="wallpaperVisibility"') && html.includes('id="wallpaperFrost"'),'appearance sliders');
+assert(html.includes('id="wallpaperDrop"') && html.includes('id="wallpaperFullscreen"'),'file dialog alternatives');
+assert(wallpaper.includes('clipboardData') && wallpaper.includes('dataTransfer'),'paste and drop');
+assert(wallpaper.includes('restoringFullscreen') && wallpaper.includes('requestFullscreen()'),'fullscreen restoration');
+assert(main.includes("el('pauseWallpaper').addEventListener('click',()=>setMenu(false))"),'main menu must close when opening wallpaper');
+assert(r('tests/fixtures/legacy-launchers/START_BALANCE_FULLSCREEN.vbs').includes('v1.4.8_Standalone.html'));
+assert(r('scripts/server.mjs').includes('X-Balance-Version\':\'1.4.9'));
+assert(r('scripts/serve.py').includes('X-Balance-Version\', \'1.4.9'));
+assert(!r('artifacts/browser-compatibility/BALANCE_v1.4.9_Standalone.html').includes('js/main.js"></script>'),'standalone must be bundled');
+console.log('PASS v1.4.5: modal handoff, wallpaper controls, drag/paste, full-screen recovery, vertical tabs, typography, launch versions');

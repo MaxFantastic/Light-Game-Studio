@@ -1,0 +1,157 @@
+body[data-theme="day"]{
+    --daylight:1;
+    --bg:#f0eee8; --panel:#faf9f6; --panel2:#f4f2ed;
+    --card-bg:#fbfaf7;--surface:#f5f3ee;--surface-hover:#ecebe5;
+    --surface-deep:#f6f5f0;--line:#d8d8d5;--strong-line:#c8cbd0;
+    --text:#272e36;--muted:#687481;--soft:#4b5663;
+    --scene-text:#3a4149;--quote-text:#59636c;--log-text:#49545e;
+    --event-bg:#faf9f6;--event-text:#4d5660;--bar-bg:#dedfdc;
+    --shadow:0 16px 55px rgba(61,70,82,.10);
+    --good:#357648;--danger:#a84242;--warn:#986d30;
+  }
+  body[data-theme="dawn"]{
+    --daylight:.79;
+    --bg:#e0e0de; --panel:#f1f2f2; --panel2:#edf0f0;
+    --card-bg:#eff0f0;--surface:#e8e9e9;--surface-hover:#dfe3e5;
+    --surface-deep:#e5e7e7;--line:#cad0d4;--strong-line:#b9c2c9;
+    --text:#2b3642;--muted:#657381;--soft:#536171;
+    --scene-text:#3d4854;--quote-text:#566574;--log-text:#566270;
+    --event-bg:#f1f2f2;--event-text:#4d5b67;--bar-bg:#d1d8da;
+    --shadow:0 16px 55px rgba(55,67,81,.14);
+    --good:#397e54;--danger:#ae4a4a;--warn:#926a31;
+  }
+  body[data-theme="dusk"]{
+    --daylight:.22;
+    --bg:#252330; --panel:#282631; --panel2:#272732;
+    --card-bg:#292732;--surface:#24232d;--surface-hover:#33313d;
+    --surface-deep:#252430;--line:#42404c;--strong-line:#53515f;
+    --text:#f2e9e8;--muted:#b4aab3;--soft:#ded0d3;
+    --scene-text:#e7dfe1;--quote-text:#cfc2c8;--log-text:#d4c9cf;
+    --event-bg:#292733;--event-text:#e1d7dc;--bar-bg:#494351;
+    --shadow:0 17px 60px rgba(0,0,0,.25);
+  }
+  .shell{position:relative;z-index:1}
+  .card{
+    background:var(--card-bg);
+    transition:background-color 1.3s ease,border-color 1.3s ease,box-shadow 1.3s ease,color 1.3s ease;
+  }
+  .action,.mini-btn,.small-action,.tab,.list-item,.money-box,.objective,
+  .event-card,.toast,.badge,.nav,.bar,.objective .progress{
+    transition:background-color 1.2s ease,border-color 1.2s ease,color 1.2s ease;
+  }
+  .mini-btn{background:var(--surface-deep)}
+  .mini-btn:hover{border-color:var(--strong-line)}
+  .action,.list-item{background:var(--surface)}
+  .action:hover:not(:disabled){background:var(--surface-hover);border-color:var(--strong-line);transform:translateY(-2px)}
+  .action:focus-visible,.small-action:focus-visible,.tab:focus-visible,.mini-btn:focus-visible{
+    outline:2px solid #85a5c8;outline-offset:2px;
+  }
+  .nav{background:var(--surface-deep)}
+  .tab:hover{background:var(--surface-hover)}
+  .tab.active{background:var(--surface-hover);border-color:var(--strong-line)}
+  .bar,.objective .progress{background:var(--bar-bg)}
+  .money-box{background:var(--surface-deep);border-color:var(--line)}
+  .info-row{border-bottom-color:var(--line)}
+  .objective{background:var(--surface-deep);border-color:var(--strong-line)}
+  .objective p,.scene p,.event-card p{color:var(--scene-text)}
+  .scene .quote{border-left-color:var(--strong-line);color:var(--quote-text)}
+  .log-entry{border-color:var(--line)}
+  .log-entry .text{color:var(--log-text)}
+  .badge{background:var(--surface);border-color:var(--strong-line)}
+  .small-action{background:var(--surface-hover);border-color:var(--strong-line);color:var(--text)}
+  .small-action:hover:not(:disabled){background:var(--surface-deep);border-color:var(--soft)}
+  .event-card{background:var(--event-bg);border-color:var(--strong-line)}
+  .event-card p{color:var(--event-text)}
+  .toast{background:var(--card-bg);border-color:var(--strong-line);color:var(--text)}
+  .ending p{color:var(--scene-text)}
+  .theme-cue{display:flex;gap:7px;align-items:center;justify-content:flex-end;margin-top:5px;
+    font-size:12px;color:var(--muted)}
+  .theme-dot{width:6px;height:6px;border-radius:50%;background:#e3bc7a;box-shadow:0 0 11px #d8a96d70}
+  body[data-theme="night"] .theme-dot{background:#a3b7d7;box-shadow:0 0 11px #a3b7d770}
+  body[data-theme="dusk"] .theme-dot{background:#e0aa8e;box-shadow:0 0 11px #e0aa8e70}
+  body[data-theme="dawn"] .theme-dot{background:#dfb27c;box-shadow:0 0 11px #dfb27c70}
+
+  /* 文字色与卡片底色同步过渡，避免黄昏切换时短暂出现浅底浅字。 */
+  .brand h1,.brand .subtitle,.brand .eyebrow,.section-title,
+  .stat-row .label,.stat-row .value,.money-box .label,.money-box .amount,
+  .info-list,.info-row span,.objective p,.scene p,.scene .quote,
+  .log-entry .meta,.log-entry .text,.dayline,.location,.clock .time,.theme-cue,
+  .action strong,.action small,.action .cost,.list-item h3,.list-item .desc,
+  .list-item .price,.food-expiry,.food-tag,.event-card h2,.event-card p,
+  .event-card .kicker,.badge,.effect-stat,.effect-stat .effect-label,
+  .preview-title,.inventory-summary{
+    transition:color 1.25s ease;
+  }
+  /* 页签的点选反馈比昼夜主题转换更快。 */
+  .tab{transition:background-color .18s ease,border-color .18s ease,color .9s ease}
+
+  /* 仓库 / 物品明细 */
+  .inventory-quick{cursor:pointer;width:100%;margin-top:13px;padding:11px 12px;
+    border:1px solid var(--strong-line);background:var(--surface);border-radius:10px;
+    color:var(--text);display:flex;align-items:center;justify-content:space-between;text-align:left}
+  .inventory-quick:hover{background:var(--surface-hover)}
+  .inventory-quick small{color:var(--muted);font-size:11px}
+  .food-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+  .food-tag{font-size:11px;border:1px solid var(--line);border-radius:999px;
+    background:var(--surface-deep);padding:5px 9px;color:var(--soft);font-variant-numeric:tabular-nums}
+  .food-tag.plus{color:var(--good);border-color:color-mix(in srgb,var(--good) 45%,transparent)}
+  .food-tag.minus{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 45%,transparent)}
+  .food-tag.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 50%,transparent)}
+  .food-tag.danger{color:var(--danger)}
+  .inventory-summary{color:var(--muted);font-size:12px;line-height:1.7}
+  .inventory-line{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:12px}
+  .inventory-line strong{color:var(--text);font-size:14px}
+  .preview-panel{grid-column:1/-1;border:1px solid var(--strong-line);background:var(--surface-deep);
+    border-radius:13px;padding:16px;margin-bottom:4px}
+  .preview-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .preview-title strong{font-size:14px}
+  .effect-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+  .effect-stat{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:12px}
+  .effect-stat .effect-label{font-size:11px;color:var(--muted);margin-bottom:7px}
+  .effect-stat .effect-value{font-size:19px;font-weight:650;font-variant-numeric:tabular-nums}
+  .effect-stat .effect-delta{font-size:12px;margin-left:7px;color:var(--good)}
+  .effect-stat .effect-delta.minus{color:var(--danger)}
+  .food-item.selected{border-color:var(--soft);background:var(--surface-hover)}
+  .food-expiry{font-size:12px;margin-top:5px;color:var(--muted)}
+  .food-expiry.soon{color:var(--warn)}
+  .food-expiry.expired{color:var(--danger)}
+  .warehouse-empty{grid-column:1/-1;border:1px dashed var(--strong-line);border-radius:12px;
+    text-align:center;padding:29px 16px;color:var(--muted);font-size:13px;line-height:1.8}
+  @media(max-width:600px){
+    .effect-grid{grid-template-columns:1fr}
+    .theme-cue{font-size:11px}
+  }
+  /* v1.2.0 · 职业身体损耗与工作机会 */
+  .impact-strip{display:flex;gap:6px;flex-wrap:wrap;margin:11px 0 2px;align-items:center}
+  .impact{display:inline-flex;gap:4px;align-items:center;font-variant-numeric:tabular-nums;
+    padding:5px 8px;border-radius:6px;background:var(--surface-deep);border:1px solid var(--line);
+    color:var(--soft);font-size:11px;white-space:nowrap}
+  .impact.negative{color:var(--danger)}
+  .impact.positive{color:var(--good)}
+  .impact.money{color:var(--good)}
+  .career-meta{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.7}
+  .career-filter{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+  .job-caption{color:var(--muted);font-size:12px;margin-bottom:4px;line-height:1.65}
+  .job-detail{grid-column:1/-1;padding:14px 15px;background:var(--surface-deep);
+     border:1px solid var(--strong-line);border-radius:12px;line-height:1.8;color:var(--soft);font-size:12px}
+  .job-detail strong{color:var(--text)}
+  .job-detail .impact-strip{margin-top:9px}
+  .panel-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .panel-heading h3{font-size:14px;margin:0}
+  .panel-heading small{color:var(--muted)}
+  @media(prefers-reduced-motion:reduce){
+    body,body::after,.card,.mini-btn,.tab,.action,.list-item,.nav{transition:none!important}
+  }
+
+
+  /* v1.2.3 · 真实购买力 / 分段经济信息 */
+  .money-sub{color:var(--muted);font-size:11px;line-height:1.6;margin-top:8px;font-variant-numeric:tabular-nums}
+  .economy-ticker{border:1px solid var(--line);background:var(--surface-deep);border-radius:12px;padding:12px 13px;margin:-7px 0 18px;display:grid;gap:8px}
+  .economy-ticker>div{display:flex;gap:14px;align-items:center;justify-content:space-between;font-size:11px}
+  .economy-ticker span{color:var(--muted)}
+  .economy-ticker strong{color:var(--soft);font-weight:600;font-variant-numeric:tabular-nums}
+  .economy-ticker strong.negative{color:var(--danger)}
+  .inflation-note{border:1px solid var(--line);background:var(--surface-deep);padding:12px 13px;border-radius:10px;margin-top:15px;font-size:12px;line-height:1.7;color:var(--soft)}
+  .credit{text-align:center;margin:20px auto 5px;padding:0 15px;font-size:14px;line-height:1.8;letter-spacing:.025em;color:var(--muted);position:relative;z-index:1}
+  .credit strong{font-size:18px;font-weight:650;color:var(--soft);letter-spacing:.045em}
+  /* 启动画面：纯 CSS 轻量动效，离线可用 */

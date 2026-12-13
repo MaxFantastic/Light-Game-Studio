@@ -1,0 +1,42 @@
+/** v1.4.3 source integrity. No third-party dependencies or network calls. */
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const read=(p)=>fs.readFileSync(path.join(root,p),'utf8');
+const html=read('index.html');
+const necessaryIds=['musicBoxBtn','musicQuickBtn','musicAudio','introStart','stageOverlay','stageContinue','missionQuick','newsUnread','tasksUnclaimed','primaryNav','boardBreadcrumb','supplyInfo','pauseMenuBtn','pauseOverlay','musicFloat'];
+for(const id of necessaryIds)assert(html.includes(`id="${id}"`),`HTML missing ${id}`);
+for(const file of ['css/base.css','css/themes.css','css/intro.css','css/music.css','css/progression.css','css/stage2.css','css/console142.css','css/housing-confirm.css','js/ui/housing-confirm.js','js/main.js'])assert(fs.existsSync(path.join(root,file)),`Missing ${file}`);
+const {NEWS}=await import('../js/data/news.js');
+const {OBJECTIVES}=await import('../js/data/objectives.js');
+assert.equal(NEWS.length,32);
+assert.equal(new Set(NEWS.map(n=>n.id)).size,NEWS.length,'news ID unique');
+assert(NEWS.every(n=>n.title && n.excerpt && n.body && n.source),'news article complete');
+assert.equal(OBJECTIVES.survival.length,3);
+assert.equal(OBJECTIVES.preparation.length,3);
+assert.equal(new Set([...OBJECTIVES.survival,...OBJECTIVES.preparation].map(t=>t.id)).size,6,'task ids unique');
+const {SONGS}=await import('../js/data/tracks.js');
+assert.equal(SONGS.length,1,'only Lullaby bundled');
+assert.deepEqual(fs.readdirSync(path.join(root,'assets/music')).filter(x=>x.endsWith('.mp3')),["Lullaby - Enzalla.mp3"], 'three retired tracks must not be bundled');
+for(const song of SONGS){
+ const url=new URL(song.src,pathToFileURL(path.join(root,'index.html')));
+ assert(fs.existsSync(url),'Missing mp3 file: '+url.href);
+ assert(fs.statSync(url).size>1024*1024,'MP3 suspiciously small: '+url.href);
+}
+const standalone=read('artifacts/browser-compatibility/BALANCE_v1.4.9_Standalone.html');
+assert(standalone.includes('v1.4.9') && standalone.includes('newsUnread') && standalone.includes('pauseOverlay'),'standalone missing current features');
+assert(standalone.includes('function(require,module,exports)'), 'standalone missing bundled JS');
+assert(standalone.includes('data:audio/mpeg;base64,'), 'standalone must embed actual MP3 music');
+assert.equal(fs.readdirSync(path.join(root,'release')).filter(x=>x.endsWith('.html')).length,0,'browser HTML must not be a desktop release');
+const bat=fs.readFileSync(path.join(root,'tests/fixtures/legacy-launchers/START_BALANCE_WINDOWS.bat'));
+assert(bat.includes(Buffer.from('BALANCE_v1.4.8_Standalone.html')), 'fallback version must match current version');
+const vbs=read('tests/fixtures/legacy-launchers/START_BALANCE_FULLSCREEN.vbs');
+assert(vbs.includes('--app=') && vbs.includes('BALANCE_v1.4.8_Standalone.html'),'no-console launcher missing');
+assert(!bat.includes(0),'BAT must be ASCII');
+assert(!bat.includes(10) || bat.indexOf(Buffer.from('\r\n'))>=0,'BAT Windows line endings');
+assert(bat.every(c=>c<=127),'BAT must use ASCII only');
+assert.deepEqual(fs.readdirSync(root).filter(f=>/\.(vbs|bat|sh)$/i.test(f)),[],'retired launchers must stay outside the project root');
+assert.deepEqual(fs.readdirSync(path.join(root,'release/BALANCE_WebView_Preview'),{recursive:true}).filter(f=>/\.(vbs|bat|cmd|sh)$/i.test(f)),[],'desktop payload must launch through BALANCE.exe');
+console.log('PASS: UI files, unique IDs, 32 news, 6 tasks, 1 bundled MP3, archived launcher format and desktop-only delivery');

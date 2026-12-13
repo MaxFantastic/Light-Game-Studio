@@ -1,0 +1,23 @@
+/* v1.4.3.1: immersive in-page housing confirmation (fullscreen-safe). */
+.housing-confirm-overlay{display:none;position:fixed;inset:0;z-index:260;align-items:center;justify-content:center;padding:16px}
+.housing-confirm-overlay.open{display:flex}
+.housing-confirm-shade{position:absolute;inset:0;background:rgba(8,11,18,.76);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.housing-confirm-panel{position:relative;width:min(540px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;color:#f4f2ef;background:linear-gradient(135deg,rgba(38,45,57,.98),rgba(18,22,31,.98));border:1px solid rgba(235,241,250,.24);border-radius:20px;box-shadow:0 30px 100px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.1);padding:clamp(20px,4vw,35px);animation:pauseAppear .22s ease both}
+.housing-confirm-kicker{font-size:10px;letter-spacing:.17em;color:#aeb9ca}
+.housing-confirm-panel h2{font-size:clamp(21px,4vw,29px);margin:15px 0 7px;letter-spacing:-.03em}
+.housing-confirm-subtitle{font-size:13px;color:#b6bfca;margin:0 0 21px}
+.housing-confirm-ledger{border:1px solid rgba(229,239,255,.15);background:rgba(3,8,15,.24);border-radius:13px;padding:6px 15px}
+.housing-confirm-ledger>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(230,238,255,.10);font-size:13px}
+.housing-confirm-ledger>div:last-child{border-bottom:0}
+.housing-confirm-ledger span{color:#aeb8c6}
+.housing-confirm-ledger strong{color:#f6f4f0;text-align:right;font-variant-numeric:tabular-nums}
+.housing-confirm-ledger .housing-confirm-balance{background:rgba(255,255,255,.035);margin:0 -15px;padding-left:15px;padding-right:15px}
+.housing-confirm-balance strong{font-size:19px}
+.housing-confirm-note{line-height:1.7;color:#bfc4cb;font-size:12px;margin:16px 0 21px}
+.housing-confirm-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.housing-confirm-buttons button{min-height:47px;background:#2c3440;border:1px solid #566171;color:#f2f3f5;border-radius:11px;cursor:pointer;padding:11px 13px}
+.housing-confirm-buttons #housingConfirmAccept{background:#e9ebec;border-color:#edf0f2;color:#151920;font-weight:700}
+.housing-confirm-buttons button:hover{filter:brightness(1.11)}
+.housing-confirm-buttons button:focus-visible{outline:2px solid #abcaf5;outline-offset:3px}
+@media(max-width:480px){.housing-confirm-ledger>div{font-size:12px}.housing-confirm-buttons{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.housing-confirm-panel{animation:none}}

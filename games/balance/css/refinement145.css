@@ -1,0 +1,147 @@
+/* BALANCE v1.4.5: accessible workstation navigation and robust appearance controls. */
+:root { font-family: "Microsoft YaHei UI", "微软雅黑 UI", "Microsoft YaHei", "微软雅黑", "Segoe UI", sans-serif; }
+html,body,button,input,select,textarea{font-family:"Microsoft YaHei UI","微软雅黑 UI","Microsoft YaHei","微软雅黑","Segoe UI",sans-serif!important}
+body{font-size:15px}
+.brand .subtitle,.dayline,.micro-line,.status-pill .stat-row,.secondary-stats,.board-breadcrumb{font-size:13px}
+.brand .eyebrow,.overview-kicker{font-size:12px}
+.scene p,.event-card p,.journal-page-log,.list-item .desc{font-size:15px;line-height:1.85}
+.action strong,.small-action,.list-item h3{font-size:15px}
+.action small,.action .cost,.property-card p,.commerce-item p,.personal-help{font-size:13px}
+.primary-tab{font-size:16px}
+.primary-tab small{font-size:10px}
+.credit{font-size:15px}
+
+/* Large categories remain top tabs; each category has a persistent vertical left rail. */
+.primary-nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+.game-board{display:grid;grid-template-columns:205px minmax(0,1fr);align-items:stretch;overflow:hidden;min-height:590px}
+.board-toolbar{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:18px;align-items:stretch;
+  border-bottom:0;border-right:1px solid var(--line);padding:28px 12px 22px 14px;min-height:590px;
+  background:color-mix(in srgb,var(--surface-deep) 55%,transparent)}
+.board-breadcrumb{white-space:normal;padding:0 10px 12px;border-bottom:1px solid var(--line);line-height:1.7;letter-spacing:.03em}
+.sub-nav{display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:6px;padding:0;margin:0;overflow:visible;min-width:0}
+.sub-tab{display:block;width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;
+  border:1px solid transparent;border-radius:12px;padding:14px 13px;font-size:14px;font-weight:550;line-height:1.45;
+  transition:color .23s,background-color .25s,border-color .25s,transform .25s cubic-bezier(.19,1,.22,1),box-shadow .25s}
+.sub-tab:hover{transform:translateX(3px);background:color-mix(in srgb,var(--surface-hover) 75%,transparent)}
+.sub-tab.active{border:1px solid var(--strong-line);border-left:3px solid var(--text);
+  border-bottom-color:var(--strong-line);background:color-mix(in srgb,var(--surface) 90%,transparent);
+  padding-left:11px;box-shadow:0 7px 18px rgba(0,0,0,.07),inset 0 1px rgba(255,255,255,.07)}
+.board-notifications{margin: auto 2px 0;display:flex;flex-direction:column;white-space:normal;font-size:11px;padding:0 8px 4px;line-height:1.8}
+.board-workspace{grid-column:2;grid-row:1;min-width:0;will-change:opacity,transform}
+.board-workspace.view-enter{animation:balanceViewEnter .4s cubic-bezier(.2,.72,.22,1) both}
+@keyframes balanceViewEnter {from{opacity:.25;transform:translate3d(0,10px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.primary-tab{transition:background .3s,color .3s,border-color .3s,transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.primary-tab.active{box-shadow:inset 0 2px rgba(255,255,255,.1),0 -7px 24px rgba(0,0,0,.08)}
+
+/* Wallpaper controls. Solid mode keeps its native theme unchanged. */
+.wallpaper-overlay{z-index:270;overflow-y:auto;align-items:center}
+.wallpaper-overlay.open{display:grid}
+.wallpaper-panel{width:min(600px,100%);max-height:min(92vh,840px);overflow-y:auto;overscroll-behavior:contain}
+.wallpaper-panel p{font-size:14px}
+.wallpaper-actions button,.wallpaper-footer button{font-size:14px}
+.wallpaper-drop{border:1px dashed var(--strong-line);border-radius:14px;padding:20px 16px;
+  background:color-mix(in srgb,var(--surface) 60%,transparent);display:flex;flex-direction:column;
+  align-items:center;gap:8px;text-align:center;line-height:1.5;transition:background-color .22s,border-color .22s,transform .22s}
+.wallpaper-drop .wallpaper-drop-icon{font-size:33px;color:var(--soft)}
+.wallpaper-drop strong{font-size:15px}
+.wallpaper-drop span,.wallpaper-drop small{font-size:12px;color:var(--muted)}
+.wallpaper-drop.drag-over{border-color:var(--good);background:color-mix(in srgb,var(--good) 15%,var(--surface));transform:scale(1.005)}
+.wallpaper-drop:focus-visible{outline:2px solid var(--soft);outline-offset:3px}
+.wallpaper-sliders{display:grid;gap:10px;margin:18px 0}
+.wallpaper-sliders label{display:flex;align-items:center;justify-content:space-between;color:var(--text);font-size:14px;font-weight:580}
+.wallpaper-sliders output{color:var(--soft);font-variant-numeric:tabular-nums}
+.wallpaper-sliders input{width:100%;accent-color:var(--soft);cursor:pointer;height:24px;margin:0}
+.wallpaper-small-note{color:var(--muted);font-size:12px!important;line-height:1.75}
+.wallpaper-footer{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:13px}
+.wallpaper-footer button[hidden]{display:none}
+.wallpaper-footer #wallpaperFullscreen{border-color:var(--good)}
+body.wallpaper-enabled::before{background:var(--balance-wallpaper) center/cover no-repeat!important;
+  opacity:var(--wallpaper-image-opacity,.55)!important;transition:opacity .33s ease!important}
+body.wallpaper-enabled{--wallpaper-tint:rgb(10,13,20)}
+body.wallpaper-enabled[data-theme=day],body.wallpaper-enabled[data-theme=dawn]{--wallpaper-tint:rgb(236,240,241)}
+body.wallpaper-enabled::after{background:var(--wallpaper-tint)!important;
+  opacity:var(--wallpaper-cover-alpha,.4)!important;transition:opacity .33s ease,background-color 1.3s ease!important}
+body.wallpaper-enabled .overview.card,body.wallpaper-enabled .game-board.card,
+body.wallpaper-enabled .primary-nav,body.wallpaper-enabled .secondary-stats{
+  background:color-mix(in srgb,var(--card-bg) var(--wallpaper-panel-opacity,92%),transparent)!important;
+  backdrop-filter:blur(var(--wallpaper-frost-blur,28px)) saturate(140%)!important;
+  -webkit-backdrop-filter:blur(var(--wallpaper-frost-blur,28px)) saturate(140%)!important}
+body.wallpaper-enabled .board-toolbar{background:color-mix(in srgb,var(--surface-deep) var(--wallpaper-panel-opacity,92%),transparent)}
+body.wallpaper-enabled .sub-tab.active{background:color-mix(in srgb,var(--surface) 92%,transparent)}
+
+@media(max-width:850px){
+  .game-board{grid-template-columns:155px minmax(0,1fr)}
+  .board-toolbar{padding:20px 9px;min-height:540px}
+  .sub-tab{padding:12px 10px;font-size:13px}
+  .sub-tab.active{padding-left:8px}
+  .hero-state{padding:21px 19px 13px}
+  .scene{padding:9px 19px 16px}
+  .actions{padding:6px 19px 21px}
+}
+@media(max-width:600px){
+  .primary-nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .game-board{grid-template-columns:108px minmax(0,1fr)}
+  .board-toolbar{padding:14px 7px;min-height:530px;display:flex;border-right:1px solid var(--line)}
+  .board-breadcrumb{padding:0 5px 10px;font-size:11px}
+  .sub-nav{overflow:visible;flex-direction:column;flex-wrap:nowrap;margin:0;padding:0;gap:6px}
+  .sub-tab{flex-shrink:1;white-space:normal;width:100%;text-align:left;line-height:1.45;padding:11px 7px;font-size:12px;border-bottom:1px solid transparent}
+  .sub-tab.active{padding-left:5px;border-bottom-color:var(--strong-line)}
+  .board-notifications{font-size:10px;padding:0 3px;display:flex}
+  .hero-state{padding:17px 10px 11px;gap:7px;flex-wrap:wrap}
+  .hero-state .location{font-size:clamp(21px,5vw,29px)}
+  .clock .time{font-size:20px}
+  .scene{padding:8px 10px 12px}
+  .scene p{font-size:14px}
+  .actions{padding:6px 9px 18px}
+  .action{padding:13px 11px}
+  .action strong{font-size:14px}
+  .actions .panel-list,.commerce-grid{grid-template-columns:1fr}
+  .wallpaper-panel{padding:16px;max-height:92vh}
+}
+@media(prefers-reduced-motion:reduce){
+  .board-workspace.view-enter{animation:none}
+  .primary-tab,.sub-tab,.wallpaper-drop{transition:none!important}
+}
+
+
+/* v1.4.5.1 · rounded tab polish, aligned pause menu, recent log ticker */
+.primary-nav{
+  position:relative;
+  gap:6px;
+  padding:6px 6px 0;
+  border-radius:20px 20px 0 0;
+  overflow:hidden;
+  isolation:isolate;
+}
+.primary-nav::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:20px 20px 0 0;
+  border:1px solid color-mix(in srgb,var(--strong-line) 48%,transparent);
+  pointer-events:none;
+}
+.primary-tab{overflow:hidden;isolation:isolate;min-height:72px;border-radius:16px 16px 0 0;}
+.primary-tab.active{box-shadow:inset 0 1px rgba(255,255,255,.12),0 -10px 28px rgba(0,0,0,.08),0 10px 24px rgba(0,0,0,.04);}
+.overview{border-radius:0 0 18px 18px}
+.game-board{border-radius:18px}
+.pause-buttons button{display:grid;grid-template-columns:24px 1fr;align-items:center;gap:12px;padding:16px 18px;}
+.pause-btn-icon{width:24px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;line-height:1;}
+.pause-btn-label{display:block;text-align:left;line-height:1.25;letter-spacing:.01em;}
+.pause-primary .pause-btn-icon,.pause-primary .pause-btn-label{font-weight:700}
+.log-ticker{position:fixed;top:118px;right:18px;z-index:120;width:min(318px,24vw);min-width:260px;display:grid;gap:10px;padding:12px 12px 14px;border-radius:16px;border:1px solid color-mix(in srgb,var(--strong-line) 55%,transparent);background:color-mix(in srgb,var(--card-bg) 86%,transparent);color:var(--text);backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%);box-shadow:0 16px 40px rgba(6,12,28,.18), inset 0 1px rgba(255,255,255,.08);cursor:pointer;text-align:left;transition:transform .24s cubic-bezier(.2,.8,.2,1), border-color .24s, box-shadow .24s, background-color .24s;}
+.log-ticker:hover{transform:translateY(-2px);border-color:var(--soft);box-shadow:0 20px 52px rgba(6,12,28,.24), inset 0 1px rgba(255,255,255,.09)}
+.log-ticker:focus-visible{outline:2px solid var(--soft);outline-offset:3px}
+.log-ticker-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.log-ticker-head span{font-size:14px;font-weight:700;letter-spacing:.03em}
+.log-ticker-head small{font-size:10px;color:var(--muted);letter-spacing:.18em}
+.log-ticker-list{display:grid;gap:7px}
+.log-ticker-item{display:grid;gap:4px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--surface) 80%,transparent);border:1px solid color-mix(in srgb,var(--line) 85%,transparent);}
+.log-ticker-item.newest{border-color:color-mix(in srgb,var(--soft) 55%,var(--line));background:color-mix(in srgb,var(--surface-hover) 82%,transparent)}
+.log-ticker-meta{font-size:10px;color:var(--muted);letter-spacing:.08em}
+.log-ticker-text{font-size:12px;line-height:1.55;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.log-ticker-empty{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--surface) 72%,transparent);font-size:12px;color:var(--muted)}
+body.menu-open .log-ticker,body.wallpaper-open .log-ticker,body.is-intro .log-ticker{opacity:0;pointer-events:none;transform:translateY(-6px)}
+@media (max-width: 1180px){.log-ticker{width:300px;min-width:0;right:12px;top:110px}}
+@media (max-width: 920px){.log-ticker{position:static;width:100%;min-width:0;margin:12px 0 0}}
+@media(max-width:720px){.primary-nav{gap:4px;padding:4px 4px 0;border-radius:16px 16px 0 0}.primary-tab{min-height:58px;border-radius:14px 14px 0 0}.pause-buttons button{grid-template-columns:22px 1fr;padding:14px 15px;gap:10px}}

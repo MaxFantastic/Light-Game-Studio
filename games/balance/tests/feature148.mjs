@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import {gzipSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
+import './smoke.mjs';
+import {defaultState,createSaveSnapshot} from '../js/core/state.js';
+import {JOBS} from '../js/data/catalog.js';
+import {encodeBal,decodeBal,validateProgress,MAX_BAL_BYTES} from '../js/core/bal-file.js';
+
+const snapshot={...defaultState(),day:31,cash:123456.5,progressPhase:'stage2',employed:true,job:JOBS[0],savedQueue:[{kind:'offer',jobId:'clerk',source:'招聘网站'}]};
+const bytes=await encodeBal(snapshot),result=await decodeBal(bytes);
+const {sound,...expected}=snapshot;
+assert.deepEqual(result.progress,expected);assert.equal(result.gameVersion,'1.4.9');
+assert(!new TextDecoder().decode(bytes).includes('123456.5'),'not a plain-text JSON file');
+assert(!('sound' in result.progress),'local preferences stay independent');
+assert.deepEqual(createSaveSnapshot(snapshot,[{saveRef:{kind:'offer',jobId:'clerk'}},{label:'not persistable'}]).savedQueue,[{kind:'offer',jobId:'clerk'}]);
+const damaged=bytes.slice();damaged[damaged.length-1]^=1;await assert.rejects(()=>decodeBal(damaged),/校验失败/);
+await assert.rejects(()=>decodeBal(new TextEncoder().encode(JSON.stringify(snapshot))),/不是 BALANCE/);
+await assert.rejects(()=>decodeBal(bytes.subarray(0,30)),/大小无效/);
+await assert.rejects(()=>decodeBal(bytes.subarray(0,bytes.length-1)),/校验失败/);
+const future=bytes.slice();new DataView(future.buffer).setUint16(8,99);await assert.rejects(()=>decodeBal(future),/版本不受支持/);
+const wrongMagic=bytes.slice();wrongMagic[0]=0;await assert.rejects(()=>decodeBal(wrongMagic),/不是 BALANCE/);
+await assert.rejects(()=>decodeBal(new Uint8Array(MAX_BAL_BYTES+1)),/大小无效/);
+function wrapped(envelope,declared){
+  const plain=Buffer.from(JSON.stringify(envelope)),compressed=gzipSync(plain),header=Buffer.from(bytes.subarray(0,16));
+  header.writeUInt32BE(declared??plain.length,12);
+  return Buffer.concat([header,createHash('sha256').update(header).update(compressed).digest(),compressed]);
+}
+await assert.rejects(()=>decodeBal(wrapped({...result,game:'OtherGame'})),/标识无效/);
+await assert.rejects(()=>decodeBal(wrapped(result,8)),/解包大小/);
+await assert.rejects(()=>decodeBal(wrapped(result,MAX_BAL_BYTES+1)),/声明大小/);
+await assert.rejects(()=>decodeBal(wrapped({...result,progress:{...expected,inventory:'invalid'}})),/列表格式/);
+await assert.rejects(()=>decodeBal(wrapped({...result,progress:{...expected,logs:[null]}})),/生存记录/);
+await assert.rejects(()=>decodeBal(wrapped({...result,progress:{...expected,day:-1}})),/日期无效/);
+await assert.rejects(()=>decodeBal(wrapped({...result,progress:{...expected,job:{id:'clerk',desc:'<img onerror=alert(1)>'}}})),/文本内容/);
+await assert.rejects(()=>encodeBal({...snapshot,cash:Infinity}),/无效数值/);
+assert.throws(()=>validateProgress({...snapshot,health:1000}),/超出范围/);
+assert.throws(()=>validateProgress({...snapshot,minute:60}),/时间无效/);
+assert.throws(()=>validateProgress({...snapshot,performance:{samples:'invalid',history:[]}}),/绩效/);
+const injected=JSON.parse(JSON.stringify(snapshot));Object.defineProperty(injected,'__proto__',{value:{polluted:true},enumerable:true});
+assert.throws(()=>validateProgress(injected),/无效字段/);assert.equal({}.polluted,undefined);
+console.log('PASS v1.4.9: binary .bal round-trip, queue retention, preferences isolation, corruption/version/size/structure rejection');

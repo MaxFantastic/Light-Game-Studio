@@ -1,0 +1,31 @@
+{
+  "name": "balance-modular",
+  "private": true,
+  "version": "1.4.9",
+  "type": "module",
+  "description": "BALANCE: modular source edition",
+  "scripts": {
+    "start": "node scripts/server.mjs",
+    "test": "node tests/smoke.mjs && node tests/stage2.mjs && node tests/structure.mjs && node tests/devtools.mjs && node tests/console142.mjs && node tests/feature143.mjs && node tests/feature1431.mjs && node tests/feature144.mjs && node tests/feature145.mjs && node tests/feature1451.mjs && node tests/feature1452.mjs && node tests/feature1453.mjs && node tests/feature146.mjs && node tests/visual1463.mjs && node tests/daynight14631.mjs && node tests/feature147.mjs && node tests/maintenance147.mjs && node tests/feature148.mjs && node tests/feature149.mjs",
+    "build:offline": "node scripts/build-offline.cjs",
+    "build:desktop": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-desktop.ps1 -Locked",
+    "build:installer": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-installer.ps1",
+    "test:installer": "node tests/installer.mjs",
+    "test:desktop:preview": "node tests/desktop-preview.mjs",
+    "test:desktop:148": "node tests/desktop148.mjs",
+    "test:browser:148": "node tests/browser148.mjs",
+    "test:desktop": "node tests/browser.mjs --desktop && node tests/desktop-systems.mjs && node tests/desktop-lifecycle.mjs && node tests/desktop-preview.mjs && node tests/desktop148.mjs && node tests/desktop149.mjs",
+    "test:acceptance:desktop": "npm test && npm run test:desktop",
+    "test:devtools": "node tests/devtools.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:launcher": "node tests/launcher.mjs",
+    "test:all": "npm run test:acceptance:desktop",
+    "test:acceptance:windows": "npm run test:acceptance:desktop && npm run test:installer",
+    "build:browser-fixture": "node scripts/build-offline.cjs",
+    "test:desktop:149": "node tests/desktop149.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3",
+    "playwright": "1.62.1"
+  }
+}

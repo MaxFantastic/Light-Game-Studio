@@ -38,18 +38,52 @@
 
 ---
 
+### 02 · BALANCE / 余额
+
+[![BALANCE 白天界面](https://raw.githubusercontent.com/MaxFantastic/Light-Game-Studio/main/games/balance/docs/screenshots/01-gameplay-day.png)](games/balance/README.md)
+
+一款经济危机背景下的**极简主义文字经济模拟游戏**。从失业后的食物、房租与求职起步，经历生存、过渡到第二阶段上班族生活，在工作绩效、住房保险、物价通胀与证券交易中重建个人财务秩序。
+
+| 项目 | 信息 |
+| --- | --- |
+| 类型 | 文字模拟 / 经济生存 |
+| 技术栈 | HTML / CSS / ES Modules + .NET 10 WPF WebView2 |
+| 平台 | Windows 10 / 11 x64 |
+| 版本 | `1.4.9` |
+| 状态 | 可玩 / 持续迭代 |
+
+- 五阶段成长状态机：生存 → 过渡 → 第二阶段上班族，统筹健康、精力、饱腹与压力
+- 城市证券交易所：6 家虚构公司、独立持久化随机行情、按分记账与买卖手续费、市值与生活现金隔离
+- 工业风亮色设计搭配四时段昼夜主题、自定义本地壁纸与游戏内分级圆角
+- 支持 `.bal` 压缩校验导入/导出、原生音乐盒与可选开发者修改器
+
+[项目说明](games/balance/README.md) · [源码](games/balance/) · [下载安装包 (Release)](https://github.com/MaxFantastic/Light-Game-Studio/releases/tag/balance-v1.4.9)
+
+| 夜晚主题 | 城市证券交易所 |
+| --- | --- |
+| ![BALANCE 夜晚](https://raw.githubusercontent.com/MaxFantastic/Light-Game-Studio/main/games/balance/docs/screenshots/02-gameplay-night.png) | ![BALANCE 证券交易所](https://raw.githubusercontent.com/MaxFantastic/Light-Game-Studio/main/games/balance/docs/screenshots/03-stock-exchange.png) |
+
+---
+
 ## 一座仓库，多个独立世界
 
 ```text
 Light-Game-Studio/
 ├─ games/
 │  ├─ README.md              # 游戏目录
-│  └─ aimforge/              # 01 · AIMFORGE
-│     ├─ project.godot
-│     ├─ scenes/
-│     ├─ scripts/
-│     ├─ docs/screenshots/
-│     └─ tools/
+│  ├─ aimforge/              # 01 · AIMFORGE (Godot 4.7.2)
+│  │  ├─ project.godot
+│  │  ├─ scenes/
+│  │  ├─ scripts/
+│  │  ├─ docs/screenshots/
+│  │  └─ tools/
+│  └─ balance/               # 02 · BALANCE (Web + .NET 10 WebView2)
+│     ├─ index.html
+│     ├─ js/ & css/
+│     ├─ desktop/
+│     ├─ installer/
+│     ├─ tests/
+│     └─ docs/screenshots/
 ├─ docs/
 │  ├─ README.md              # 文档索引
 │  ├─ studio-handbook.md     # 目录、命名、版本与提交规范
@@ -59,27 +93,28 @@ Light-Game-Studio/
 └─ README.md
 ```
 
-每个 `games/<name>/` 都是一个**自包含项目**：独立 `project.godot`、独立场景与脚本、独立 README、独立验证脚本。根目录只负责工作室入口和跨项目文档，不承载游戏运行逻辑。
+每个 `games/<name>/` 都是一个**自包含项目**：独立工程清单、独立源码与资源、独立 README、独立验证脚本。根目录只负责工作室入口和跨项目文档，不承载游戏运行逻辑。
 
 ## 开发方式
 
 - **先能跑，再变好**：每个项目至少有一条可重复的验证命令。
-- **手感优先**：输入、反馈、音效和镜头必须先于内容量。
-- **零外部素材优先**：能用程序化生成的场景、图标、音效，就不引入额外依赖。
-- **干净发布**：仓库只保留源码、文档与展示图；缓存、构建产物、存档和日志不提交。
+- **手感与体验优先**：核心循环、输入反馈、音效与视觉层级必须先于内容堆砌。
+- **干净依赖与可控构建**：仓库只保留源码、文档与展示图；缓存、构建产物、安装包、存档和未授权外部素材不提交源码树。
+- **按游戏独立发布**：每个项目独立维护版本号与 GitHub Release。
 
 新增项目请按 [新增游戏](docs/adding-a-game.md) 的清单执行；目录和发布规范见 [制作手册](docs/studio-handbook.md)。
 
 ## 技术栈
 
-- Godot 4.7.2 / Forward+
-- GDScript
-- Windows 10 / 11 x64
+- **Godot 4.7.2 / Forward+ · GDScript**（AIMFORGE）
+- **HTML / CSS / ES Modules + .NET 10 / WPF / WebView2 + Inno Setup**（BALANCE）
+- **Windows 10 / 11 x64**
 
 ## 当前状态
 
 | 项目 | 版本 | 验证 | 下一步 |
 | --- | --- | --- | --- |
 | AIMFORGE | 1.0.0 | `PASS 78/78` | 继续打磨手感与科目 |
+| BALANCE | 1.4.9 | `19/19 逻辑 · 72/72 桌面 · 18/18 安装` | 推进后续经济自由与阶段扩展 |
 
 更多项目将在完成到可玩、可验证的状态后加入 `games/`。

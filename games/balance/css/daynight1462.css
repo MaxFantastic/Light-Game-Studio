@@ -1,0 +1,239 @@
+/* BALANCE v1.4.6.2 | Day/Night readability fix
+   Goal: keep time-of-day changes on the background layer while preserving a clean, readable bright UI. */
+
+:root{
+  --ui-card-solid: rgba(255,255,255,.84);
+  --ui-card-strong: rgba(255,255,255,.92);
+  --ui-card-soft: rgba(247,250,252,.78);
+  --ui-line-strong: rgba(82,98,114,.28);
+  --ui-line-soft: rgba(82,98,114,.18);
+  --ui-ink: #182028;
+  --ui-ink-soft: #566371;
+  --ui-ink-muted: #738190;
+  --ui-shadow-strong: 0 20px 55px rgba(35,52,69,.10);
+}
+
+body[data-theme="day"], body[data-theme="dawn"]{
+  --ui-card-solid: rgba(255,255,255,.82);
+  --ui-card-strong: rgba(255,255,255,.90);
+  --ui-card-soft: rgba(248,250,252,.76);
+  --ui-line-strong: rgba(83,99,115,.28);
+  --ui-line-soft: rgba(83,99,115,.18);
+  --ui-ink: #182028;
+  --ui-ink-soft: #566371;
+  --ui-ink-muted: #778492;
+  --ui-shadow-strong: 0 22px 58px rgba(35,52,69,.10);
+}
+
+body[data-theme="dusk"]{
+  --ui-card-solid: rgba(250,252,255,.93);
+  --ui-card-strong: rgba(255,255,255,.97);
+  --ui-card-soft: rgba(246,249,252,.90);
+  --ui-line-strong: rgba(63,82,98,.34);
+  --ui-line-soft: rgba(63,82,98,.22);
+  --ui-ink: #111820;
+  --ui-ink-soft: #4b5967;
+  --ui-ink-muted: #6a7886;
+  --ui-shadow-strong: 0 22px 64px rgba(10,18,28,.18);
+}
+
+body[data-theme="night"]{
+  --ui-card-solid: rgba(251,253,255,.95);
+  --ui-card-strong: rgba(255,255,255,.985);
+  --ui-card-soft: rgba(247,250,253,.94);
+  --ui-line-strong: rgba(54,71,87,.36);
+  --ui-line-soft: rgba(54,71,87,.24);
+  --ui-ink: #10171e;
+  --ui-ink-soft: #445261;
+  --ui-ink-muted: #61707f;
+  --ui-shadow-strong: 0 24px 68px rgba(7,12,20,.22);
+}
+
+/* Background remains dynamic, but UI panels get protected contrast. */
+body[data-theme="dusk"]:not(.wallpaper-enabled)::before,
+body[data-theme="night"]:not(.wallpaper-enabled)::before{
+  opacity: .92;
+}
+body[data-theme="dusk"]:not(.wallpaper-enabled)::after{
+  opacity: .16;
+}
+body[data-theme="night"]:not(.wallpaper-enabled)::after{
+  opacity: .04;
+}
+
+body[data-theme="dusk"] .overview.card,
+body[data-theme="dusk"] .game-board.card,
+body[data-theme="dusk"] .secondary-stats,
+body[data-theme="dusk"] .primary-tab,
+body[data-theme="dusk"] .subnav,
+body[data-theme="dusk"] .pause-panel,
+body[data-theme="dusk"] .music-box,
+body[data-theme="dusk"] .wallpaper-panel,
+body[data-theme="dawn"] .overview.card,
+body[data-theme="dawn"] .game-board.card,
+body[data-theme="day"] .overview.card,
+body[data-theme="day"] .game-board.card,
+body[data-theme="night"] .overview.card,
+body[data-theme="night"] .game-board.card,
+body[data-theme="night"] .secondary-stats,
+body[data-theme="night"] .primary-tab,
+body[data-theme="night"] .subnav,
+body[data-theme="night"] .pause-panel,
+body[data-theme="night"] .music-box,
+body[data-theme="night"] .wallpaper-panel{
+  background: linear-gradient(180deg,var(--ui-card-strong),var(--ui-card-solid)) !important;
+  border-color: var(--ui-line-strong) !important;
+  box-shadow: var(--ui-shadow-strong) !important;
+}
+
+body[data-theme="day"] .overview.card,
+body[data-theme="day"] .game-board.card,
+body[data-theme="dawn"] .overview.card,
+body[data-theme="dawn"] .game-board.card,
+body[data-theme="dusk"] .secondary-stats,
+body[data-theme="night"] .secondary-stats{
+  backdrop-filter: blur(20px) saturate(138%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(138%) !important;
+}
+
+/* Ensure tabs and small panels do not wash out. */
+body[data-theme] .primary-tab,
+body[data-theme] .sub-tab,
+body[data-theme] .actions .action,
+body[data-theme] .small-action,
+body[data-theme] .mini-btn,
+body[data-theme] .mission-shortcut,
+body[data-theme] .property-card,
+body[data-theme] .commerce-item,
+body[data-theme] .music-track,
+body[data-theme] .music-mix-btn,
+body[data-theme] .log-feed-row,
+body[data-theme] .news-item,
+body[data-theme] .mission-item,
+body[data-theme] .log-entry,
+body[data-theme] .feed-row,
+body[data-theme] .side,
+body[data-theme] .board-toolbar,
+body[data-theme] .housing-confirm-panel{
+  background: var(--ui-card-soft) !important;
+  border-color: var(--ui-line-soft) !important;
+  color: var(--ui-ink) !important;
+}
+
+body[data-theme] .mini-btn,
+body[data-theme] .console-menu-trigger,
+body[data-theme] .music-orb{
+  background: var(--ui-card-strong) !important;
+  border-color: var(--ui-line-strong) !important;
+  color: var(--ui-ink) !important;
+  box-shadow: 0 8px 24px rgba(20,34,48,.12) !important;
+}
+
+body[data-theme] .console-menu-trigger span,
+body[data-theme] .mini-btn span,
+body[data-theme] .music-orb svg{
+  color: var(--ui-ink) !important;
+  stroke: var(--ui-ink) !important;
+}
+
+body[data-theme] .brand h1,
+body[data-theme] .brand .subtitle,
+body[data-theme] .brand .eyebrow,
+body[data-theme] .board-breadcrumb,
+body[data-theme] .board-label,
+body[data-theme] .board-counter,
+body[data-theme] .location,
+body[data-theme] .scene,
+body[data-theme] .scene p,
+body[data-theme] .scene .quote,
+body[data-theme] .money-main,
+body[data-theme] .money-main *,
+body[data-theme] .secondary-stats,
+body[data-theme] .secondary-stats *,
+body[data-theme] .primary-tab,
+body[data-theme] .primary-tab *,
+body[data-theme] .subnav,
+body[data-theme] .subnav *,
+body[data-theme] .pause-panel,
+body[data-theme] .pause-panel *,
+body[data-theme] .wallpaper-panel,
+body[data-theme] .wallpaper-panel *{
+  color: var(--ui-ink) !important;
+}
+
+body[data-theme] .brand .subtitle,
+body[data-theme] .brand .eyebrow,
+body[data-theme] .theme-cue,
+body[data-theme] .money-sub,
+body[data-theme] .panel-caption,
+body[data-theme] .board-breadcrumb,
+body[data-theme] .board-counter,
+body[data-theme] .board-label,
+body[data-theme] .scene .quote,
+body[data-theme] .inventory-summary,
+body[data-theme] .pause-footer,
+body[data-theme] .wallpaper-small-note,
+body[data-theme] .dayline,
+body[data-theme] .location-sub,
+body[data-theme] .theme-cue,
+body[data-theme] .clock .theme-cue,
+body[data-theme] .sub-tab small,
+body[data-theme] .primary-tab small{
+  color: var(--ui-ink-muted) !important;
+}
+
+body[data-theme] .bar,
+body[data-theme] .progress,
+body[data-theme] .progress-track,
+body[data-theme] .metric-bar{
+  background: rgba(136,150,164,.22) !important;
+}
+
+body[data-theme] .progress-fill,
+body[data-theme] .bar > span,
+body[data-theme] .metric-fill{
+  background: #27323e !important;
+}
+
+body[data-theme] .overview .money-main,
+body[data-theme] .money-main strong,
+body[data-theme] .scene h2,
+body[data-theme] .location,
+body[data-theme] .clock .time{
+  color: #10171e !important;
+}
+
+body[data-theme] .console-menu-trigger:hover,
+body[data-theme] .mini-btn:hover,
+body[data-theme] .action:hover:not(:disabled),
+body[data-theme] .small-action:hover:not(:disabled),
+body[data-theme] .primary-tab:hover,
+body[data-theme] .music-track:hover{
+  background: rgba(255,255,255,.98) !important;
+  border-color: var(--ui-line-strong) !important;
+  color: #0d141b !important;
+}
+
+body[data-theme] .log-ticker{
+  background: rgba(248,250,252,.92) !important;
+  border-color: var(--ui-line-strong) !important;
+  color: var(--ui-ink) !important;
+  box-shadow: 0 18px 44px rgba(16,25,34,.12) !important;
+}
+body[data-theme] .log-feed-row{
+  background: rgba(255,255,255,.76) !important;
+}
+
+/* If user has wallpaper, still keep panels readable at night. */
+body.wallpaper-enabled[data-theme="dusk"] .overview.card,
+body.wallpaper-enabled[data-theme="night"] .overview.card,
+body.wallpaper-enabled[data-theme="dusk"] .game-board.card,
+body.wallpaper-enabled[data-theme="night"] .game-board.card,
+body.wallpaper-enabled[data-theme="dusk"] .primary-tab,
+body.wallpaper-enabled[data-theme="night"] .primary-tab,
+body.wallpaper-enabled[data-theme="dusk"] .pause-panel,
+body.wallpaper-enabled[data-theme="night"] .pause-panel{
+  background: linear-gradient(180deg,rgba(255,255,255,.93),rgba(247,250,253,.90)) !important;
+  backdrop-filter: blur(calc(var(--wallpaper-frost-blur,28px) * .95)) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(calc(var(--wallpaper-frost-blur,28px) * .95)) saturate(150%) !important;
+}

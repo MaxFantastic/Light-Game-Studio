@@ -1,0 +1,161 @@
+/* BALANCE v1.4.5.2 · distinct rounded tabs and compact edge kill-feed.
+ * This stylesheet loads after the previous visual layers on purpose. */
+
+/* Remove the parent plate (including Liquid Glass background and pseudo frame). */
+.primary-nav,
+body.wallpaper-enabled .primary-nav{
+  background:none!important;
+  background-color:transparent!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  overflow:visible!important;
+  isolation:auto;
+  padding:0!important;
+  margin:0 0 13px!important;
+  gap:10px;
+}
+.primary-nav::before,.primary-nav::after{content:none!important;display:none!important}
+.primary-tab,
+.primary-tab.active,
+body.wallpaper-enabled .primary-tab,
+body.wallpaper-enabled .primary-tab.active{
+  border-radius:16px!important;
+  border:1px solid var(--strong-line)!important;
+  overflow:hidden;
+  min-height:67px;
+  background:color-mix(in srgb,var(--surface-deep) 86%,transparent)!important;
+  backdrop-filter:blur(20px) saturate(140%);
+  -webkit-backdrop-filter:blur(20px) saturate(140%);
+  box-shadow:0 5px 16px rgba(6,12,28,.07),inset 0 1px rgba(255,255,255,.12)!important;
+}
+.primary-tab.active,
+body.wallpaper-enabled .primary-tab.active{
+  color:var(--text);
+  background:color-mix(in srgb,var(--card-bg) 94%,transparent)!important;
+  border-color:var(--soft)!important;
+  box-shadow:0 8px 24px rgba(6,12,28,.13),inset 0 2px rgba(255,255,255,.14)!important;
+}
+.primary-tab.active::after{left:32%;right:32%;top:0;height:2px}
+.primary-tab:not(.active):hover{transform:translateY(-2px)}
+.overview,.overview.card{border-radius:17px!important}
+
+/* No container panel and no oversized background. Each event is one skinny row. */
+.log-ticker{
+  position:fixed!important;
+  top:132px!important;
+  right:0!important;
+  left:auto!important;
+  width:min(330px,calc(100vw - 12px))!important;
+  min-width:0!important;
+  max-width:330px;
+  margin:0!important;
+  padding:0!important;
+  display:grid!important;
+  grid-template-columns:32px minmax(0,1fr);
+  gap:5px!important;
+  align-items:start;
+  z-index:120;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  color:var(--text);
+  transform:translateX(calc(100% - 33px))!important;
+  opacity:.76;
+  transition:transform .42s cubic-bezier(.16,1,.3,1),opacity .35s!important;
+  cursor:pointer;
+}
+.log-ticker.is-live,.log-ticker:hover,.log-ticker:focus-visible{
+  transform:translateX(0)!important;
+  opacity:1;
+}
+.log-ticker:focus-visible{outline:2px solid var(--soft);outline-offset:3px}
+.log-ticker-handle{
+  display:flex;
+  align-items:center;
+  flex-direction:column;
+  gap:3px;
+  width:32px;
+  min-height:62px;
+  padding:9px 2px 7px;
+  border-radius:8px 0 0 8px;
+  border:1px solid var(--strong-line);
+  border-right:0;
+  background:color-mix(in srgb,var(--surface-deep) 85%,transparent);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  color:var(--soft);
+}
+.log-ticker-handle>span{font-size:17px;line-height:1}
+.log-ticker-handle small{font-size:10px;line-height:1.2;letter-spacing:.03em}
+.log-ticker-list{display:grid!important;gap:3px!important;min-width:0!important}
+.log-feed-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+  max-width:100%;
+  height:31px;
+  padding:4px 8px;
+  border-radius:4px 0 0 4px;
+  border:0;
+  border-left:2px solid var(--strong-line);
+  background:color-mix(in srgb,var(--surface-deep) 70%,transparent);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  color:var(--text);
+  font-size:11px;
+  line-height:1.2;
+  text-align:left;
+  white-space:nowrap;
+  overflow:hidden;
+  opacity:.88;
+  animation:logFeedSlide .35s cubic-bezier(.2,.75,.2,1) both;
+}
+.log-feed-row.newest{border-left-color:var(--soft);opacity:1;font-weight:600}
+.log-feed-row:nth-child(4){opacity:.62}
+.log-feed-row:nth-child(5){opacity:.42}
+.log-feed-context{flex:0 0 auto;font-size:10px;color:var(--soft)}
+.log-feed-message{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.log-feed-empty{font-size:11px;padding:9px;color:var(--muted);text-align:left}
+@keyframes logFeedSlide{from{opacity:0;transform:translateX(13px)}to{transform:translateX(0)}}
+/* Existing modal/introduction states must always suppress the feed. */
+body.menu-open .log-ticker,body.wallpaper-open .log-ticker,body.is-intro .log-ticker{
+  opacity:0!important;pointer-events:none!important;transform:translateX(100%)!important;
+}
+@media(max-width:850px){
+  .primary-nav{gap:5px!important}
+  .primary-tab,.primary-tab.active{border-radius:13px!important;min-height:58px}
+  .log-ticker{top:82px!important;width:min(280px,calc(100vw - 8px))!important}
+}
+@media(max-width:600px){
+  .log-ticker{top:78px!important;width:min(250px,calc(100vw - 8px))!important}
+  .log-feed-row{height:28px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .log-ticker{transition:none!important}
+  .log-feed-row{animation:none!important}
+}
+
+/* Passive event feed never steals clicks from controls underneath.
+   Only the edge handle is clickable. Once voluntarily hovered, rows can be clicked too. */
+.log-ticker{pointer-events:none}
+.log-ticker-handle{pointer-events:auto}
+.log-ticker:hover .log-ticker-list{pointer-events:auto}
+
+/* The legacy straight-edged metadata strip must not become another visible base. */
+.secondary-stats,
+body.wallpaper-enabled .secondary-stats{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  padding-inline:3px;
+}

@@ -1,0 +1,18 @@
+/* v1.4.7: short click-refresh sweep + micro pixel shimmer. */
+.intro-entry{grid-column:1;display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 18px;margin-top:12px;min-width:0}
+.intro-entry .intro-start{grid-column:auto!important;margin-top:0!important;min-width:230px!important}
+.difficulty-picker{display:flex;flex-direction:column;gap:6px;min-width:170px;max-width:230px;color:#33404d;align-self:center}
+.difficulty-picker[hidden]{display:none!important}
+.difficulty-picker label{font-size:11px;font-weight:700;letter-spacing:.16em;color:#657381}
+.difficulty-picker select{width:100%;height:43px;padding:8px 12px;border:1px solid #9eacb8;background:#f5f8fa;color:#151f2a;font-size:15px;font-weight:600;cursor:pointer;appearance:auto;border-radius:0}
+.difficulty-picker select:focus-visible{outline:2px solid #547f9c;outline-offset:3px}
+.difficulty-picker small{max-width:220px;font-size:11px;line-height:1.5;color:#586777}
+button{position:relative;isolation:isolate}
+button:has(>.click-sheen){overflow:hidden}
+.click-sheen{position:absolute!important;inset:-12% auto -12% -70%;width:53%;height:124%;z-index:5;pointer-events:none!important;background:linear-gradient(105deg,transparent 0%,rgba(201,232,253,.0) 15%,rgba(220,242,255,.20) 37%,rgba(255,255,255,.85) 49%,rgba(133,192,224,.26) 62%,transparent 100%);transform:translateX(-50%) skewX(-18deg);mix-blend-mode:screen;animation:balance-click-sweep .48s cubic-bezier(.12,.68,.2,1) forwards!important}
+@keyframes balance-click-sweep{0%{left:-70%;opacity:0}12%{opacity:1}90%{opacity:.85}100%{left:140%;opacity:0}}
+.pixel-glint{position:fixed;z-index:6;width:3px;height:3px;border:0!important;border-radius:0!important;background:rgba(71,124,159,.55);pointer-events:none!important;box-shadow:3px 0 0 rgba(121,170,202,.30),0 3px 0 rgba(155,199,224,.36);animation:balance-pixel-fade .5s ease-out forwards!important;will-change:transform,opacity}
+@keyframes balance-pixel-fade{0%{opacity:0;transform:translate3d(0,0,0) scale(.7)}20%{opacity:.82}100%{opacity:0;transform:translate3d(0,-10px,0) scale(.5)}}
+@media(max-width:900px){.intro-entry{gap:12px}.intro-entry .intro-start{width:auto;max-width:none!important;min-width:210px!important}}
+@media(max-width:600px){.intro-entry{display:flex;align-items:stretch;flex-direction:column}.intro-entry .intro-start{width:100%;max-width:none!important}.difficulty-picker{max-width:none;width:100%;min-width:0}.difficulty-picker small{max-width:none}}
+@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.pixel-glint,.click-sheen{display:none!important;animation:none!important}}

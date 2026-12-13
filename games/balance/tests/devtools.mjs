@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const editor=fs.readFileSync(path.join(root,'devtools.html'),'utf8');
+for(const field of ['saveBtn','jobSelector','phaseSelect','foodRows','applyJson','exportBtn','importBtn','backupsList','presetsList'])assert(editor.includes(`id="${field}"`),`Editor missing ${field}`);
+assert(editor.includes("import {SAVE_KEY} from './js/core/settings.js'"),'Editor must reuse exact game save key');
+assert(editor.includes('function validate(s)'),'Missing save validation');
+assert(editor.includes('function backup(raw)'),'Missing save backups');
+assert(editor.includes('function commit()'),'Missing persistence');
+assert(!editor.includes('https://'),'Editor must not send data to external addresses');
+const bat=fs.readFileSync(path.join(root,'tests/fixtures/legacy-launchers/OPEN_DEVTOOLS_WINDOWS.bat'));
+assert(bat.every(x=>x<128),'BAT should use ASCII-only commands');
+assert(bat.includes(Buffer.from('\r\n')),'BAT should use CRLF for Windows cmd');
+assert(editor.includes('balance-survival-v1-2-3'),'Missing storage-key marker');
+console.log('PASS: developer editor sections, persistence key, validation, backups, no remote calls, Windows launcher');

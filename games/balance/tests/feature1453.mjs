@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const read=f=>fs.readFileSync(f,'utf8');
+const html=read('index.html'),css=read('css/industrial1453.css');
+const viewport=read('js/ui/viewport1453.js'),js=read('js/main.js');
+const launcher=read('tests/fixtures/legacy-launchers/START_BALANCE_FULLSCREEN.vbs');
+assert(html.includes('industrial1453.css'));
+assert(css.includes('backdrop-filter:blur(34px)'),'pronounced glass missing');
+assert(css.includes('windowed-mode .shell'),'windowed density styles missing');
+assert(css.includes('@media(max-width:900px)'),'responsive breakpoints missing');
+assert(css.includes('industrialPanelIn'),'industrial transitions missing');
+assert(viewport.includes('fullscreenchange')&&viewport.includes('resize'));
+assert(js.includes('initViewport1453()'));
+assert(launcher.includes('--window-size=1180,780'));
+assert(!launcher.includes('--start-fullscreen'),'must restore to intentional small app window');
+console.log('PASS v1.4.9: responsive windowed layout, stronger Liquid Glass, industrial transitions, app geometry');

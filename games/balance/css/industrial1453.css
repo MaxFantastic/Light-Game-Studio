@@ -1,0 +1,141 @@
+/* BALANCE v1.4.5.3 — industrial glass: cold corporate geometry + pronounced translucent glass.
+ * Design direction: cool-white / graded grey / discreet desaturated blue; hard, short UI transitions.
+ * Loaded after earlier styles intentionally. Gameplay state and save keys are unchanged. */
+:root{
+  --industrial-blue:#527792;
+  --industrial-accent:rgba(86,128,158,.75);
+  --industrial-edge:rgba(255,255,255,.65);
+  --industrial-duration:170ms;
+  --industrial-ease:cubic-bezier(.18,.85,.27,1);
+}
+body[data-theme="day"],body[data-theme="dawn"]{
+  --industrial-blue:#456b86;
+  --industrial-edge:rgba(255,255,255,.88);
+  --glass-stroke:rgba(255,255,255,.76);
+}
+body[data-theme="night"],body[data-theme="dusk"]{
+  --industrial-blue:#9cb6c9;
+  --industrial-edge:rgba(255,255,255,.24);
+  --glass-stroke:rgba(205,222,236,.25);
+}
+/* Crisp gridded architecture, not rounded pill animations. */
+.shell{width:min(1380px,calc(100vw - 58px));max-width:100%;}
+.topbar{align-items:center}
+.brand h1{font-weight:740;letter-spacing:-.055em}
+.brand .eyebrow,.overview-kicker,.board-breadcrumb,.property-kicker,.commerce-type{
+  text-transform:uppercase;letter-spacing:.13em;font-weight:670;
+}
+.primary-nav{gap:9px!important;margin-bottom:12px!important}
+.primary-tab,.primary-tab.active{border-radius:11px!important;min-height:62px;}
+.primary-tab{transition:background-color var(--industrial-duration) linear,border-color var(--industrial-duration) linear,color var(--industrial-duration) linear,box-shadow var(--industrial-duration) linear!important;transform:none!important}
+.primary-tab:not(.active):hover{transform:none!important;border-color:var(--industrial-blue)!important;}
+.primary-tab.active::after{left:0!important;right:0!important;top:auto!important;bottom:0!important;height:3px!important;background:var(--industrial-blue)!important;border-radius:0!important;}
+.primary-tab .primary-icon{opacity:.92}
+.overview.card,.game-board.card,.secondary-stats,.commerce-item,.property-card,.list-item{border-radius:12px}
+.overview.card,.game-board.card{position:relative;isolation:isolate}
+.overview .overview-amount{font-weight:720;letter-spacing:-.045em}
+.board-toolbar{border-color:var(--strong-line);}
+.sub-tab,.sub-tab.active{border-radius:6px!important;transform:none!important;transition:border-color var(--industrial-duration) linear,background var(--industrial-duration) linear,color var(--industrial-duration) linear!important}
+.sub-tab.active{border-left:3px solid var(--industrial-blue)!important;box-shadow:none!important}
+.action,.small-action,.commerce-item,.property-card,.mission-shortcut,.pause-buttons button,.mini-btn,
+.music-mix-btn,.music-control,.log-feed-row{
+  transition:color var(--industrial-duration) linear,background-color var(--industrial-duration) linear,border-color var(--industrial-duration) linear,box-shadow var(--industrial-duration) linear,transform 130ms linear!important;
+}
+.action,.commerce-item,.property-card{border-radius:8px!important}
+.action:hover:not(:disabled),.commerce-item:hover,.small-action:hover:not(:disabled){transform:translateY(-1px)!important;border-color:var(--industrial-blue)!important}
+.action:active:not(:disabled),.small-action:active,.pause-buttons button:active{transform:translateY(0)!important}
+.pause-buttons button,.pause-primary,.music-mix-btn{border-radius:8px!important}
+.pause-buttons button:hover{transform:translateX(2px)!important;border-color:#708fa7}
+.pause-buttons button.pause-primary{box-shadow:inset 3px 0 0 #547994}
+.bar .fill{transition:width 180ms linear,background-color 180ms linear!important}
+.board-workspace.view-enter{animation:industrialPanelIn 190ms cubic-bezier(.14,.87,.33,1) both!important}
+@keyframes industrialPanelIn{from{opacity:.32;transform:translate3d(8px,0,0);clip-path:inset(0 2% 0 0)}to{opacity:1;transform:translate3d(0,0,0);clip-path:inset(0 0 0 0)}}
+.log-ticker{transition:transform 190ms cubic-bezier(.17,.8,.25,1),opacity 140ms linear!important}
+.log-feed-row{animation:industrialFeedIn 165ms ease-out both!important}
+@keyframes industrialFeedIn{from{opacity:.25;transform:translateX(9px)}to{transform:translateX(0)}}
+
+/* Glass must actually be visible: layered transparent substrate, crisp rim and soft internal refraction.
+ * The outside stays understated while selected high-level surfaces read as glass. */
+@supports ((backdrop-filter:blur(10px)) or (-webkit-backdrop-filter:blur(10px))){
+  .overview.card,.game-board.card,.primary-tab,.primary-tab.active,.pause-panel,.music-box{
+    background-image:linear-gradient(119deg,rgba(255,255,255,.23) 0%,rgba(255,255,255,.04) 25%,transparent 47%,rgba(255,255,255,.08) 100%)!important;
+    background-color:color-mix(in srgb,var(--card-bg) 72%,transparent)!important;
+    backdrop-filter:blur(34px) saturate(165%) contrast(1.08)!important;
+    -webkit-backdrop-filter:blur(34px) saturate(165%) contrast(1.08)!important;
+    border:1px solid color-mix(in srgb,var(--industrial-edge) 65%,var(--strong-line))!important;
+    box-shadow:inset 0 1px 0 var(--industrial-edge),inset 1px 0 0 rgba(255,255,255,.2),0 12px 32px rgba(20,33,49,.12)!important;
+  }
+  .primary-tab{background-color:color-mix(in srgb,var(--surface-deep) 75%,transparent)!important}
+  .primary-tab.active{background-color:color-mix(in srgb,var(--card-bg) 65%,transparent)!important;box-shadow:inset 0 1px 0 var(--industrial-edge),0 9px 28px rgba(26,49,73,.19)!important}
+  .overview.card,.game-board.card{border-radius:13px!important}
+  .secondary-stats{background:transparent!important}
+  .board-toolbar,.sub-tab.active{
+    backdrop-filter:blur(18px) saturate(130%);-webkit-backdrop-filter:blur(18px) saturate(130%);
+  }
+  body.wallpaper-enabled .overview.card,body.wallpaper-enabled .game-board.card,body.wallpaper-enabled .primary-tab,body.wallpaper-enabled .primary-tab.active{
+    background-color:color-mix(in srgb,var(--card-bg) var(--wallpaper-panel-opacity,78%),transparent)!important;
+    backdrop-filter:blur(var(--wallpaper-frost-blur,34px)) saturate(165%) contrast(1.08)!important;
+    -webkit-backdrop-filter:blur(var(--wallpaper-frost-blur,34px)) saturate(165%) contrast(1.08)!important;
+  }
+  body.wallpaper-enabled .primary-nav{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .log-feed-row,.log-ticker-handle{
+    border-color:color-mix(in srgb,var(--industrial-blue) 35%,var(--strong-line))!important;
+    backdrop-filter:blur(19px) saturate(130%);-webkit-backdrop-filter:blur(19px) saturate(130%);
+  }
+}
+/* The reference is a cold corporate site, not glowing neon; highlights are thin and geometric. */
+body[data-theme=day] .overview.card,body[data-theme=day] .game-board.card{
+  background-image:linear-gradient(122deg,rgba(255,255,255,.46) 0%,rgba(255,255,255,.14) 35%,transparent 65%,rgba(159,188,210,.08) 100%)!important;
+}
+/* Density responds to native viewport, especially a restored desktop app window. */
+body.windowed-mode .shell{width:min(1180px,calc(100vw - 32px));padding-top:12px}
+body.windowed-mode .topbar{margin-bottom:12px}
+body.windowed-mode .brand h1{font-size:clamp(30px,3vw,43px)}
+body.windowed-mode .primary-tab{min-height:53px;font-size:14px;gap:7px}
+body.windowed-mode .primary-icon{font-size:19px;width:22px;height:23px}
+body.windowed-mode .overview{padding:17px 20px;gap:14px}
+body.windowed-mode .secondary-stats{padding-block:10px}
+body.windowed-mode .game-board{min-height:min(590px,calc(var(--usable-vh,780px) - 270px))}
+body.windowed-mode .board-toolbar{min-height:0;padding-top:18px}
+body.windowed-mode .hero-state{padding:18px 23px 10px}
+body.windowed-mode .scene{padding-inline:23px}
+body.windowed-mode .actions{padding:8px 23px 20px;gap:10px}
+body.windowed-mode .action{min-height:74px;padding:14px 16px}
+@media(max-width:1260px){
+  .shell{width:calc(100vw - 30px)}
+  .overview{grid-template-columns:minmax(160px,.75fr) minmax(250px,1.45fr);gap:15px}
+  .overview-right{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;border-top:1px solid var(--line);padding-top:10px}
+  .overview-status{border-right:0;padding-right:0}
+  .primary-tab small{font-size:9px;letter-spacing:.07em}
+  .game-board{grid-template-columns:172px minmax(0,1fr)}
+  .board-toolbar{padding-inline:10px}
+}
+@media(max-width:900px){
+  .overview{grid-template-columns:1fr;gap:12px}
+  .overview-right{grid-column:auto;grid-template-columns:repeat(2,minmax(0,1fr));border:0;padding:0}
+  .overview-status{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 0}
+  .game-board{grid-template-columns:136px minmax(0,1fr)}
+  .primary-nav{gap:5px!important}
+  .primary-tab{font-size:13px;gap:4px}
+  .primary-tab small{display:none}
+  .hero-state{gap:9px}
+  .board-toolbar{min-height:0;padding:16px 8px}
+}
+@media(max-width:620px){
+  .shell,body.windowed-mode .shell{width:calc(100vw - 14px);padding-top:8px}
+  .brand h1{font-size:31px}
+  .primary-tab,.primary-tab.active,body.windowed-mode .primary-tab{min-height:52px;font-size:12px;border-radius:8px!important;padding:8px 2px}
+  .primary-icon{font-size:16px!important}
+  .game-board,body.windowed-mode .game-board{grid-template-columns:108px minmax(0,1fr);min-height:480px}
+  .board-toolbar{padding:12px 6px!important}
+  .overview,body.windowed-mode .overview{padding:14px 12px}
+  .overview-status{gap:7px}
+  .status-pill .stat-row{font-size:12px}
+  .hero-state,body.windowed-mode .hero-state{padding:13px 11px}
+  .scene,body.windowed-mode .scene{padding-inline:11px}
+  .actions,body.windowed-mode .actions{padding:7px 10px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .board-workspace.view-enter,.log-feed-row{animation:none!important}
+  .action,.primary-tab,.sub-tab,.pause-buttons button,.log-ticker{transition:none!important}
+}

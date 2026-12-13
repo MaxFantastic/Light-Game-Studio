@@ -1,0 +1,39 @@
+/* v1.4.2 · floating audio, five tabs and immersive console menu */
+.primary-nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+#journalArchive{display:none!important}
+.journal-page-log{max-height:65vh;overflow:auto;border:1px solid var(--line);border-radius:13px;background:var(--surface-deep);padding:10px 18px;margin:20px 0}
+.journal-page-log .log-entry{border-bottom:1px solid var(--line);padding:11px 0}
+.journal-page-log .log-entry:last-child{border-bottom:0}
+.journal-page-log .meta{font-size:11px;color:var(--muted);margin-bottom:4px}
+.journal-page-log .text{font-size:13px;line-height:1.65;color:var(--soft)}
+.music-float{position:fixed;right:10px;top:54%;z-index:90;width:54px;height:54px;filter:drop-shadow(0 6px 20px rgba(0,0,0,.32));transition:left .27s ease,right .27s ease,top .25s ease}
+.music-float.dragging{transition:none}
+.music-orb{display:flex;align-items:center;justify-content:center;width:54px;height:54px;padding:0;border-radius:50%;border:1px solid var(--strong-line);background:color-mix(in srgb,var(--surface) 87%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 5px 18px rgba(0,0,0,.25),inset 0 0 0 3px rgba(128,128,128,.05);cursor:grab;touch-action:none;user-select:none}
+.music-orb:active{cursor:grabbing}
+.music-orb svg{width:25px;height:25px;fill:none;stroke:var(--text);stroke-width:1.6}
+.music-orb.playing{outline:2px solid color-mix(in srgb,var(--soft) 36%,transparent);outline-offset:3px}
+.music-box{z-index:100;position:fixed;top:clamp(16px,11vh,100px);right:76px;max-height:min(78vh,690px)}
+.music-float[data-edge=left]~.music-box{right:auto;left:76px}
+.music-mix{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.music-mix-btn{border:1px solid var(--strong-line);background:var(--surface);color:var(--text);border-radius:10px;min-height:42px;cursor:pointer;padding:8px 9px;font-size:12px}
+.music-mix-btn:hover{background:var(--surface-hover)}
+.console-menu-trigger{font-size:13px!important;font-weight:600;letter-spacing:.04em;padding:10px 15px!important}
+.pause-overlay{display:none;position:fixed;inset:0;z-index:200;align-items:center;justify-content:center;padding:16px}
+.pause-overlay.open{display:flex}
+.pause-shade{position:absolute;inset:0;background:rgba(5,7,11,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pause-panel{position:relative;width:min(490px,94vw);padding:clamp(24px,4vw,44px);border:1px solid #555c67;background:linear-gradient(145deg,#1e2229,#101218);color:#edece8;border-radius:19px;box-shadow:0 35px 95px #000a;animation:pauseAppear .35s cubic-bezier(.2,.8,.2,1) both}
+.pause-kicker{font-size:10px;letter-spacing:.16em;color:#949ca7}
+.pause-mark{font-size:36px;margin:24px 0 8px;color:#9ca5b0;font-weight:300}
+.pause-panel h2{font-size:clamp(27px,5vw,37px);margin:0 0 12px;letter-spacing:-.04em}
+.pause-description{font-size:13px;line-height:1.8;color:#acb2b9;min-height:55px}
+.pause-description span{display:block}
+.pause-buttons{display:grid;gap:10px;margin-top:22px}
+.pause-buttons button{border:1px solid #414854;background:#262b32;color:#ebeef1;border-radius:11px;padding:15px 17px;cursor:pointer;text-align:left;font-size:14px;transition:background .15s,transform .15s}
+.pause-buttons button:hover{background:#353c46;transform:translateX(2px)}
+.pause-buttons button.pause-primary{background:#e8e8e4;color:#14171a;font-weight:700}
+.pause-buttons button.pause-quit{border-color:#5a4145;color:#edb9b9}
+.pause-buttons button:disabled{opacity:.5;cursor:default}
+.pause-tip{color:#88919c;font-size:11px;margin-top:19px;line-height:1.6}
+@keyframes pauseAppear{from{opacity:0;transform:scale(.975) translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:600px){.primary-nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.primary-tab{padding:9px 1px!important;font-size:12px}.primary-tab small{font-size:8px!important;letter-spacing:0!important}.primary-icon{font-size:17px!important}.music-float,.music-orb{width:48px;height:48px}.music-box{top:60px;left:2vw!important;right:2vw!important;width:96vw;max-height:78vh}.music-mix{gap:6px}.music-mix-btn{font-size:11px}.journal-page-log{max-height:60vh}}
+@media(prefers-reduced-motion:reduce){.music-float,.pause-panel{transition:none;animation:none}}

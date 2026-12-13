@@ -1,0 +1,53 @@
+/* v1.3.0 / 音乐盒：与操作音效分开管理 */
+.music-trigger{display:inline-flex;justify-content:center;align-items:center;gap:6px;min-height:36px;min-width:42px;padding:8px 10px}
+.music-trigger svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.music-trigger.on{border-color:var(--soft);color:var(--text);background:var(--surface-hover)}
+.music-trigger.playing svg{animation:music-gentle 2.5s ease-in-out infinite}
+@keyframes music-gentle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}
+.music-quick{min-width:42px;min-height:36px;padding:7px 10px;font-size:16px;font-weight:650;line-height:1}
+.music-box{display:none;position:fixed;top:84px;right:max(3vw,calc((100vw - 1180px)/2));width:min(395px,94vw);max-height:min(80vh,650px);overflow-y:auto;background:var(--card-bg);border:1px solid var(--strong-line);border-radius:17px;box-shadow:0 25px 85px #0006;z-index:90;padding:20px;animation:music-slide .18s ease-out;color:var(--text)}
+.music-box.open{display:block}
+@keyframes music-slide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.music-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
+.music-title{font-size:17px;letter-spacing:.06em;font-weight:650}
+.music-eyebrow{margin-top:4px;font-size:11px;color:var(--muted);letter-spacing:.06em}
+.music-close{background:transparent;border:1px solid var(--line);border-radius:8px;padding:5px 9px;color:var(--soft);font-size:20px;cursor:pointer}
+.music-now{border:1px solid var(--line);border-radius:12px;background:var(--surface-deep);padding:16px;margin-bottom:14px}
+.music-now-label{font-size:11px;color:var(--muted);letter-spacing:.12em;margin-bottom:8px}
+.music-current-title{font-size:19px;letter-spacing:-.015em;font-weight:650;overflow-wrap:anywhere}
+.music-current-artist{font-size:12px;color:var(--muted);margin-top:4px}
+.music-progress{width:100%;height:5px;margin:18px 0 3px;accent-color:var(--soft);cursor:pointer}
+.music-times{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;color:var(--muted);font-size:11px}
+.music-controls{display:flex;gap:9px;align-items:center;justify-content:center;margin-top:16px}
+.music-control{border:1px solid var(--strong-line);background:var(--surface);border-radius:10px;cursor:pointer;padding:10px 15px;min-width:55px;color:var(--text);font-size:14px}
+.music-control.main-control{background:var(--text);color:var(--bg);font-weight:650;min-width:95px}
+.music-control:hover{filter:brightness(1.12)}
+.music-list-label{font-size:11px;color:var(--muted);letter-spacing:.14em;margin:20px 0 8px}
+.music-tracklist{display:grid;gap:6px}
+.music-track{display:flex;align-items:center;width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer;text-align:left;color:var(--text);gap:11px}
+.music-track:hover{background:var(--surface-hover)}
+.music-track.active{border-color:var(--soft);background:var(--surface-hover)}
+.music-track-index{font-size:11px;color:var(--muted);width:20px;flex:0 0 20px;font-variant-numeric:tabular-nums}
+.music-track-body{flex:1;min-width:0}
+.music-track-name{display:block;font-size:13px;font-weight:590;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music-track-artist{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.music-playing-mark{font-size:14px;color:var(--soft)}
+.music-volume-group{display:grid;grid-template-columns:44px 1fr 42px;gap:12px;align-items:center;margin-top:18px;font-size:12px;color:var(--soft)}
+.music-volume-group input{width:100%;accent-color:var(--soft);cursor:pointer}
+.music-volume-number{text-align:right;font-variant-numeric:tabular-nums}
+.music-status{font-size:11px;color:var(--muted);line-height:1.5;margin-top:13px;min-height:18px}
+.music-box[aria-hidden="true"]{display:none}
+@media(max-width:600px){
+  .music-box{top:69px;right:2vw;width:96vw;padding:16px;max-height:81vh}
+  .music-trigger{min-width:36px;padding:6px 8px}.music-quick{min-width:36px;padding:6px 8px}
+  .music-current-title{font-size:17px}.music-top{margin-bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){.music-trigger.playing svg{animation:none}.music-box{animation:none}}
+
+/* v1.4.1: a forgiving seek target (original 5px bar was difficult to drag). */
+.music-progress{height:18px;display:block;touch-action:pan-y;cursor:ew-resize;padding:0;margin:14px 0 1px}
+.music-progress::-webkit-slider-runnable-track{height:6px;border-radius:99px}
+.music-progress::-webkit-slider-thumb{cursor:grab}
+.music-seek-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;color:var(--muted);font-size:11px}
+.music-seek-controls button{padding:6px 11px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:8px;cursor:pointer}
+.music-seek-controls button:hover{background:var(--surface-hover)}

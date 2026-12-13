@@ -1,0 +1,117 @@
+/* BALANCE v1.4.7 — restores the actual, visible day / night sky.
+   The game UI remains light and legible; ONLY the ambient backdrop gets dark. */
+:root {
+  --sky-darkness: 0;
+  --sky-heading: #17212c;
+  --sky-eyebrow: #657484;
+}
+body[data-theme="day"] {
+  --sky-darkness: 0;
+  --sky-heading: #17212c;
+  --sky-eyebrow: #657484;
+}
+body[data-theme="dawn"] {
+  --sky-darkness: .26;
+  --sky-heading: #17212c;
+  --sky-eyebrow: #546778;
+}
+body[data-theme="dusk"] {
+  --sky-darkness: .79;
+  --sky-heading: #f6f9fc;
+  --sky-eyebrow: #d8e5ed;
+}
+body[data-theme="night"] {
+  --sky-darkness: 1;
+  --sky-heading: #f8fbff;
+  --sky-eyebrow: #d7e4f1;
+}
+/* Keep the cool white daytime design and its grid. Let the second layer become
+   a genuinely dark blue-black scene, not a faint gray-blue tint. */
+body:not(.wallpaper-enabled)::before {
+  display: block !important;
+  z-index: 0 !important;
+  opacity: 1 !important;
+  background:
+    radial-gradient(ellipse at 80% 10%, rgba(164,194,214,.30), transparent 40%),
+    linear-gradient(90deg, rgba(75,104,127,.10) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(75,104,127,.10) 1px, transparent 1px),
+    linear-gradient(127deg,#fdfefe 0%,#f2f6fa 54%,#e6edf4 100%) !important;
+  background-size: auto, 46px 46px, 46px 46px, auto !important;
+  transition: none !important;
+}
+body:not(.wallpaper-enabled)::after {
+  display: block !important;
+  z-index: 0 !important;
+  opacity: var(--sky-darkness) !important;
+  background:
+    radial-gradient(ellipse at 76% 10%, rgba(104,157,193,.31), transparent 36%),
+    linear-gradient(90deg, rgba(167,208,234,.09) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(167,208,234,.08) 1px, transparent 1px),
+    linear-gradient(150deg,#152e49 0%,#0b192e 54%,#050b16 100%) !important;
+  background-size: auto, 46px 46px, 46px 46px, auto !important;
+  transition: opacity 1.9s cubic-bezier(.22,.61,.36,1) !important;
+  will-change: opacity;
+}
+/* Brand and footer are outside the cards. They must change contrast with sky. */
+body:not(.wallpaper-enabled)[data-theme] .brand h1,
+body:not(.wallpaper-enabled)[data-theme] .brand .subtitle,
+body:not(.wallpaper-enabled)[data-theme] .brand .eyebrow,
+body:not(.wallpaper-enabled)[data-theme] .credit,
+body:not(.wallpaper-enabled)[data-theme] .credit strong {
+  transition: color 1.6s ease !important;
+}
+body:not(.wallpaper-enabled):is([data-theme="night"],[data-theme="dusk"]) .brand h1,
+body:not(.wallpaper-enabled):is([data-theme="night"],[data-theme="dusk"]) .credit strong {
+  color: var(--sky-heading) !important;
+}
+body:not(.wallpaper-enabled):is([data-theme="night"],[data-theme="dusk"]) :is(.brand .eyebrow,.brand .subtitle,.credit) {
+  color: var(--sky-eyebrow) !important;
+}
+/* Light cards and dark ink stay stable throughout the phases; this avoids the
+   gray-on-gray regressions from the earlier bright visual overhaul. */
+body[data-theme] :is(.overview.card,.game-board.card) {
+  background: linear-gradient(180deg,rgba(255,255,255,.98),rgba(245,249,252,.965)) !important;
+  color: #17222e !important;
+  border-color: rgba(82,108,130,.31) !important;
+}
+body[data-theme] :is(.overview.card,.game-board.card) :is(.location,.clock .time,.overview-amount,.stat-row .value) {
+  color: #15202b !important;
+}
+body[data-theme] .mini-btn.console-menu-trigger {
+  background: rgba(250,252,254,.98) !important;
+  color: #15202b !important;
+  border-color: rgba(80,103,124,.48) !important;
+}
+/* The user's own image is never tinted by the ambient sky behind it. */
+body.wallpaper-enabled::before,
+body.wallpaper-enabled::after {
+  will-change: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not(.wallpaper-enabled)::after,
+  body:not(.wallpaper-enabled)[data-theme] .brand h1,
+  body:not(.wallpaper-enabled)[data-theme] .brand .subtitle,
+  body:not(.wallpaper-enabled)[data-theme] .brand .eyebrow {
+    transition: none !important;
+  }
+}
+/* The v1.4.6.1 decorative ::after was a clipped, offset polygon on the
+   right-hand side. Reset its GEOMETRY as well as its colors: otherwise only
+   a narrow diagonal strip turns dark when night arrives. */
+body:not(.wallpaper-enabled)::after {
+  position: fixed !important;
+  inset: 0 !important;
+  left: 0 !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  clip-path: none !important;
+  mask-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}

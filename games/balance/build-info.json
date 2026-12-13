@@ -1,0 +1,18 @@
+{
+  "Installer": "E:\\Game_Dev\\Codex_dev\\BALANCE_v1.4.9\\BALANCE_Setup_1.4.9_Offline_x64.exe",
+  "Bytes": 277744928,
+  "SHA256": "AA88E239EF986CF67DB8F91C14014655AA45F646DEF2C583EF55F878DF3ED69B",
+  "Compiler": "C:\\Program Files (x86)\\Inno Setup 6\\ISCC.exe",
+  "PackageVersion": "1.4.9.1",
+  "Runtime": {
+    "url": "https://go.microsoft.com/fwlink/p/?LinkId=2124701",
+    "filename": "MicrosoftEdgeWebView2RuntimeInstallerX64.exe",
+    "sha256": "0625fb5c1e75be58a164e14f95aa58a3e5badb859b3d17c952385f3e4a9ff3e8",
+    "bytes": 214156024,
+    "signer": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+    "installerProductVersion": "1.3.287.9",
+    "minimumRuntimeVersion": "149.0.4022.0",
+    "retrievedOn": "2026-10-17"
+  },
+  "DesktopDLLSHA256": "142623F33FEADD9C0E8D24D9B0CAA6F6008E5C37711EADECEA1DB8E27FA67E48"
+}

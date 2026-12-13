@@ -1,0 +1,16 @@
+/* v1.4.4 · local customization and market */
+.personal-music-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.personal-music-tools label{cursor:pointer;font-size:12px}
+.personal-help{font-size:11px;line-height:1.65;color:var(--muted);margin:10px 0}
+.music-track .custom-remove{font-size:12px;padding:5px 9px;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--soft);cursor:pointer}
+.wallpaper-overlay{display:none;position:fixed;inset:0;background:rgba(2,5,12,.72);backdrop-filter:blur(14px);z-index:120;place-items:center;padding:18px}
+.wallpaper-overlay.open{display:grid}
+.wallpaper-panel{width:min(510px,100%);border:1px solid var(--strong-line);border-radius:22px;padding:26px;background:var(--card-bg);box-shadow:0 30px 80px #0008}
+.wallpaper-panel h2{font-size:25px;margin:14px 0}
+.wallpaper-panel p{color:var(--muted);line-height:1.7}
+.wallpaper-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.wallpaper-panel button,.wallpaper-actions label{padding:11px 14px;background:var(--surface);border:1px solid var(--strong-line);border-radius:9px;color:var(--text);cursor:pointer}
+body.wallpaper-enabled::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(9,12,18,.43),rgba(10,13,19,.68)),var(--balance-wallpaper);background-size:cover;background-position:center;opacity:.95;transition:opacity .5s ease}
+body.wallpaper-enabled .shell,body.wallpaper-enabled footer{position:relative;z-index:1}
+body.wallpaper-enabled .game-board,body.wallpaper-enabled .overview{backdrop-filter:blur(20px) saturate(1.25);-webkit-backdrop-filter:blur(20px) saturate(1.25)}
+@media(max-width:600px){.wallpaper-panel{padding:18px}}

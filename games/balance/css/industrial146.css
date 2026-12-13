@@ -1,0 +1,92 @@
+/* BALANCE 1.4.6 | Corporate Industrial / Optical Interface
+ * Global right-angle geometry. Neo Sans is resolved from the player's installed fonts.
+ * No third-party font binaries are redistributed in this project. */
+@font-face{font-family:'BALANCE Neo Sans';src:local('Neo Sans Light'),local('NeoSans-Light');font-style:normal;font-weight:300;font-display:swap}
+@font-face{font-family:'BALANCE Neo Sans';src:local('Neo Sans'),local('NeoSans');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'BALANCE Neo Sans';src:local('Neo Sans Medium'),local('NeoSans-Medium');font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:'BALANCE Neo Sans';src:local('Neo Sans Bold'),local('NeoSans-Bold');font-style:normal;font-weight:700;font-display:swap}
+:root{--balance-neo:'BALANCE Neo Sans','Neo Sans','NeoSans','Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif;--industrial-blue:#507a91;--industrial-duration:145ms;--industrial-ease:cubic-bezier(.23,.73,.29,1)}
+html,body,button,input,select,textarea{font-family:var(--balance-neo)!important}
+/* v1.4.9: keep the opening unchanged; in-game shapes are defined in rounded149.css. */
+.intro-overlay,.intro-overlay *,.intro-overlay *::before,.intro-overlay *::after{border-radius:0!important}
+:where(button,input[type='button'],input[type='submit'],a){-webkit-tap-highlight-color:transparent}
+:where(button,a):focus-visible{outline:2px solid var(--industrial-blue);outline-offset:3px}
+/* Hard-edged border language with one understated signal color. */
+.primary-tab,.sub-tab,.action,.small-action,.mini-btn,.mission-shortcut,.property-card,.commerce-item,.pause-buttons button{transition-duration:130ms!important;transition-timing-function:linear!important}
+.primary-tab.active::after{height:3px!important;bottom:0!important;top:auto!important}
+.overview.card,.game-board.card,.secondary-stats,.primary-tab,.pause-panel,.music-box{border-style:solid!important}
+/* Straight-edged glass refraction remains understated and readable over wallpapers. */
+@supports ((backdrop-filter:blur(6px)) or (-webkit-backdrop-filter:blur(6px))){
+ .overview.card,.game-board.card,.primary-tab,.pause-panel,.music-box{
+   background-image:linear-gradient(117deg,rgba(255,255,255,.2) 0%,transparent 35%,rgba(104,146,171,.075) 100%)!important;
+   backdrop-filter:blur(30px) saturate(145%)!important;
+   -webkit-backdrop-filter:blur(30px) saturate(145%)!important;
+   box-shadow:inset 1px 1px 0 rgba(255,255,255,.3),0 12px 28px rgba(13,27,39,.10)!important;
+ }
+}
+/* New opening: enterprise command-terminal briefing without imitating a game asset. */
+.intro-overlay{
+ background:#090e15!important;color:#e9f0f4!important;
+ transition:opacity .42s linear,visibility .42s linear!important;
+}
+.intro-overlay::before{
+ inset:0!important;left:0!important;top:0!important;width:auto!important;aspect-ratio:auto!important;
+ transform:none!important;border-radius:0!important;opacity:1!important;animation:none!important;
+ background:linear-gradient(90deg,rgba(67,109,139,.08) 1px,transparent 1px),linear-gradient(0deg,rgba(67,109,139,.08) 1px,transparent 1px)!important;
+ background-size:46px 46px!important;mask-image:linear-gradient(90deg,#000,transparent 94%);
+}
+.intro-overlay::after{
+ content:''!important;position:absolute!important;top:0!important;left:0!important;right:auto!important;bottom:0!important;
+ width:5px!important;height:100%!important;transform:none!important;opacity:1!important;
+ background:linear-gradient(180deg,#8eb0c3 0 24%,#2a4155 24% 73%,#8eb0c3 73% 76%,transparent 76%)!important;
+}
+.intro-grain{opacity:.15!important;background:repeating-linear-gradient(to bottom,rgba(180,212,230,.035) 0 1px,transparent 1px 5px)!important;animation:balanceScan 7s linear infinite!important}
+.intro-grid-overlay{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 80% at 81% 58%,rgba(45,78,104,.2),transparent 75%);z-index:0}
+.intro-grid-overlay::before{content:'';position:absolute;right:5%;top:12%;width:min(43vw,510px);aspect-ratio:1;border:1px solid rgba(142,176,196,.14);background:repeating-linear-gradient(90deg,transparent 0 44px,rgba(142,176,196,.045) 44px 45px),repeating-linear-gradient(0deg,transparent 0 44px,rgba(142,176,196,.045) 44px 45px);clip-path:polygon(13% 0,100% 0,100% 88%,86% 100%,0 100%,0 13%)}
+.intro-grid-overlay::after{content:'+';position:absolute;top:31%;right:21%;font-size:180px;line-height:1;color:rgba(137,173,197,.07);font-family:monospace}
+.intro-panel{
+ width:min(1080px,calc(100vw - 112px))!important;max-width:none!important;
+ padding:56px 0 46px!important;text-align:left!important;
+ display:grid;grid-template-columns:minmax(0,1.45fr) minmax(225px,.65fr);grid-auto-flow:row;
+ position:relative;gap:0 65px;align-items:start;
+}
+.intro-panel::before{content:'';position:absolute;inset:26px 0 20px;border-top:1px solid rgba(171,199,217,.3);border-bottom:1px solid rgba(171,199,217,.3);pointer-events:none}
+.intro-panel::after{content:'';position:absolute;right:0;top:26px;height:10px;width:82px;background:linear-gradient(90deg,#9ab6c6 0 40%,transparent 40% 52%,#587b93 52% 100%);opacity:.8}
+.intro-top,.intro-line,.intro-symbol,.intro-panel h1,.intro-english,.intro-description,.intro-start,.intro-resume,.intro-hint{opacity:1!important;animation:none!important;filter:none!important;transform:none!important}
+.intro-top{grid-column:1/-1;padding:24px 0 16px!important;font-size:11px!important;letter-spacing:.28em!important;color:#90a9bb!important;border-bottom:1px solid rgba(145,181,203,.16)}
+.intro-line{grid-column:1/-1;margin:0 0 43px!important;width:100%!important;height:1px!important;background:linear-gradient(90deg,#9bb7c9 0 18%,transparent 18% 100%)!important}
+.intro-symbol{grid-column:1;font-size:12px!important;letter-spacing:.23em!important;color:#8eaabd!important;margin:0 0 10px!important;align-self:end}
+.intro-symbol span{color:#8fa8b7!important;padding:0 8px!important}
+.intro-panel h1{grid-column:1;position:relative;font-size:clamp(74px,9vw,142px)!important;line-height:1.04!important;font-weight:700!important;letter-spacing:.035em!important;text-indent:0!important;margin:0!important;color:#f0f4f6!important;text-shadow:none!important}
+.intro-panel h1 span{font-weight:300!important;color:#d3e1ea!important}
+.intro-english{grid-column:1;letter-spacing:.48em!important;text-indent:0!important;margin-top:14px!important;font-size:18px!important;color:#9db7c8!important}
+.intro-description{grid-column:1;line-height:2!important;letter-spacing:.04em!important;color:#b2c0c9!important;font-size:14px!important;margin:42px 0 24px!important;padding-left:18px;border-left:3px solid #7096ad}
+.intro-start{grid-column:1;justify-self:start;align-self:start;display:inline-flex;align-items:center;justify-content:space-between;min-width:270px!important;padding:18px 20px!important;margin-top:12px;border:1px solid #8aaec1!important;background:#cfdee6!important;color:#0c1823!important;font-size:15px!important;font-weight:700!important;letter-spacing:.18em!important;text-indent:0!important;cursor:pointer;transition:background .16s linear,border .16s linear!important}
+.intro-start span{margin-left:55px!important;font-size:18px}
+.intro-start:hover{background:#eff5f7!important;border-color:#f1f8fd!important;box-shadow:inset 4px 0 0 #365b72!important;transform:none!important}
+.intro-start:active{background:#93b7ca!important}
+.intro-resume{grid-column:1;letter-spacing:.11em!important;color:#9aaebc!important;margin-top:17px!important}
+.intro-hint{grid-column:1;margin-top:29px!important;letter-spacing:.06em!important;color:#718897!important}
+.intro-terminal{grid-column:2;grid-row:3 / span 7;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:0;border-left:1px solid rgba(136,169,191,.3);padding:28px 0 18px 26px;min-height:368px;color:#91aabc;animation:briefingEnter .48s .34s both}
+.intro-terminal-label{font:500 11px/1.6 var(--balance-neo);letter-spacing:.2em;color:#8daac0;margin-bottom:28px}
+.intro-terminal-row{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid rgba(144,180,203,.24);font-size:12px;letter-spacing:.07em}
+.intro-terminal-row strong{color:#e1e9ee;font-weight:500;text-align:right}
+.intro-terminal-row:last-of-type{border-bottom:1px solid rgba(144,180,203,.24)}
+.intro-terminal-signal{height:4px;margin-top:28px;background:linear-gradient(90deg,#8ca9b9 0 32%,#4e7790 32% 51%,#182c3a 51% 78%,transparent 78%)}
+.intro-terminal-note{font-size:10px;line-height:1.8;letter-spacing:.11em;color:#668296;margin-top:12px}
+.intro-panel > :not(.intro-terminal){animation:briefingEnter .48s both!important}
+.intro-top{animation-delay:0s!important}.intro-line{animation-delay:.08s!important}.intro-symbol{animation-delay:.16s!important}.intro-panel h1{animation-delay:.21s!important}.intro-english{animation-delay:.27s!important}.intro-description{animation-delay:.34s!important}.intro-start{animation-delay:.46s!important}.intro-resume,.intro-hint{animation-delay:.52s!important}
+@keyframes briefingEnter{from{opacity:0;clip-path:inset(0 100% 0 0);translate:0 6px}to{opacity:1;clip-path:inset(0 0 0 0);translate:0 0}}
+@keyframes balanceScan{to{background-position:0 42px}}
+@media(max-width:720px){
+ .intro-panel{width:calc(100vw - 44px)!important;display:block;padding:40px 0 26px!important}
+ .intro-panel::before{inset:12px 0}
+ .intro-terminal{display:none}
+ .intro-line{margin-bottom:27px!important}
+ .intro-panel h1{font-size:clamp(68px,15vw,110px)!important}
+ .intro-english{font-size:12px!important;letter-spacing:.32em!important}
+ .intro-description{margin:34px 0 18px!important;font-size:12px!important}
+ .intro-start{width:100%;max-width:320px;min-width:0!important}
+ .intro-hint{margin-top:21px!important}
+}
+@media(prefers-reduced-motion:reduce){.intro-overlay .intro-panel > *,.intro-grain,.intro-terminal{animation:none!important;transition:none!important;opacity:1!important;translate:0!important}}

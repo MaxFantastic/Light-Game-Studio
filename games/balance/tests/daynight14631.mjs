@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const css=fs.readFileSync('css/daynight14631.css','utf8');
+const html=fs.readFileSync('index.html','utf8');
+for(const phase of ['dawn','day','dusk','night']) assert(css.includes(`body[data-theme="${phase}"]`),`missing ${phase}`);
+assert(css.includes('--sky-darkness: 0;')&&css.includes('--sky-darkness: 1;'),'day/night should have clearly distinct overlay strengths');
+assert(css.includes('linear-gradient(150deg,#152e49 0%,#0b192e 54%,#050b16 100%)'),'night needs a genuinely dark background');
+assert(css.includes('opacity: var(--sky-darkness) !important'),'overlay must follow theme');
+assert(css.includes('transition: opacity 1.9s'),'time transition should be animated');
+assert(css.includes('clip-path: none !important'),'legacy background polygon clipping must be cleared');
+assert(css.includes('width: 100vw !important'),'sky overlay must fill viewport');
+assert(css.includes('body.wallpaper-enabled::before'),'custom wallpapers are protected');
+assert(html.includes('css/daynight14631.css'),'CSS missing in page');
+assert(fs.readFileSync('artifacts/browser-compatibility/BALANCE_v1.4.9_Standalone.html','utf8').includes('--sky-darkness'),'offline version is missing CSS');
+console.log('PASS day/night v1.4.9 contrast, animated night sky, wallpaper isolation, offline CSS');

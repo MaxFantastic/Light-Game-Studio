@@ -1,0 +1,57 @@
+/* Short industrial transitions and action scenes; no game rules live here. */
+#boardWorkspace{position:relative}
+.bal-route-indicator{display:none;position:absolute;inset:0;z-index:8;pointer-events:none;align-items:flex-start;padding:24px;background:linear-gradient(105deg,#edf4f9f5,#edf4f9dd);color:#4a6678;font-size:11px;letter-spacing:.18em}
+.bal-route-indicator::after{content:'';position:absolute;left:0;top:0;height:2px;width:100%;background:#64acbb;transform-origin:left;animation:balScan148 320ms ease-out both}
+.bal-route-main>.bal-route-indicator{display:flex;animation:balRouteCover148 320ms ease-out both}
+.bal-route-main>#scene,.bal-route-main>#actions{animation:balContent148 320ms ease-out both}
+.bal-route-sub>#scene,.bal-route-sub>#actions{animation:balContent148 170ms ease-out both}
+@keyframes balRouteCover148{0%,20%{opacity:1}100%{opacity:0}}
+@keyframes balContent148{from{opacity:.2;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes balScan148{from{transform:scaleX(.03)}to{transform:scaleX(1)}}
+.bal-action-overlay{position:fixed;inset:0;z-index:450;display:none;align-items:center;justify-content:center;pointer-events:auto;background:#dfeaf2c9;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.bal-action-overlay.open{display:flex;animation:balAction148 var(--action-duration) ease-in-out both}
+.bal-action-card{width:min(360px,85vw);padding:30px 34px;border:1px solid #adc0cf;background:#f8fbfdf5;color:#233e51;box-shadow:0 16px 70px #132e4026}
+.bal-action-code{display:block;font-size:10px;font-weight:700;letter-spacing:.2em;color:#647e90}
+.bal-action-card h2{margin:18px 0 8px;font-size:25px;font-weight:500;letter-spacing:.05em}
+.bal-action-card p{font-size:12px;color:#627b8b;margin:0 0 24px}
+.bal-action-track{height:2px;background:#d5e3ec;overflow:hidden}.bal-action-track span{display:block;width:100%;height:100%;background:#477f98;transform-origin:left;animation:balScan148 var(--action-duration) linear both}
+.bal-action-symbol{display:flex;align-items:flex-end;gap:8px;height:35px;margin-top:24px}
+.bal-action-symbol i{display:block;width:8px;height:14px;background:#719baa;animation:balBars148 .6s ease-in-out infinite alternate}
+.bal-action-symbol i:nth-child(2){height:24px;animation-delay:.08s}.bal-action-symbol i:nth-child(3){height:34px;animation-delay:.16s}.bal-action-symbol i:nth-child(4){height:23px;animation-delay:.24s}
+[data-kind="eat"] .bal-action-symbol{width:58px;border-bottom:3px solid #719baa;align-items:center;justify-content:center}
+[data-kind="eat"] .bal-action-symbol i{width:6px;height:6px!important;animation:balMeal148 .46s ease-in both}
+[data-kind="tidy"] .bal-action-symbol i{width:16px;height:16px!important;animation:balTidy148 .48s ease-out both}
+[data-kind="rest"] .bal-action-symbol i,[data-kind="drink"] .bal-action-symbol i{animation:balBreathe148 .52s ease-out both}
+[data-kind="walk"] .bal-action-symbol i{animation:balWalk148 .48s ease-out both}
+[data-kind="buy"] .bal-action-symbol{border-left:2px solid #719baa;transform:rotate(-45deg);height:25px;width:44px}
+[data-kind="buy"] .bal-action-symbol i{display:none}
+[data-kind="buy"] .bal-action-symbol::after{content:'';display:block;height:2px;width:40px;background:#719baa;animation:balScan148 .36s ease-out both}
+.bal-action-overlay[data-kind="sleep"]{background:#070d15;backdrop-filter:none;color:#cedce8;animation:balSleep148 1250ms ease-in-out both}
+[data-kind="sleep"] .bal-action-card{background:transparent;border:0;box-shadow:none;text-align:center;color:#cedce8}
+[data-kind="sleep"] .bal-action-symbol{justify-content:center}
+[data-kind="sleep"] .bal-action-code,[data-kind="sleep"] .bal-action-card p{color:#829bad}
+[data-kind="sleep"] .bal-action-track{background:#1a2935}
+@keyframes balAction148{0%{opacity:0}15%,72%{opacity:1}100%{opacity:0}}
+@keyframes balSleep148{0%{opacity:0}35%,50%{opacity:1}100%{opacity:0}}
+@keyframes balBars148{to{transform:scaleY(.5);opacity:.5}}
+@keyframes balMeal148{to{transform:translateY(-18px);opacity:0}}
+@keyframes balTidy148{from{transform:translateY(-12px) rotate(25deg);opacity:.2}to{transform:none;opacity:1}}
+@keyframes balBreathe148{50%{transform:scale(1.2);opacity:.6}100%{transform:scale(1)}}
+@keyframes balWalk148{from{transform:translateX(-20px);opacity:.1}to{transform:translateX(12px);opacity:1}}
+.pause-panel{width:min(620px,94vw)!important;max-height:92vh;overflow-y:auto}
+.pause-buttons{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px!important}
+.pause-buttons .pause-primary{grid-column:1/-1}
+.bal-motion-setting{display:flex;align-items:center;gap:9px;margin:17px 0 4px;font-size:12px;color:#567081}
+.bal-motion-setting input{accent-color:#477f98}
+.bal-import-overlay{display:none;position:fixed;inset:0;z-index:550;align-items:center;justify-content:center;background:#152c4599;padding:18px;backdrop-filter:blur(5px)}
+.bal-import-overlay.open{display:flex}
+.bal-import-panel{width:min(480px,95vw);max-height:90vh;overflow:auto;background:#f5f9fc;border:1px solid #a4bacb;color:#243c50;padding:30px}
+.bal-import-panel h2{font-size:24px;margin:10px 0 18px}.bal-import-panel p{font-size:13px;line-height:1.8;color:#516c80}
+.bal-import-details{border-block:1px solid #c5d3df;padding:12px 0;margin:16px 0;display:grid;gap:7px;font-size:13px}
+.bal-import-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.bal-import-buttons button{padding:12px 16px;border:1px solid #adc1d0;background:#e5eef5;color:#243c50;cursor:pointer}
+.bal-import-buttons button:last-child{background:#335c78;color:#fff;border-color:#335c78}
+.bal-import-status{color:#9c423b!important;min-height:1.5em}
+body.bal-reduced-motion .bal-route-indicator{display:none!important}
+body.bal-reduced-motion .bal-route-main>#scene,body.bal-reduced-motion .bal-route-main>#actions,body.bal-reduced-motion .bal-route-sub>#scene,body.bal-reduced-motion .bal-route-sub>#actions{animation:none!important}
+@media(prefers-reduced-motion:reduce){.bal-route-indicator{display:none!important}.bal-route-main>#scene,.bal-route-main>#actions,.bal-route-sub>#scene,.bal-route-sub>#actions{animation:none!important}}
+@media(max-width:560px){.pause-buttons{grid-template-columns:1fr}.pause-panel{padding:22px!important}.bal-import-panel{padding:22px}}

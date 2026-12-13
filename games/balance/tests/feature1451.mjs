@@ -1,0 +1,15 @@
+import fs from 'fs';
+import assert from 'assert';
+const html=fs.readFileSync('index.html','utf8');
+const css=fs.readFileSync('css/refinement145.css','utf8');
+const main=fs.readFileSync('js/main.js','utf8');
+const view=fs.readFileSync('js/ui/view.js','utf8');
+assert(html.includes('id="logTicker"'),'recent log ticker container missing');
+assert(html.includes('id="logTickerList"'),'recent log ticker list missing');
+assert(html.includes('class="pause-btn-icon"'),'pause button icon cell missing');
+assert(html.includes('class="pause-btn-label"'),'pause button label cell missing');
+assert(css.includes('.primary-nav::before'),'primary nav rounded frame missing');
+assert(css.includes('.log-ticker'),'log ticker styles missing');
+assert(main.includes('switchTab("history")'),'log ticker quick navigation missing');
+assert(view.includes('updateLogFeed(state.logs') && fs.readFileSync('js/ui/log-feed.js','utf8').includes('slice(0,5)'), 'recent 5 logs rendering missing');
+console.log('PASS v1.4.5.1: rounded primary tabs, aligned pause menu, recent survival log ticker');

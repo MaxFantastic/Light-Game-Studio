@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+*.log
+.cache/
+.tools/
+artifacts/
+desktop/**/bin/
+desktop/**/obj/
+release/BALANCE_WebView_Preview/
+release/installer/

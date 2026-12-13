@@ -1,0 +1,169 @@
+/* BALANCE v1.4.6.3 | Unified daytime / dusk / night visual system.
+   Time modifies the outside scene. Foreground surfaces always keep an accessible light substrate.
+   CSS-only, offline-friendly, fully compatible with custom wallpapers. */
+:root{
+ --ui-bg:#eff2f5;--ui-ink:#18222e;--ui-ink-muted:#667483;
+ --ui-card-strong:rgba(255,255,255,.96);--ui-card-solid:rgba(250,252,254,.94);
+ --ui-card-soft:rgba(249,251,253,.91);--ui-line-strong:rgba(78,102,121,.33);
+ --ui-line-soft:rgba(78,102,121,.19);--ui-shadow-strong:0 17px 44px rgba(28,48,67,.12);
+ --ambient-night-opacity:0;--ambient-geo-opacity:.48;--signal:#44687f;
+}
+body[data-theme="day"]{
+ --ui-bg:#f0f3f6;--ambient-night-opacity:0;--ambient-geo-opacity:.44;--signal:#476f89;
+ --ui-card-strong:rgba(255,255,255,.96);--ui-card-solid:rgba(249,251,253,.94);
+ --ui-card-soft:rgba(249,251,253,.91);--ui-shadow-strong:0 15px 40px rgba(38,59,79,.10);
+}
+body[data-theme="dawn"]{
+ --ui-bg:#eff1f2;--ambient-night-opacity:.16;--ambient-geo-opacity:.52;--signal:#667e8e;
+ --ui-card-strong:rgba(255,255,255,.965);--ui-card-solid:rgba(252,251,251,.94);
+ --ui-card-soft:rgba(251,250,250,.92);--ui-shadow-strong:0 16px 44px rgba(55,67,78,.12);
+}
+body[data-theme="dusk"]{
+ --ui-bg:#e4ebf1;--ambient-night-opacity:.49;--ambient-geo-opacity:.64;--signal:#42617a;
+ --ui-card-strong:rgba(255,255,255,.985);--ui-card-solid:rgba(247,250,253,.975);
+ --ui-card-soft:rgba(248,251,254,.96);--ui-shadow-strong:0 20px 48px rgba(28,45,64,.16);
+}
+body[data-theme="night"]{
+ --ui-bg:#dce5ee;--ambient-night-opacity:.86;--ambient-geo-opacity:.73;--signal:#395e7a;
+ --ui-card-strong:rgba(255,255,255,.995);--ui-card-solid:rgba(247,250,253,.99);
+ --ui-card-soft:rgba(248,251,254,.98);--ui-shadow-strong:0 22px 54px rgba(17,34,52,.20);
+}
+/* The old dark theme values caused dark-on-dark and white-on-white collisions.
+   Keep consistent functional tokens for all four phases without modifying simulation state. */
+body[data-theme]{
+ --bg:var(--ui-bg);--panel:#f8fafc;--panel2:#f2f5f8;
+ --card-bg:#f9fbfd;--surface:#f5f8fa;--surface-hover:#eaf1f5;
+ --surface-deep:#eef3f7;--line:#d0d9e1;--strong-line:#abbac7;
+ --text:#18222e;--muted:#657484;--soft:#435a6c;
+ --scene-text:#344554;--quote-text:#53697b;--log-text:#435565;
+ --event-bg:#f4f7fa;--event-text:#344554;--bar-bg:#d1dbe3;
+ --industrial-blue:var(--signal);--glass-stroke:rgba(255,255,255,.92);
+ --good:#276c48;--danger:#a63f4a;--warn:#865d2c;
+ --ui-ink:#18222e;--ui-ink-soft:#435465;--ui-ink-muted:#657484;
+ color:var(--ui-ink);background-color:var(--ui-bg)!important;
+ transition:background-color 1.55s ease,color .3s ease;
+}
+/* Geometry: light corporate paper & coordinate lines, plus a dedicated translucent night layer.
+   Never apply a global brightness/filter to the game tree. */
+body:not(.wallpaper-enabled)::before{
+ z-index:0!important;opacity:1!important;
+ background:
+   linear-gradient(90deg,rgba(83,110,132,.085) 1px,transparent 1px),
+   linear-gradient(0deg,rgba(83,110,132,.085) 1px,transparent 1px),
+   radial-gradient(ellipse at 80% 10%,rgba(167,191,208,.32),transparent 42%),
+   linear-gradient(125deg,#fcfdfd 0%,#f2f6f9 53%,#e5ecf3 100%)!important;
+ background-size:42px 42px,42px 42px,auto,auto!important;
+ transition:none!important;
+}
+body:not(.wallpaper-enabled)::after{
+ z-index:0!important;opacity:var(--ambient-night-opacity)!important;
+ background:
+   linear-gradient(125deg,transparent 0 49%,rgba(69,99,125,.12) 49% 49.4%,transparent 49.4% 100%),
+   radial-gradient(ellipse at 82% 16%,rgba(74,120,157,.23),transparent 42%),
+   linear-gradient(145deg,rgba(143,163,181,.08),rgba(111,139,164,.38))!important;
+ background-size:auto,auto,auto!important;
+ transition:opacity 1.65s cubic-bezier(.22,.61,.36,1)!important;
+}
+/* User wallpaper retains its own background; no extra white corporate scene over it. */
+body.wallpaper-enabled::before{
+ z-index:0!important;opacity:var(--wallpaper-image-opacity,.55)!important;
+ background:var(--balance-wallpaper) center/cover no-repeat!important;
+ transition:opacity .33s ease!important;
+}
+body.wallpaper-enabled::after{
+ display:block!important;z-index:0!important;
+ background:var(--wallpaper-tint,rgb(236,240,241))!important;
+ opacity:var(--wallpaper-cover-alpha,.4)!important;
+ transition:opacity .33s ease,background-color 1.3s ease!important;
+}
+body:not(.wallpaper-enabled) .shell,body:not(.wallpaper-enabled) .credit{position:relative;z-index:1}
+/* Primary glass layer: decisive edges and solid-enough substrate even at night. */
+body[data-theme] .overview.card,
+body[data-theme] .game-board.card{
+ background:linear-gradient(180deg,var(--ui-card-strong),var(--ui-card-solid))!important;
+ background-color:var(--card-bg)!important;
+ border:1px solid var(--ui-line-strong)!important;
+ color:var(--ui-ink)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.92),var(--ui-shadow-strong)!important;
+ backdrop-filter:blur(14px) saturate(120%)!important;
+ -webkit-backdrop-filter:blur(14px) saturate(120%)!important;
+}
+body[data-theme] .secondary-stats{
+ background:rgba(249,251,253,.91)!important;border:1px solid var(--ui-line-soft)!important;
+ box-shadow:0 4px 20px rgba(40,63,82,.06)!important;color:var(--ui-ink-soft)!important;
+}
+body[data-theme] .primary-tab,
+body[data-theme] .primary-tab.active{
+ background:var(--ui-card-soft)!important;background-image:none!important;
+ color:var(--ui-ink)!important;border:1px solid var(--ui-line-soft)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 8px 24px rgba(44,66,88,.08)!important;
+ backdrop-filter:blur(12px) saturate(120%)!important;
+ -webkit-backdrop-filter:blur(12px) saturate(120%)!important;
+}
+body[data-theme] .primary-tab.active{
+ background:var(--ui-card-strong)!important;border-color:var(--ui-line-strong)!important;
+ box-shadow:inset 0 1px 0 #fff,0 12px 27px rgba(37,62,84,.12)!important;
+}
+body[data-theme] .primary-tab.active::after{background:var(--signal)!important;height:3px!important}
+body[data-theme] .board-toolbar,body[data-theme] .sub-nav{
+ background:rgba(246,249,252,.90)!important;color:var(--ui-ink)!important;
+ border-color:var(--ui-line-soft)!important;
+}
+body[data-theme] .sub-tab,body[data-theme] .sub-tab.active{
+ background:transparent!important;color:var(--ui-ink-soft)!important;border-color:transparent!important;
+}
+body[data-theme] .sub-tab.active{
+ color:var(--ui-ink)!important;background:rgba(226,236,244,.87)!important;
+ border-left:3px solid var(--signal)!important;font-weight:700!important;
+}
+/* Secondary controls: preserve active/disabled states; no universal white-on-white reset. */
+body[data-theme] :is(.action,.small-action,.mini-btn,.mission-shortcut,.property-card,.commerce-item,.music-track,.music-mix-btn,.news-item,.mission-item,.list-item,.log-entry){
+ background:var(--ui-card-soft)!important;color:var(--ui-ink)!important;
+ border-color:var(--ui-line-soft)!important;
+}
+body[data-theme] :is(.action,.small-action,.mini-btn,.mission-shortcut,.property-card,.commerce-item,.music-track,.music-mix-btn):hover:not(:disabled){
+ background:#fff!important;border-color:var(--ui-line-strong)!important;
+}
+body[data-theme] .mini-btn.console-menu-trigger{
+ background:#fafdff!important;color:#17212b!important;
+ border:1px solid #899ba9!important;box-shadow:0 5px 16px rgba(33,53,71,.12)!important;
+ font-weight:700!important;
+}
+body[data-theme] .mini-btn.console-menu-trigger span{color:inherit!important}
+body[data-theme] .music-orb{background:rgba(250,253,255,.97)!important;border:1px solid #9caebb!important}
+body[data-theme] :is(.overview-amount,.location,.clock .time,.stat-row .value){color:#121a22!important}
+body[data-theme] .scene :is(p,.quote){color:var(--scene-text)!important}
+body[data-theme] :is(.brand .subtitle,.brand .eyebrow,.board-label,.board-breadcrumb,.dayline,.theme-cue,.overview-sub,.overview-kicker,.action small,.action .cost,.primary-tab small){
+ color:var(--ui-ink-muted)!important;
+}
+body[data-theme] .bar{background:var(--bar-bg)!important}
+body[data-theme] .bar .fill{opacity:1!important}
+/* Modal surface: text colors are always dark except dark primary CTA. */
+body[data-theme] .pause-panel,
+body[data-theme] .wallpaper-panel,
+body[data-theme] .music-box{
+ background:linear-gradient(180deg,rgba(255,255,255,.985),rgba(247,250,253,.985))!important;
+ color:var(--ui-ink)!important;border:1px solid var(--ui-line-strong)!important;
+ box-shadow:0 24px 70px rgba(29,47,66,.24)!important;
+}
+body[data-theme] .pause-panel .pause-buttons button{
+ background:rgba(248,251,253,.96)!important;color:var(--ui-ink)!important;
+ border-color:var(--ui-line-soft)!important;
+}
+body[data-theme] .pause-panel .pause-buttons button.pause-primary{
+ background:#202a33!important;color:#fff!important;border-color:#202a33!important;
+}
+body[data-theme] .pause-panel .pause-buttons button.pause-primary :is(.pause-btn-icon,.pause-btn-label){color:#fff!important}
+body[data-theme] .pause-panel .pause-buttons button:not(.pause-primary) :is(.pause-btn-icon,.pause-btn-label){color:var(--ui-ink)!important}
+/* Distinct track markers and journal records remain legible. */
+body[data-theme] :is(.log-ticker-handle,.log-feed-row){
+ background:rgba(247,250,253,.97)!important;color:var(--ui-ink)!important;
+ border-color:var(--ui-line-strong)!important;
+}
+/* Wallpaper: opaque light substrate at dusk/night, preserve user's glass slider during daytime. */
+body.wallpaper-enabled:is([data-theme="dusk"],[data-theme="night"]) :is(.overview.card,.game-board.card,.primary-tab,.primary-tab.active){
+ background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(249,251,253,.91))!important;
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-theme],body:not(.wallpaper-enabled)::after{transition:none!important}
+}

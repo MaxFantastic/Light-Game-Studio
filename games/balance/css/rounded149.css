@@ -1,0 +1,18 @@
+/* v1.4.9. Graduated continuous corners, scoped to game surfaces. */
+:root{--radius-panel:32px;--radius-card:22px;--radius-control:14px;--radius-small:8px}
+.overview.card,.game-board.card,.pause-panel,.music-box,.wallpaper-panel,.restart-panel,.housing-confirm-panel,.bal-import-panel,.stock-trade-panel{border-radius:var(--radius-panel)!important}
+.overview.card,.game-board.card{overflow:hidden}
+.primary-nav{gap:9px!important;padding:0!important;overflow:visible!important;border-radius:0!important}
+.primary-nav::before{display:none!important}
+.primary-tab,.primary-tab.active,body.windowed-mode .primary-tab{border-radius:18px!important;overflow:hidden}
+.primary-tab.active::after{left:20%!important;right:20%!important;border-radius:2px!important}
+.secondary-stats,.commerce-item,.property-card,.list-item,.mission-item,.news-item,.stock-card,.stock-detail,.stock-portfolio,.stock-bulletin,.stock-trades,.music-now,.log-ticker,.journal-page-log{border-radius:var(--radius-card)!important}
+.sub-tab,.sub-tab.active,.action,.small-action,.mini-btn,.mission-shortcut,.pause-buttons button,.music-mix-btn,.music-control,.music-track,.music-close,.music-seek-controls button,.housing-confirm-buttons button,.restart-actions button,.bal-import-buttons button,.wallpaper-panel button,.wallpaper-actions label,.news-read-btn,.mission-claim,.stock-order-actions button,.stock-trade-actions button{border-radius:var(--radius-control)!important}
+.difficulty-picker select,.stock-order input,.stock-trade-ledger,.housing-confirm-ledger,.bal-import-details,.wallpaper-drop{border-radius:var(--radius-control)!important}
+.stat,.effect-stat,.food-tag,.badge,.performance-status,.commerce-effects span,.log-ticker-item,.log-ticker-empty{border-radius:var(--radius-small)!important}
+.music-orb{border-radius:50%!important}.bar,.bar .fill{border-radius:999px!important}.pixel-glint{border-radius:0!important}
+.overview::before,.game-board::before,.pause-panel::before,.music-box::before,.stock-card::before{border-radius:inherit}
+@supports(corner-shape:superellipse(1.25)){
+ .overview.card,.game-board.card,.pause-panel,.music-box,.wallpaper-panel,.restart-panel,.housing-confirm-panel,.bal-import-panel,.stock-trade-panel,.primary-tab,.stock-card,.stock-detail,.commerce-item,.property-card,.action,.pause-buttons button{corner-shape:superellipse(1.25)}
+}
+@media(max-width:900px){:root{--radius-panel:26px;--radius-card:19px;--radius-control:13px}.primary-tab,.primary-tab.active,body.windowed-mode .primary-tab{border-radius:15px!important}}

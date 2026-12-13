@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>余额 / BALANCE — v1.4.9 · 危机与复苏</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/intro.css">
+<link rel="stylesheet" href="css/music.css">
+<link rel="stylesheet" href="css/progression.css">
+<link rel="stylesheet" href="css/stage2.css">
+<link rel="stylesheet" href="css/console142.css">
+<link rel="stylesheet" href="css/glass143.css">
+<link rel="stylesheet" href="css/housing-confirm.css">
+<link rel="stylesheet" href="css/personal144.css">
+<link rel="stylesheet" href="css/refinement145.css">
+<link rel="stylesheet" href="css/refinement1452.css">
+<link rel="stylesheet" href="css/industrial1453.css">
+<link rel="stylesheet" href="css/industrial146.css">
+<link rel="stylesheet" href="css/vision1461.css">
+<link rel="stylesheet" href="css/daynight1462.css">
+<link rel="stylesheet" href="css/visual1463.css">
+<link rel="stylesheet" href="css/daynight14631.css">
+<link rel="stylesheet" href="css/interaction147.css">
+<link rel="stylesheet" href="css/presentation148.css">
+<link rel="stylesheet" href="css/stocks149.css">
+<link rel="stylesheet" href="css/rounded149.css">
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <div class="brand">
+      <div class="eyebrow">BALANCE / v1.4.9 · BRIGHT FUTURE SYSTEM</div>
+      <h1>余额</h1>
+      <div class="subtitle" id="gameSubtitle">第一阶段 · 生存 · v1.4.9</div>
+    </div>
+    <div class="top-actions">
+      <button class="mini-btn console-menu-trigger" id="pauseMenuBtn" type="button" aria-label="打开游戏菜单" aria-expanded="false" aria-controls="pauseOverlay"><span aria-hidden="true">☰</span> 菜单</button>
+    </div>
+  </div>
+
+  <!-- v1.4.9 · 浏览器式主分区与生存记录快捷预览 -->
+  <nav class="primary-nav" id="primaryNav" aria-label="主要板块">
+    <button class="primary-tab active" type="button" data-main="home"><span class="primary-icon">⌂</span><span>家</span><small>HOME</small></button>
+    <button class="primary-tab" type="button" data-main="city"><span class="primary-icon">▥</span><span>城市</span><small>CITY</small></button>
+    <button class="primary-tab" type="button" data-main="social"><span class="primary-icon">◎</span><span>社交</span><small>SOCIAL</small></button>
+    <button class="primary-tab" type="button" data-main="shop"><span class="primary-icon">◇</span><span>市场</span><small>MARKET</small></button>
+    <button class="primary-tab" type="button" data-main="journal"><span class="primary-icon">▤</span><span>任务与记录</span><small>JOURNAL</small></button>
+  </nav>
+
+  <section class="overview card" aria-label="玩家状态与生活概览">
+    <div class="overview-money">
+      <div class="overview-kicker">可用现金 <span id="economyWeek">第 1 周</span></div>
+      <div class="overview-amount" id="cash">¥4,860</div>
+      <div class="overview-sub" id="realCash">首周等值购买力：¥4,860</div>
+    </div>
+    <div class="overview-status" id="statusGroup">
+      <div class="stat status-pill"><div class="stat-row"><span class="label">健康</span><span class="value" id="healthVal">82</span></div><div class="bar"><div class="fill" id="healthBar"></div></div></div>
+      <div class="stat status-pill"><div class="stat-row"><span class="label">精力</span><span class="value" id="energyVal">74</span></div><div class="bar"><div class="fill" id="energyBar"></div></div></div>
+      <div class="stat status-pill" id="hungerStat"><div class="stat-row"><span class="label">饱腹</span><span class="value" id="hungerVal">68</span></div><div class="bar"><div class="fill" id="hungerBar"></div></div></div>
+      <div class="stat status-pill"><div class="stat-row"><span class="label">压力</span><span class="value" id="stressVal">35</span></div><div class="bar"><div class="fill" id="stressBar"></div></div></div>
+    </div>
+    <div class="overview-right">
+      <div class="micro-line"><span>工作</span><strong id="jobInfo">失业</strong></div>
+      <div class="micro-line"><span>租期</span><strong id="rentDueInfo">12 天</strong></div>
+      <button class="mission-shortcut" id="missionQuick" type="button"><span id="missionPhaseName">第一阶段 · 生存</span><span id="missionCount">0 / 3</span><span>›</span></button>
+    </div>
+  </section>
+
+  <div class="secondary-stats" id="secondaryStats">
+    <span>物价指数 <strong id="priceIndexInfo">100.0</strong></span>
+    <span>本周购买力损失 <strong id="erosionInfo">—</strong></span>
+    <span>住房 <strong id="housingInfo">老旧单间</strong></span>
+    <span>房租 <strong id="rentInfo">¥1,800</strong></span>
+    <span>待结工资 <strong id="unpaidInfo">¥0</strong></span>
+    <span id="perfStatus" class="performance-status" hidden></span>
+    <span>欠缴账单 <strong id="utilityDebtInfo">¥0</strong></span>
+    <span class="phase-one-only">食物 <strong id="foodInfo">3 份</strong></span>
+    <span class="phase-one-only">临期/变质 <strong id="expiringInfo">—</strong></span>
+    <span class="phase-two-only">生活物资 <strong id="supplyInfo">0 件</strong></span>
+    <button id="inventoryQuick" class="utility-link" type="button">打开仓库 <small id="inventoryQuickHint">查看物品 ›</small></button>
+  </div>
+
+  <!-- 无底板的信息流：平时只露出右侧小把手，出现新记录短暂展开。 -->
+  <button class="log-ticker" id="logTicker" type="button" aria-label="最近五条生存记录，点击进入完整记录页面" title="点击查看全部生存记录">
+    <span class="log-ticker-handle" aria-hidden="true"><span>▤</span><small>记<br>录</small></span>
+    <span class="log-ticker-list" id="logTickerList" aria-live="off"></span>
+  </button>
+
+  <section class="game-board card" aria-label="游戏区域">
+    <div class="board-toolbar">
+      <div class="board-breadcrumb" id="boardBreadcrumb">家 / 房间</div>
+      <nav class="sub-nav" id="nav" aria-label="当前板块的子页面"></nav>
+      <div class="board-notifications"><span id="newsUnread"></span><span id="tasksUnclaimed"></span></div>
+    </div>
+    <div class="board-workspace" id="boardWorkspace">
+    <div class="hero-state">
+      <div><div class="dayline" id="dayline">第 1 天 · 经济危机第 3 周</div><div class="location" id="locationTitle">出租屋</div></div>
+      <div class="clock"><div class="time" id="clock">08:17</div><div class="theme-cue"><i class="theme-dot" aria-hidden="true"></i><span id="clockHint">☀ 白天</span></div></div>
+    </div>
+    <div class="board-body">
+      <section class="scene" id="scene"></section>
+      <section class="actions" id="actions"></section>
+    </div>
+    </div>
+  </section>
+
+  <!-- 行动记录数据缓存在不可见容器中，任务与记录标签负责显示。 -->
+  <div id="journalArchive" hidden><div id="log"></div></div>
+  <!-- 为兼容旧任务逻辑保留进度容器，不再占用主视觉空间 -->
+  <div class="legacy-progress" aria-hidden="true"><div id="goalBar"></div><span id="missionHint"></span></div>
+</div>
+<footer class="credit">© <span id="copyrightYear">2026</span> <strong>MaxFantastic Game Studio</strong> <span>· BALANCE v1.4.9</span></footer>
+
+<div class="intro-overlay" id="introOverlay" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+  <div class="intro-grain" aria-hidden="true"></div><div class="intro-grid-overlay" aria-hidden="true"></div>
+  <div class="intro-panel">
+    <div class="intro-top">MAXFANTASTIC GAME STUDIO <span> / </span> CORPORATE INTERFACE <span> / </span> 2026</div>
+    <div class="intro-line" aria-hidden="true"></div>
+    <div class="intro-symbol">SEQUENCE 05 <span> / </span> FUTURISTIC ECONOMIC RECOVERY SIMULATION</div>
+    <h1 id="introTitle">余<span>额</span></h1>
+    <div class="intro-english">B A L A N C E <span style="color:#889ca9;margin-left:12px">/</span> NEW DIGITAL SURVIVAL INDEX</div>
+    <p class="intro-description">经济系统正在重新编排。<br>你的工作、资产与健康，将共同定义新的生存秩序。<br>保持清醒，重新建立你的余额。</p>
+    <div class="intro-entry">
+      <button type="button" class="intro-start" id="introStart">启动游戏 <span aria-hidden="true">↗</span></button>
+      <div class="difficulty-picker" id="difficultyPicker" hidden>
+        <label for="difficultySelect">初次游戏 / 难度</label>
+        <select id="difficultySelect" aria-label="选择游戏难度">
+          <option value="rookie">新手</option><option value="normal" selected>普通</option><option value="elite">精英</option>
+        </select>
+        <small id="difficultyInfo">普通：收入和求职难度适中。</small>
+      </div>
+    </div>
+    <div class="intro-resume" id="introResume">ENTERPRISE MODE · 第一阶段 / 生存</div>
+    <div class="intro-hint">SELECT TO INITIALIZE / 点击启动后进入全屏 · 默认背景已升级为未来极简科技风</div>
+    <aside class="intro-terminal" aria-hidden="true"><div class="intro-terminal-label">SYSTEM / STATUS REGISTER</div><div class="intro-terminal-row"><span>VISUAL MODE</span><strong>BRIGHT / ACTIVE</strong></div><div class="intro-terminal-row"><span>ECONOMY</span><strong>VOLATILE</strong></div><div class="intro-terminal-row"><span>EMPLOYMENT</span><strong>UNSTABLE</strong></div><div class="intro-terminal-row"><span>INTERFACE</span><strong>MINIMAL FUTURISM</strong></div><div class="intro-terminal-signal"></div><div class="intro-terminal-note">REBUILD YOUR BALANCE.
+<br>MAXFANTASTIC GAME STUDIO / BALANCE</div></aside>
+  </div>
+</div>
+
+
+<!-- 辅助触控式音符：可以拖动，松手吸附左右边缘。 -->
+<div id="musicFloat" class="music-float" data-edge="right" style="top:54%">
+  <button class="music-trigger music-orb" id="musicBoxBtn" title="音乐盒 · 拖动可移动" aria-label="打开音乐盒（按住可拖动）" aria-expanded="false" aria-controls="musicBox" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
+</div>
+
+<!-- 主机式暂停 / 存档菜单。 -->
+<div class="pause-overlay" id="pauseOverlay" role="dialog" aria-modal="true" aria-label="游戏菜单" aria-hidden="true">
+  <div class="pause-shade"></div>
+  <div class="pause-panel">
+    <div class="pause-kicker">MAXFANTASTIC GAME STUDIO · BALANCE</div>
+    <div class="pause-mark">Ⅱ</div>
+    <h2>游戏菜单</h2>
+    <p class="pause-description">你的时间会在这里短暂停留。<span id="pauseSaveMessage">游戏进度保存在本机。</span></p>
+    <div class="pause-buttons">
+      <button id="pauseReturn" class="pause-primary" type="button"><span class="pause-btn-icon" aria-hidden="true">▶</span><span class="pause-btn-label">返回游戏</span></button>
+      <button id="pauseSave" type="button"><span class="pause-btn-icon" aria-hidden="true">▣</span><span class="pause-btn-label">保存游戏</span></button>
+      <button id="pauseExport" type="button"><span class="pause-btn-icon" aria-hidden="true">↗</span><span class="pause-btn-label">导出存档 .bal</span></button>
+      <button id="pauseImport" type="button"><span class="pause-btn-icon" aria-hidden="true">↙</span><span class="pause-btn-label">导入存档 .bal</span></button>
+      <button id="pauseFullscreen" type="button"><span class="pause-btn-icon" aria-hidden="true">⛶</span><span class="pause-btn-label">切换全屏</span></button>
+      <button id="pauseWallpaper" type="button"><span class="pause-btn-icon" aria-hidden="true">▧</span><span class="pause-btn-label">壁纸与外观</span></button>
+      <button id="pauseReset" class="pause-reset" type="button"><span class="pause-btn-icon" aria-hidden="true">↺</span><span class="pause-btn-label">重新开始</span></button>
+      <button id="pauseQuit" class="pause-quit" type="button"><span class="pause-btn-icon" aria-hidden="true">⏻</span><span class="pause-btn-label">保存并退出</span></button>
+    </div>
+    <label class="bal-motion-setting"><input id="pauseReduceMotion" type="checkbox">减少过场与行动动画</label>
+    <div class="pause-tip">ESC 返回游戏 · F11 切换全屏 · 存档只包含游戏进度</div>
+  </div>
+</div>
+
+<div class="restart-overlay" id="restartOverlay" role="dialog" aria-modal="true" aria-labelledby="restartTitle" aria-hidden="true">
+  <div class="restart-panel">
+    <div class="pause-kicker">SAVE MANAGEMENT / DANGER</div>
+    <h2 id="restartTitle">确定重新开始？</h2>
+    <p>当前存档将被覆盖，游戏会重新回到第一天的失业开局。这个操作不可撤销，建议先在菜单中导出 .bal 存档。</p>
+    <div class="restart-actions"><button id="restartCancel" type="button">取消，返回菜单</button><button id="restartConfirm" type="button">确认清空并重新开始</button></div>
+  </div>
+</div>
+
+<div id="wallpaperOverlay" class="wallpaper-overlay" role="dialog" aria-modal="true" aria-label="壁纸与外观" aria-hidden="true">
+ <div class="wallpaper-panel"><div class="pause-kicker">BALANCE / PERSONALIZATION</div><h2>壁纸与外观</h2>
+ <p>可以保持原有动态纯色背景，也可以使用你的本地图片。壁纸仅保存在当前浏览器。</p>
+ <div class="wallpaper-actions"><button type="button" id="wallpaperSolid">原始纯色 / 昼夜背景</button><button type="button" id="wallpaperChoose">选择本地图片</button>
+ <input type="file" accept="image/png,image/jpeg,image/webp" id="wallpaperFile" hidden></div>
+ <div class="wallpaper-drop" id="wallpaperDrop" role="button" tabindex="0" aria-label="拖放壁纸图片，或按 Ctrl V 粘贴图片"><span class="wallpaper-drop-icon">▧</span><strong>拖放图片到这里</strong><span>支持 Ctrl + V 粘贴截图 · JPG / PNG / WebP · 最多 12 MB</span><small>拖放和粘贴通常不需要打开系统文件选择器，更适合全屏游戏。</small></div>
+ <div class="wallpaper-sliders">
+   <label for="wallpaperVisibility"><span>壁纸可见度</span><output id="wallpaperVisibilityValue">55%</output></label>
+   <input id="wallpaperVisibility" type="range" min="0" max="100" step="1" value="55" aria-label="调整壁纸可见度">
+   <label for="wallpaperFrost"><span>毛玻璃强度</span><output id="wallpaperFrostValue">65%</output></label>
+   <input id="wallpaperFrost" type="range" min="0" max="100" step="1" value="65" aria-label="调整界面模糊及面板不透明度">
+ </div>
+ <p class="wallpaper-small-note">壁纸较花时，建议降低可见度并提高毛玻璃强度。调整会实时生效并自动保存。</p>
+ <div id="wallpaperStatus" class="personal-help" role="status" aria-live="polite">纯色模式</div>
+ <div class="wallpaper-footer"><button type="button" id="wallpaperFullscreen" hidden>⛶ 恢复全屏</button><button type="button" id="wallpaperClose">完成并返回游戏</button></div></div>
+</div>
+<!-- 内置交易确认：不用 window.confirm，避免浏览器强制退出全屏。 -->
+<div id="housingConfirmOverlay" class="housing-confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="housingConfirmTitle" aria-hidden="true">
+  <div class="housing-confirm-shade"></div>
+  <div class="housing-confirm-panel">
+    <div class="housing-confirm-kicker">BALANCE / REAL ESTATE</div>
+    <h2 id="housingConfirmTitle">确认交易？</h2>
+    <p id="housingConfirmSubtitle" class="housing-confirm-subtitle"></p>
+    <div class="housing-confirm-ledger">
+      <div><span>当前房屋</span><strong id="housingConfirmOld"></strong></div>
+      <div><span>新房屋</span><strong id="housingConfirmNew"></strong></div>
+      <div><span>本次付款</span><strong id="housingConfirmCost"></strong></div>
+      <div><span>旧房回收</span><strong id="housingConfirmRecovery"></strong></div>
+      <div class="housing-confirm-balance"><span>交易后余额</span><strong id="housingConfirmAfter"></strong></div>
+      <div><span>后续费用</span><strong id="housingConfirmNext"></strong></div>
+    </div>
+    <p id="housingConfirmNote" class="housing-confirm-note"></p>
+    <div class="housing-confirm-buttons">
+      <button id="housingConfirmCancel" type="button">取消交易</button>
+      <button id="housingConfirmAccept" type="button">确认</button>
+    </div>
+  </div>
+</div>
+
+<!-- 音乐盒独立于游戏事件，打开不会消耗游戏内时间。 -->
+<aside class="music-box" id="musicBox" role="dialog" aria-modal="false" aria-label="音乐盒" aria-hidden="true">
+  <div class="music-top">
+    <div><div class="music-title">♪ 音乐盒</div><div class="music-eyebrow">BALANCE / ORIGINAL PLAYLIST</div></div>
+    <button class="music-close" id="musicCloseBtn" type="button" aria-label="关闭音乐盒">×</button>
+  </div>
+  <div class="music-now">
+    <div class="music-now-label">正在播放 · NOW PLAYING</div>
+    <div class="music-current-title" id="musicCurrentTitle">Lullaby</div>
+    <div class="music-current-artist" id="musicCurrentArtist">Enzalla</div>
+    <input class="music-progress" id="musicProgress" aria-label="歌曲播放进度，拖动可跳转" type="range" min="0" max="1000" value="0" step="1" title="点击或拖动，跳转播放位置">
+    <div class="music-times"><span id="musicElapsed">0:00</span><span id="musicDuration">0:00</span></div>
+    <div class="music-seek-controls"><button type="button" id="musicBack15" title="后退 15 秒">↶ 15s</button><span id="musicSeekHint">拖动进度条可跳转</span><button type="button" id="musicForward15" title="快进 15 秒">15s ↷</button></div>
+    <div class="music-controls">
+      <button class="music-control" id="musicPrev" type="button" title="上一首" aria-label="上一首">◀◀</button>
+      <button class="music-control main-control" id="musicToggle" type="button">▶ 播放</button>
+      <button class="music-control" id="musicNext" type="button" title="下一首" aria-label="下一首">▶▶</button>
+    </div>
+  </div>
+  <div class="music-list-label">播放列表 · 1 首内置音乐</div>
+  <div class="music-tracklist" id="musicTracklist"></div>
+  <div class="personal-music-tools"><label class="small-action" for="musicImportFile">＋ 添加本地音乐</label><input type="file" id="musicImportFile" accept="audio/*,.mp3,.m4a,.ogg,.wav,.flac" multiple hidden>
+  <button type="button" id="musicClearCustom" class="small-action">清空自选曲目</button></div>
+  <p class="personal-help" id="musicLibraryInfo">本地音频保存在当前浏览器。最多 15 首，每首不超过 25 MB。</p>
+  <div class="music-volume-group"><span>音量</span><input type="range" id="musicVolume" min="0" max="100" value="45" aria-label="音乐音量"><span id="musicVolumeText" class="music-volume-number">45%</span></div>
+  <div class="music-mix">
+    <button class="music-mix-btn" id="musicQuickBtn" type="button" aria-label="暂停或继续背景音乐">▶ 播放音乐</button>
+    <button class="music-mix-btn" id="soundBtn" type="button" aria-label="切换游戏音效">音效：开</button>
+  </div>
+  <div class="music-status" id="musicStatus" role="status" aria-live="polite">点击开场的「开始」后自动播放。</div>
+</aside>
+<audio id="musicAudio" preload="none" playsinline></audio>
+
+<div class="stage-overlay" id="stageOverlay" role="dialog" aria-modal="true" aria-labelledby="stageTitle" aria-hidden="true">
+  <div class="stage-aura" aria-hidden="true"></div>
+  <div class="stage-panel">
+    <div class="stage-emblem" aria-hidden="true">✧</div>
+    <div class="stage-eyebrow">CHAPTER I · COMPLETED</div>
+    <h2 id="stageTitle">你走过了最冷的日子。</h2>
+    <p>你保住了住处，重新建立了稳定收入，<br>也终于为意外留下了一点余地。</p>
+    <div class="stage-quote">这不是终点。只是你第一次可以抬头看向更远的地方。</div>
+    <button id="stageContinue" class="stage-continue" type="button">迈向下一阶段 <span aria-hidden="true">↗</span></button>
+    <div class="stage-foot">过渡阶段 · 稳定生活</div>
+  </div>
+</div>
+
+<div class="event-overlay" id="eventOverlay">
+  <div class="event-card">
+    <div class="kicker" id="eventKicker">事件</div>
+    <h2 id="eventTitle">标题</h2>
+    <p id="eventText"></p>
+    <div class="event-choices" id="eventChoices"></div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+
+
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
