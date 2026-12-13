@@ -20,3 +20,14 @@ games/*/aimforge.cfg
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Multi-engine / Web / Node / .NET / WebView2 build & cache outputs
+games/*/node_modules/
+games/*/.cache/
+games/*/.tools/
+games/*/.agents/
+games/*/release/
+games/*/desktop/**/bin/
+games/*/desktop/**/obj/
+games/*/assets/music/*.mp3
+*.sha256.txt

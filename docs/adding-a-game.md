@@ -17,33 +17,33 @@
 New-Item -ItemType Directory -Path "games\my-game" -Force
 ```
 
-用 Godot 在该目录内创建项目，确保 `project.godot` 位于 `games/my-game/project.godot`，而不是仓库根目录。
+在 `games/my-game/` 内初始化对应引擎或技术栈的项目（例如 Godot 项目的 `project.godot`，或 Web / .NET 桌面项目的 `package.json`、`desktop/`），确保项目清单位于 `games/my-game/` 下，而不是仓库根目录。
 
-> 不要把新游戏直接放进另一个游戏目录，也不要让两个游戏共享同一个 `.godot/` 缓存。
+> 不要把新游戏直接放进另一个游戏目录，也不要让两个游戏共享同一个 `.godot/`、`node_modules/` 或构建缓存。
 
 ## 3. 补齐项目骨架
 
 ```text
 games/my-game/
-├─ project.godot
+├─ project.godot / package.json
 ├─ README.md
 ├─ docs/screenshots/hero.png
-├─ tools/verify.ps1
-└─ artifacts/.gdignore
+├─ tools/verify.ps1 (或 tests/ + scripts/)
+└─ artifacts/ (Godot 项目附 .gdignore)
 ```
 
 最低要求：
 
-- [ ] 项目能由 Godot 命令行导入
-- [ ] 有一条可重复的验证命令
+- [ ] 项目能干净导入、启动或构建（退出码为 0）
+- [ ] 有一条可重复的验证命令（如 `tools\verify.ps1` 或 `npm test`）
 - [ ] README 使用 [游戏 README 模板](game-readme-template.md)
 - [ ] 至少一张真实运行截图，放在 `docs/screenshots/`
-- [ ] `artifacts/.gdignore` 存在，验证输出不会进入 Godot 资源扫描
-- [ ] 没有把 `.godot/`、`build/`、可执行文件或存档加入仓库
+- [ ] 若为 Godot 项目，`artifacts/.gdignore` 存在，验证输出不会进入资源扫描
+- [ ] 没有把 `.godot/`、`node_modules/`、`.cache/`、`build/`、`release/`、可执行文件、存档或未授权第三方素材加入仓库
 
 ## 4. 检查忽略规则
 
-仓库根 `.gitignore` 已包含通用规则（以 `games/*` 和 `artifacts` 为主）。如果新项目使用新的构建目录或存档文件名，按现有风格补一条，不要使用过于宽泛的 `*`。
+仓库根 `.gitignore` 已包含通用规则（覆盖 Godot、Node、.NET/WebView2 缓存与常见构建产物）。如果新项目使用新的构建目录或存档文件名，按现有风格补一条，不要使用过于宽泛的 `*`。
 
 ```powershell
 git status --short
@@ -52,14 +52,14 @@ git check-ignore -v games\my-game\.godot
 
 ## 5. 验证
 
-在游戏目录运行自己的验证脚本，至少确认：
+在游戏目录运行自己的验证脚本或测试套件，至少确认：
 
-- Godot 导入退出码为 0
+- 导入 / 构建退出码为 0
 - 自测结果为 PASS
 - 截图文件真实生成
-- 启动脚本能找到 Godot（或给出清晰错误）
+- 启动方式或安装入口可正常工作（不依赖某台机器上的绝对路径）
 
-如果项目提供 `tools/verify.ps1`，优先使用它，而不是在 README 里写一长串临时命令。
+如果项目提供 `tools/verify.ps1` 或 `npm test`，优先使用它们，而不是在 README 里写一长串临时命令。
 
 ## 6. 更新目录
 

@@ -16,25 +16,19 @@
 
 ### 要求
 
-- 【Godot 4.7.2（仅从源码运行）】
-- 【Windows 10/11 x64（发布包）】
+- 【运行环境 / 引擎版本，如 Godot 4.7.2 或 Node.js / .NET 10 SDK（仅源码运行）】
+- 【Windows 10/11 x64（发布包 / 离线安装程序）】
 
 ### 运行
 
 ```powershell
-.\Play.cmd   # 替换为项目自带的启动脚本
-```
-
-或：
-
-```powershell
-godot --path .
+.\Play.cmd   # 或 npm start / 发布版安装包入口
 ```
 
 ### 验证
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File tools\verify.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\verify.ps1   # 或 npm test
 ```
 
 当前自测：`PASS 【N/N】`<br>
@@ -62,20 +56,18 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\verify.ps1
 
 ## 技术
 
-- 【引擎与渲染后端】
-- 【脚本语言】
-- 【程序化资源 / 外部依赖说明】
+- 【引擎 / 宿主与渲染方案（如 Godot 4.7.2 Forward+ 或 HTML/ES Modules + .NET 10 WPF WebView2）】
+- 【主要语言（如 GDScript / JavaScript + C#）】
+- 【程序化资源 / 外部依赖与素材授权说明】
 
 ## 工程结构
 
 ```text
 【game-slug】/
-├─ project.godot
-├─ scenes/
-├─ scripts/
+├─ project.godot / package.json
+├─ scenes/ (或 js/、css/、desktop/)
 ├─ docs/screenshots/
-├─ tools/
-└─ artifacts/.gdignore
+└─ tools/ (或 scripts/、tests/)
 ```
 
 ## 截图
