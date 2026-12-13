@@ -116,6 +116,24 @@ func circuit(route):
 			return false
 	return true
 
+func visit(i):
+	go(s.plot.point(i))
+	press(KEY_E)
+	if s.plot.room!=i:
+		check(false,"enter "+str(i))
+		return
+	var o=s.plot.interiors.position
+	at(o+Vector3(-3.82,1.68,1.))
+	press(KEY_E)
+	if s.menu=="radio":press(KEY_E)
+	at(o+Vector3(3.2,1.68,-6.65))
+	press(KEY_E)
+	if s.menu=="choice":press(KEY_1+(2 if i==3 else s.plot.ANSWERS[i]))
+	if i==3:return
+	if s.menu=="radio":press(KEY_E)
+	at(o+Vector3(0,1.68,5.54))
+	press(KEY_E)
+
 func story_tests():
 	at(Vector3(-36.,1.68,9.5),0.,-.046)
 	await shot("alley")
@@ -141,17 +159,16 @@ func story_tests():
 	await shot("guard")
 	go(s.PLACES[3])
 	press(KEY_E)
-	check(s.mode=="street","no early boarding")
+	check(s.mode=="street" and s.plot.room==3 and s.plot.missing(3)!="","no early boarding")
+	s.plot.leave()
 	for i in [0,1,2,3,4,5]:take(i)
 	press(KEY_C)
 	press(KEY_1)
 	press(KEY_E)
 	check(s.items[0]==0,"craft gated by narrative")
 	press(KEY_ESCAPE)
-	go(s.PLACES[0])
-	press(KEY_E)
+	visit(0)
 	check(s.linked and s.checkpoint==1,"contact")
-	press(KEY_E)
 	press(KEY_C)
 	await shot("craft")
 	press(KEY_E)
@@ -168,11 +185,8 @@ func story_tests():
 	check(s.cloak>0 and s.lure>0 and s.items[1]==0 and s.items[2]==0,"use both tools")
 	s.update_guards(.033)
 	check(s.guards.any(func(g):return g.drawn),"projection changes patrol route")
-	for i in [2,1]:
-		go(s.PLACES[i])
-		press(KEY_E)
-		check(s.codes[i-1],"terminal "+str(i))
-		press(KEY_E)
+	for i in [5,2,6,4,1]:visit(i)
+	for i in [2,1]:check(s.codes[i-1],"terminal "+str(i))
 	for i in [38,39,40]:take(i)
 	check(s.archive.count(true)==3,"all memory pieces")
 	check_save()
@@ -194,8 +208,7 @@ func story_tests():
 	press(KEY_4)
 	press(KEY_E)
 	check(s.items[3]==1,"beacon crafted")
-	go(s.PLACES[3])
-	press(KEY_E)
+	visit(3)
 	press(KEY_E)
 	check(s.mode=="lift","tower unlocked")
 	for j in 6:s.tick(1.)
@@ -205,8 +218,7 @@ func story_tests():
 	press(KEY_ESCAPE)
 	s.screen.choose(1)
 	check(s.mode=="street" and game.pilot.position.y<2. and s.items[3]==1,"return from roof to collect missing memories")
-	go(s.PLACES[3])
-	press(KEY_E)
+	visit(3)
 	press(KEY_E)
 	for j in 10:s.tick(1.)
 	check(s.mode=="roof","take lift again")
@@ -223,7 +235,7 @@ func story_tests():
 	check(s.mode=="boarding","shuttle pickup")
 	s.timer=5.
 	s.tick(.01)
-	check(s.mode=="win" and s.menu=="won","escape ending")
+	check(s.mode=="win" and s.menu=="won" and s.plot.decision==2,"public testimony ending")
 	await shot("win")
 	s.screen.choose(1)
 	s.screen.choose(1)
@@ -278,6 +290,23 @@ func benchmark():
 	var seconds=(timestamps[frames]-timestamps[0])*.000001
 	print("Campaign ",root.size," scale >= ",min_scale,"  %d frames / %.2fs = %.1f FPS  min full second %d  P95 %.2f ms  P99 %.2f ms  max %.2f ms  over 5.56 ms %d"%[frames,seconds,frames/seconds,low,ms[int(.95*frames)],ms[int(.99*frames)],ms[-1],slow])
 
+func explore(i):
+	if s.plot.room!=i:
+		print("door error ",i," alert ",s.alert," ",s.notice," inventory ",s.materials)
+		return false
+	var x=s.plot.interiors.position.x
+	for row in [[-3.82,1.,0],[0,2],[5.86,3.91,2],[0,2.4],[0,-5.56],[3.2,-6.65,1],[0,-5.67],[0,5.57,3]]:
+		if not await travel(x+row[0],row[1],true):return false
+		if row.size()!=3:continue
+		if s.plot.near!=row[2]:
+			print("target missing ",i," at ",row," near ",s.plot.near)
+			return false
+		press(KEY_E)
+		if s.menu=="choice":press(KEY_1+(0 if i==3 else s.plot.ANSWERS[i]))
+		if s.menu=="radio":press(KEY_E)
+		if s.mode=="lift":return i==3
+	return s.plot.room<0 and s.plot.stage[i]==2
+
 func walk():
 	var measure="--measure" in OS.get_cmdline_user_args()
 	if measure:
@@ -286,18 +315,32 @@ func walk():
 		s.open_menu("")
 		RenderingServer.frame_post_draw.connect(sample)
 	var start=s.deaths
-	for row in [[-8.8,37,5],[-6,33,6],[-9.05,30],[-9.05,25,7],[-8.9,21,0],[-8.96,17],[-9.19,12],[-8.91,8,11],[-5.3,2,12],[-4,2],[-4,-7],[-8.6,-14,14],[-5,-20],[6.1,-24,15],[8.6,-35,17],[8.84,-45],[5.6,-48,19],[8.76,-51,1],[1,-54],[-7.6,-54,20],[-9,-62],[-8.4,-68,22],[-6.2,-77,24],[-8.78,-85,2],[-8.85,-90,26],[-8.9,-95],[-8.55,-105,28],[-8.7,-112,30],[-9.1,-117],[-6,-125,3]]:
+	var route=[
+		[-8.8,37,5],[-6,33,6],[-9.05,30],[-9.05,25,7],[-8.9,21,0],
+		[-9.04,42],[-7,56,33],[-8.9,70],[-8.82,94,60],[-8.8,70],
+		[-29,70,43],[-36,70],[-36,49,46],[-36,32,47],[-36,1,44],[-36,-5.5,61],
+		[-36,-12,48],[-36,-32,49],[-36,-47,50],[-36,-60],[-9,-60],[-8.75,-59.28],
+		[8.84,-59.35],[9,-60],[36,-60],[36,-53,52],[36,-44,45],[36,-39,62],
+		[36,-34,51],[36,-60],[8.6,-60,21],[8.76,-51,1],[1,-54],[-7.6,-54,20],
+		[-9,-62],[-8.4,-68,22],[-6.2,-77,24],[-8.78,-85,2],[-8.85,-90,26],[-8.9,-95],
+		[-8.55,-105,28],[-8.7,-112,30],[-9.1,-117],[-6,-125,3]]
+	for row in route:
 		if not await travel(row[0],row[1],true):
 			check(false,"walk stage "+str(row))
 			return
 		if row.size()==3:
 			check(s.nearest==row[2],"walk to "+str(row[2])+" nearest "+str(s.nearest))
 			press(KEY_E)
+			if row[2] in s.plot.IDS:
+				var ok=await explore(s.plot.IDS.find(row[2]))
+				check(ok,"explore "+str(row[2])+" stage "+str(s.plot.stage))
+				if not ok:return
 			if s.menu=="radio":press(KEY_E)
 		for i in [0,3]:
 			if s.can_make(i):s.craft(i)
-		if s.can_make(1) and (s.items[3] or row[1]==-14) and not s.items[1]:s.craft(1)
-		if s.cloak<=0. and s.items[1] and row[1]==-35:s.use(1)
+		if (row[1] in [-59.28,-51,-68,-105,-125] or (row[0]==36 and row[1]==-60 and s.plot.stage[6]==2)) and s.cloak<=0.:
+			if s.can_make(1) and not s.items[1]:s.craft(1)
+			if s.items[1] and row[1]!=-125:s.use(1)
 	print("before lift: ",s.materials,s.items," ",s.codes)
 	check(s.mode=="lift","walk to lift")
 	if s.mode!="lift":return
@@ -306,6 +349,6 @@ func walk():
 	press(KEY_E)
 	if s.items[1]:s.use(1)
 	while s.mode in ["signal","boarding"]:await physics_frame
-	check(s.mode=="win" and s.deaths==start,"full journey")
+	check(s.mode=="win" and s.deaths==start and s.plot.decision==0,"sealed manifest ending")
 	if measure:benchmark()
 	print("walk duration ",s.time," travelled ",s.traveled," m inventory ",s.materials,s.items)

@@ -27,6 +27,7 @@ const LETTERS=[
 	"档案 02    司机的留言\n「我每天载两百个夜班工人。昨晚，车站把他们的名字全删了。」",
 	"档案 03    无署名录音\n「把名册交给塔顶的接驳艇。只要留着我的声音，就还有人记得我。」"]
 var game
+var plot=preload("res://plot.gd").new()
 var world=preload("res://ward.gd").new()
 var screen=preload("res://escape_ui.gd").new()
 var active=true
@@ -96,12 +97,15 @@ func setup(city,automation):
 		var route=[]
 		for pt in path:route.append(Vector3(pt[0],144. if guards.size()==6 else 0.,pt[1]))
 		guards.append({"path":route,"pos":route[0],"next":1,"dir":route[0].direction_to(route[1]),"heat":0.,"lost":0.,"target":route[0],"sees":false,"drawn":false,"range":14.})
+	add_child(plot)
+	plot.setup(self)
 	add_child(screen)
 	screen.setup(self)
 	game.hud.hide()
 	if auto_save and FileAccess.file_exists(save_path) and restore():
 		respawn()
 		if mode=="win":open_menu("won")
+		elif plot.saved_room>=0:plot.begin(plot.saved_room,true)
 		else:message("已返回上次的安全点")
 	else:
 		respawn()
@@ -114,7 +118,7 @@ func _notification(what):
 		open_menu("pause")
 
 func intro():
-	say("阿岚   /   失真信道","七号，追兵已经封了南街。你带出的名册，是旧城居民存在过的最后证据。\n我在夜市留了台黄灯终端。先捡路边的补给，我们得赶上霓虹塔的末班船。")
+	say("阿岚   /   失真信道","七号，追兵已经封了南街。你带出的名册，是旧城居民存在过的最后证据。\n先拿路边的补给。进夜市修理铺，找我妹妹送修的那架巡检机。按 J 可以看手记。")
 
 func tone(pitch=620.0,duration=.14):
 	if game.muted or testing:return
@@ -140,6 +144,7 @@ func save_game():
 	var collected=[]
 	for d in drops:collected.append(d.delay)
 	var state={"version":1,"linked":linked,"codes":codes,"archive":archive,"items":items,"materials":materials,"checkpoint":checkpoint,"pickups":pickups,"time":time,"deaths":deaths,"won":mode=="win","delays":collected,"distance":traveled}
+	state["districts"]=plot.export_state()
 	var f=FileAccess.open(save_path+".tmp",FileAccess.WRITE)
 	if not f:
 		saving_error=true
@@ -165,10 +170,13 @@ func restore():
 	time=float(a.time)
 	traveled=float(a.distance)
 	for i in drops.size():drops[i].delay=a.delays[i]
+	plot.import_state(a.get("districts",{}))
 	if a.won:mode="win"
 	return true
 
 func restart():
+	plot.leave(false)
+	plot.reset_progress()
 	materials=[0,0,0]
 	items=[0,0,0,0]
 	linked=false
@@ -191,6 +199,7 @@ func on_roof():
 	return mode in ["roof","signal","boarding","win"]
 
 func respawn():
+	plot.leave(false)
 	mode="win" if mode=="win" else ("roof" if checkpoint==4 else "street")
 	menu=""
 	timer=0.
@@ -227,11 +236,13 @@ func respawn():
 	set_mouse()
 
 func update_props():
+	plot.interiors.refresh()
 	for i in drops.size():world.caches[i].visible=drops[i].delay<=0.
-	for i in 4:world.stations[i].visible=not finished(i)
+	for i in 4:world.stations[i].hide()
 	world.stations[4].visible=mode=="roof"
 
 func finished(i):
+	if i in [60,61,62]:return plot.stage[i-56]==2
 	if i==0:return linked
 	if i<3:return codes[i-1]
 	return on_roof() or mode=="lift"
@@ -247,6 +258,7 @@ func chapter():
 	return 4
 
 func district_name():
+	if plot.room>=0:return plot.TITLES[plot.room]
 	var p=game.pilot.position
 	if on_roof():return "霓虹塔顶"
 	if p.x<=-17.:return "西岸维修道"
@@ -258,7 +270,8 @@ func district_name():
 	return "霓虹塔下"
 
 func objective():
-	return ["在霓光夜市联系阿岚","制作回声译码器","读取两座终端的坐标  %d/2"%codes.count(true),"制作撤离信标","乘外梯登上霓虹塔","在停机坪启动撤离信标","已撤离"][chapter()]
+	if plot.room>=0:return plot.task(plot.room)
+	return ["进入夜市修理铺","制作回声译码器","追查失踪的末班车  %d/5"%[plot.stage.count(2)-1],"制作撤离信标","进入霓虹塔大厅","在停机坪启动撤离信标","已撤离"][chapter()]
 
 func eligible(i):
 	if i==0:return linked
@@ -277,12 +290,16 @@ func craft(i):
 		return
 	for k in 3:materials[k]-=COSTS[i][k]
 	items[i]+=1
+	plot.interiors.refresh()
 	tone(990.,.28)
 	message("已制作  ·  "+RECIPES[i])
 	if i in [0,3]:open_menu("")
 	save_game()
 
 func use(i):
+	if plot.room>=0:
+		message("室内安全，留到街上再用")
+		return
 	if i not in [1,2] or mode not in ["street","roof","signal"]:return
 	if items[i]<=0:
 		message("尚未制作"+RECIPES[i]+"    按 C 查看配方")
@@ -327,46 +344,33 @@ func open_menu(which):
 	set_mouse()
 	screen.queue_redraw()
 
-func stop_use(i):
-	nearest=-1
-	if i==0:
-		linked=true
-		say("阿岚   /   夜市修理铺","名册里还有我妹妹的名字。把它带出去，别让整条街白等。\n我把译码器图纸传给你了。按 C 制作，去车站和北区各取一半接驳坐标，先去哪边都行。")
-	elif i in [1,2]:
-		if not linked or not items[0]:
-			message("先去夜市接头，再制作回声译码器")
-			return
-		codes[i-1]=true
-		var line="末班车记录里有 417 个名字。到站以后，系统却把乘客数改成了零。" if i==1 else "他们关掉了旧城的所有频道。还有一艘接驳艇，正等着有人发回坐标。"
-		line+="\n两段坐标已合并。按 C 做好撤离信标，去大道尽头找塔外升降梯。" if codes.count(true)==2 else "\n坐标已读取。还差另一半，地图上标出了位置。"
-		say("七号   /   "+STOPS[i],line)
-	elif i==3:
-		if not items[3] or codes.count(true)!=2:
-			message("先读取两处坐标，制作撤离信标")
-			return
-		mode="lift"
-		timer=0.
-		game.pilot.teleport(Vector3(-5,1.68,-127))
-		game.cam.position=game.pilot.position
-		game.cam.rotation=Vector3(.02,PI,0)
-		say("阿岚   /   最后通讯","外梯已经通电。到了塔顶，穿过最后一道巡逻，去发光的圆环中放置信标。\n接驳艇需要 8 秒抵达。别被带走，七号。我会一直听着。")
-	elif i==4 and mode=="roof":
-		mode="signal"
-		world.ship.show()
-		timer=8.
-		tone(1046.,.35)
-		world.stations[4].hide()
-		return
-	if i<3:checkpoint=i+1
-	if i==3:map_pin=-1
+func start_lift():
+	mode="lift"
+	timer=0.
+	map_pin=-1
+	game.pilot.teleport(Vector3(-5,1.68,-127))
+	game.cam.position=game.pilot.position
+	game.cam.rotation=Vector3(.02,PI,0)
+	say("阿岚   /   最后通讯",plot.CHOICE_LINES[plot.decision]+"\n到塔顶后，在圆环中按 E 启动信标。接驳艇需要 8 秒抵达。七号，我会一直听着。")
 	update_props()
 	save_game()
 
 func interact():
+	if plot.room>=0:
+		plot.use()
+		return
 	if mode not in ["street","roof","signal"] or nearest<0:return
-	if nearest<5:
-		if map_pin==nearest:map_pin=-1
-		stop_use(nearest)
+	if nearest in plot.IDS:
+		plot.begin(plot.IDS.find(nearest))
+		return
+	if nearest==4:
+		if mode=="roof":
+			mode="signal"
+			world.ship.show()
+			timer=8.
+			tone(1046.,.35)
+			world.stations[4].hide()
+			nearest=-1
 		return
 	var i=nearest-5
 	var d=drops[i]
@@ -397,21 +401,23 @@ func goal_ids():
 			var d=drops[i]
 			if d.type<3 and d.delay<=0. and materials[d.type]<COSTS[plan][d.type]:ids.append(5+i)
 	elif chapter()==2:
-		if not codes[0]:ids.append(1)
-		if not codes[1]:ids.append(2)
+		for i in [4,5,6,1,2]:
+			if plot.stage[i]<2 and plot.missing(i)=="":ids.append(plot.IDS[i])
 	else:ids=[3]
 	return ids
 
 func target_pos(i):
+	if i in [60,61,62]:return plot.point(i-56)
 	return PLACES[i] if i<5 else drops[i-5].pos
 
 func target_name(i):
+	if i in plot.IDS:return plot.TITLES[plot.IDS.find(i)]
 	return STOPS[i] if i<5 else SUPPLIES[drops[i-5].type]
 
 func target():
 	if map_pin>=0 and not on_roof():
+		if map_pin in plot.IDS:return map_pin
 		if map_pin>=5 and drops[map_pin-5].delay<=0.:return map_pin
-		if map_pin<4 and not finished(map_pin):return map_pin
 		map_pin=-1
 	var best=-1
 	var dist=INF
@@ -425,12 +431,16 @@ func clear_path(a,b):
 	return game.get_world_3d().direct_space_state.intersect_ray(q).is_empty()
 
 func proximity():
+	if plot.room>=0:
+		plot.proximity()
+		return
 	var best=2.9
 	nearest=-1
 	var player=game.pilot.position
-	for i in range(5+drops.size()):
-		if i<5:
-			if finished(i) and i!=4:continue
+	for n in range(8+drops.size()):
+		var i=n if n<5+drops.size() else 60+n-5-drops.size()
+		if i<5 or i>=60:
+			if i!=4 and on_roof():continue
 			if i==4 and mode!="roof":continue
 		elif drops[i-5].delay>0:continue
 		var at=target_pos(i)+Vector3.UP*1.25
@@ -440,6 +450,9 @@ func proximity():
 			nearest=i
 
 func update_guards(dt):
+	if plot.room>=0:
+		plot.proximity()
+		return
 	var player=game.cam.position
 	alert=0.
 	danger=false
@@ -607,6 +620,10 @@ func handle(e):
 		KEY_ESCAPE:open_menu("pause")
 		KEY_C:if mode!="lift":open_menu("craft")
 		KEY_TAB:if mode!="lift":open_menu("map")
+		KEY_J:
+			if mode!="lift":
+				plot.journal=plot.ORDER.find(plot.room) if plot.room>=0 else 0
+				open_menu("journal")
 		KEY_E:interact()
 		KEY_1:use(1)
 		KEY_2:use(2)
@@ -622,6 +639,7 @@ func back_to_street():
 	message("已返回塔下    /    可再次乘外梯登顶")
 
 func roam():
+	plot.leave(false)
 	save_game()
 	active=false
 	game.update_traffic(false,true)

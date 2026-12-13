@@ -439,6 +439,9 @@ func _physics_process(dt):
 	if capture_mode:return
 	var escape=story!=null and story.active
 	if escape and story.menu!="":return
+	if escape and story.plot.room>=0:
+		story.tick(dt)
+		return
 	elapsed+=dt
 	update_traffic(escape)
 	if escape:

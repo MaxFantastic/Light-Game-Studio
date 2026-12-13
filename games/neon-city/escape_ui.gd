@@ -9,7 +9,7 @@ const MUTED=Color("#9fb7c9")
 const INK=Color("#061021")
 const PANEL=Color("#06101ef1")
 const EDGE=Color("#9bbfd23f")
-const NAMES=["街角来电","破译回声","双重坐标","最后呼叫","垂直航线","塔顶撤离","天际线外"]
+const NAMES=["街角来电","破译回声","全城追查","最后呼叫","垂直航线","塔顶撤离","天际线外"]
 const TINT=[Color("#6befff"),Y,Color("#ccadff"),P]
 const MENU=["继续逃亡","返回安全点","自由漫游","重新开始","退出游戏"]
 var s
@@ -48,6 +48,16 @@ func command(k):
 	var step=-1 if k in [KEY_UP,KEY_W,KEY_LEFT,KEY_A] else 1 if k in [KEY_DOWN,KEY_S,KEY_RIGHT,KEY_D] else 0
 	hover=-1
 	match s.menu:
+		"journal":
+			if back or k==KEY_J:s.open_menu("")
+			elif step:s.plot.journal=posmod(s.plot.journal+step,7)
+			elif enter:choose(8)
+		"choice":
+			var count=s.plot.OPTIONS[s.plot.room].size()
+			if back:s.open_menu("")
+			elif step:cursor=posmod(cursor+step,count)
+			elif enter:choose(cursor)
+			elif k>=KEY_1 and k<KEY_1+count:choose(k-KEY_1)
 		"radio":
 			if enter or back:s.open_menu("")
 		"craft":
@@ -74,6 +84,17 @@ func choose(i):
 		s.map_pin=-1 if s.map_pin==i-100 else i-100
 		return
 	match s.menu:
+		"journal":
+			if i==9:s.open_menu("")
+			elif i==8:
+				var id=s.plot.ORDER[s.plot.journal]
+				if s.on_roof() or id==s.plot.room:return
+				s.map_pin=-1 if s.map_pin==s.plot.IDS[id] else s.plot.IDS[id]
+				s.open_menu("")
+			elif i<7:s.plot.journal=i
+		"choice":
+			if i==9:s.open_menu("")
+			elif i<s.plot.OPTIONS[s.plot.room].size():s.plot.answer(i)
 		"radio","map":s.open_menu("")
 		"craft":
 			if i==5:s.open_menu("")
@@ -83,7 +104,8 @@ func choose(i):
 			match i:
 				0:s.open_menu("")
 				1:
-					if s.on_roof():s.back_to_street()
+					if s.plot.room>=0:s.plot.leave()
+					elif s.on_roof():s.back_to_street()
 					else:s.respawn()
 				2:s.roam()
 				3:s.open_menu("confirm")
@@ -177,6 +199,8 @@ func _draw():
 	if s.menu!="":
 		rect(-1600,-900,4800,2700,Color("#010612be"))
 		match s.menu:
+			"journal":journal()
+			"choice":decision_menu()
 			"craft":craft()
 			"pause":pause_menu()
 			"map":map()
@@ -193,7 +217,8 @@ func _draw():
 		rect(0,828,1600,72,INK)
 		center(800,873,("霓虹塔    /    外梯上行     %03d m"%roundi(s.world.lift.position.y)) if s.mode=="lift" else "接驳成功    /    正在离开霓虹塔",21,A,true)
 		return
-	hud()
+	if s.plot.room>=0:room_hud()
+	else:hud()
 	if s.saving_error:center(800,145,"无法保存，进度仅在本次游戏有效",18,R,true)
 
 func radio():
@@ -226,7 +251,7 @@ func hud():
 	if ch==1 or ch==3:
 		var idx=0 if ch==1 else 3
 		sub="按 C 打开制作台" if s.can_make(idx) else "搜集标记材料    /    C 查看配方"
-	elif ch==2:sub="车站和中继站可任选先后"
+	elif ch==2:sub="J  查看案件手记与调查顺序"
 	elif ch==4:sub="携带信标前往大道北端"
 	elif s.mode=="signal":sub="留在光环附近，坚持到接驳艇抵达"
 	if s.map_pin>=0:sub="正在追踪标记    /    Tab 查看"
@@ -249,7 +274,8 @@ func hud():
 	diamond(Vector2(800,33),5,A,true)
 	radar()
 	if target>=0 and (s.mode!="signal" or s.game.pilot.position.distance_to(s.PLACES[4]+Vector3.UP*1.68)>=4.4):
-		var loc=s.target_pos(target)+Vector3.UP*2.62
+		var waypoint=s.plot.waypoint(target)
+		var loc=waypoint+Vector3.UP*2.62
 		var dir=loc-hero
 		var ang=wrapf(atan2(dir.x,-dir.z)+yaw,-PI,PI)
 		var coord=Vector2(92 if ang<0 else 1508,440)
@@ -262,7 +288,7 @@ func hud():
 		diamond(coord,16,INK)
 		diamond(coord,14,Y)
 		diamond(coord,5,Y,true)
-		var desc=s.target_name(target)+"   %d m"%roundi(dir.length())
+		var desc=(s.target_name(target) if waypoint==s.target_pos(target) else "支巷路标")+"   %d m"%roundi(dir.length())
 		if out:desc=("◀  " if ang<0 else "")+desc+("  ▶" if ang>0 else "")
 		card(coord.x-98,coord.y-51,196,30,Color("#04101ce5"))
 		center(coord.x,coord.y-29,desc,16,Y,true,192)
@@ -297,7 +323,7 @@ func hud():
 		card(653,573,294,53)
 		rect(668,584,35,31,A)
 		draw_string(heavy,Vector2(679,607),"E",0,22,19,INK)
-		text(720,607,("拾取  " if n>=5 else "互动  ")+s.target_name(n),19,WHITE,true)
+		text(720,607,("进门  " if n in s.plot.IDS else "拾取  " if n>=5 else "互动  ")+s.target_name(n),19,WHITE,true)
 	if s.notice_time>0.:
 		card(573,680,454,44)
 		center(800,709,s.notice,18,A,true,442)
@@ -312,7 +338,7 @@ func hud():
 		text(x+18,813,s.SUPPLIES[i]+"  "+str(s.materials[i]),16,WHITE,true)
 	text(1173,846,"[1]  披风 ×%d          [2]  投影 ×%d          C   制作"%[s.items[1],s.items[2]],17,A,true)
 	card(417,809,680,47,Color("#030c19c9"))
-	center(758,839,"E  互动      Shift  疾跑      Ctrl  潜行      Tab  地图      Esc  暂停",17,WHITE,false,666)
+	center(758,839,"E  互动    Shift  疾跑    Ctrl  潜行    J  手记    Tab  地图    Esc  暂停",17,WHITE,false,666)
 
 func radar():
 	var center_pt=Vector2(1450,143)
@@ -343,13 +369,14 @@ func radar():
 		for i in range(-4,5):poly.append(center_pt+(start+dir.rotated(.155*i)).limit_length(96.))
 		if not g.drawn:polygon(poly,Color(R,.28))
 		draw_circle(center_pt+start,4.4,A if g.drawn else R)
-	for i in range(s.drops.size()+5):
-		if i<5 and (s.finished(i) and i!=4 or (i==4)!=s.on_roof()):continue
-		if i>=5 and (s.on_roof() or s.drops[i-5].delay>0.):continue
+	for i in range(s.drops.size()+5)+[60,61,62]:
+		if i<5 and (i==4)!=s.on_roof():continue
+		if i>=5 and s.on_roof():continue
+		if i>=5 and i<60 and s.drops[i-5].delay>0.:continue
 		var d=s.target_pos(i)-hero
 		if d.length()>=range_m:continue
 		var pos=center_pt+Vector2(d.x,d.z).rotated(yaw)*zoom
-		if i<5:diamond(pos,6,Y)
+		if i<5 or i>=60:diamond(pos,6,A if s.finished(i) else Y)
 		else:draw_circle(pos,3.2,TINT[s.drops[i-5].type])
 	polygon([center_pt+Vector2(0,-10),center_pt+Vector2(7,7),center_pt+Vector2(0,4),center_pt+Vector2(-7,7)],A)
 	card(1356,255,189,33)
@@ -397,9 +424,9 @@ func map_point(p):
 func map():
 	card(75,96,1450,705)
 	text(126,166,"霓虹城    /    街区地图",32,WHITE,true)
-	text(1080,167,"点击补给或终端标记，再点一次取消" if not s.on_roof() else "按 Esc 可选择返回塔下",17,A)
+	text(1080,167,"点击地点或补给追踪，按 J 查看手记" if not s.on_roof() else "按 Esc 可选择返回塔下",17,A)
 	text(128,205,"南   ←       凌云大道       →   北                     "+s.objective(),18,A,true)
-	text(126,694,"◆  任务终端        ●  巡逻机        ▲  当前位置",17,WHITE,true)
+	text(126,694,"◆  建筑入口        ●  巡逻机        ▲  当前位置",17,WHITE,true)
 	for i in 4:
 		icon(Vector2(682+i*153,687),i,TINT[i],.78)
 		text(706+i*153,694,s.SUPPLIES[i],17,TINT[i])
@@ -413,8 +440,6 @@ func map():
 	for route in s.ALLEYS:
 		for j in range(1,route.size()):
 			draw_dashed_line(map_point(route[j-1]),map_point(route[j]),Color("#46d8cb"),2.2,6.)
-	center(771,316,"西岸维修道",15,A,true,128)
-	center(917,611,"东轨货巷",15,A,true,128)
 	for c in s.COVER:
 		var center_pt=map_point(c)
 		rect(center_pt.x-4,center_pt.y-7,8,14,MUTED)
@@ -430,17 +455,18 @@ func map():
 			if not s.on_roof():
 				hitboxes.append([Rect2(loc-Vector2(11,11),Vector2(22,22)),105+idx])
 				if s.map_pin==5+idx or hover==105+idx:diamond(loc,11,WHITE)
-	for i in 4:
-		var v=map_point(s.PLACES[i])
-		var c=A if s.finished(i) else Y
+	for i in 7:
+		var id=s.plot.IDS[i]
+		var v=map_point(s.plot.point(i))
+		var c=A if s.finished(id) else Y if s.plot.missing(i)=="" else MUTED
 		diamond(v,9,c,true)
-		if not s.finished(i) and not s.on_roof():
-			hitboxes.append([Rect2(v-Vector2(13,13),Vector2(26,26)),100+i])
-			if s.map_pin==i or hover==100+i:diamond(v,15,WHITE)
-		var above=298 if i%2==0 else 574
+		if not s.on_roof():
+			hitboxes.append([Rect2(v-Vector2(14,14),Vector2(28,28)),100+id])
+			if s.map_pin==id or hover==100+id:diamond(v,16,WHITE)
+		var above=[288,315,288,572,288,288,591][i]
 		line(v.x,v.y,v.x,above,c)
-		center(v.x,above-9 if i%2==0 else above+26,s.STOPS[i],17,c,true,177)
-	var p=map_point(s.game.cam.position)
+		center(v.x,above-9 if above<400 else above+26,s.plot.TITLES[i],17,c,true,177)
+	var p=map_point(s.plot.point(s.plot.room) if s.plot.room>=0 else s.game.cam.position)
 	p.x=clampf(p.x,128,1460)
 	p.y=clampf(p.y,248,624)
 	var rot=-s.game.cam.rotation.y
@@ -461,18 +487,121 @@ func pause_menu():
 	button(346,581,172,43,"取消静音   [ M ]" if s.game.muted else "静音   [ M ]",50)
 	text(547,609,"F  全屏      Tab  地图",18)
 	text(348,683,"%03d m    /    记忆碎片  %d / 3    /    %d FPS"%[s.traveled,s.archive.count(true),Engine.get_frames_per_second()],16,A,true)
-	for i in MENU.size():button(879,231+i*91,363,69,"返回塔下" if i==1 and s.on_roof() else MENU[i],i,cursor==i)
+	for i in MENU.size():button(879,231+i*91,363,69,"返回街道" if i==1 and s.plot.room>=0 else "返回塔下" if i==1 and s.on_roof() else MENU[i],i,cursor==i)
 
 func outcome():
 	var win=s.menu=="won"
-	var true_end=s.archive.count(true)==3
+	var result=maxi(0,s.plot.decision)
 	card(322,215,956,470)
 	center(800,280,"NEON CITY    /    2089",18,A,true)
-	var headline=("旧城有声" if true_end else "末班天梯") if win else "重新开始？"
+	var headline=s.plot.ENDINGS[result] if win else "重新开始？"
 	center(800,369,headline,51,WHITE,true)
 	if win:
-		center(800,430,"撤离成功    /    417 个名字已送达" + ("，三份录音已在全城播出。" if true_end else "，旧城的居民有了回家的凭证。"),21,Y,true,890)
+		center(800,430,s.plot.OUTRO[result],20,Y,true,900)
 		center(800,487,"%02d:%02d      /      拾取 %d 次      /      被捕 %d 次      /      记忆碎片 %d / 3"%[int(s.time)/60,int(s.time)%60,s.pickups,s.deaths,s.archive.count(true)],18,MUTED,false,840)
 	else:center(800,448,"本次任务、材料和记忆碎片会被重置。",21,MUTED)
 	button(466,548,309,62,"自由漫游" if win else "取消",0,cursor==0)
 	button(826,548,309,62,"再来一局" if win else "确认重开",1,cursor==1)
+
+func marker(loc,label):
+	var cam=s.game.cam
+	var p=Vector2(160,433)
+	var delta=loc-cam.position
+	var angle=wrapf(atan2(delta.x,-delta.z)+cam.rotation.y,-PI,PI)
+	if cam.is_position_behind(loc):
+		if angle>0:p.x=1440
+	else:p=(cam.unproject_position(loc)-anchor)/factor
+	var outside=p.x<130 or p.x>1470 or cam.is_position_behind(loc)
+	p=p.clamp(Vector2(151,211),Vector2(1449,726))
+	if p.x>1260 and p.y<377:p.y=377
+	var guide=label+"   %d m"%roundi(delta.length())
+	if outside:guide=("◀ " if angle<0 else "")+guide+(" ▶" if angle>0 else "")
+	card(p.x-130,p.y-56,260,34,Color("#04101ce5"))
+	center(p.x,p.y-32,guide,16,Y,true,256)
+	diamond(p,14,Y)
+	diamond(p,5,Y,true)
+
+func room_hud():
+	var plot=s.plot
+	var i=plot.room
+	var ink=Color(plot.TINT[i])
+	var goal=plot.goal()
+	var hint=plot.task(i)
+	if goal==3 and plot.stage[i]==2:hint="返回街道继续调查"
+	card(36,33,441,139)
+	rect(36,55,4,91,ink)
+	text(61,72,"0%d    /    "%(i+1)+plot.TITLES[i],20,ink,true)
+	text(61,115,hint,24,WHITE,true,401)
+	text(61,148,"调查   %d / 2       便笺   %d / 1       室内安全"%[plot.stage[i],int(plot.notes[i])],16,MUTED)
+	card(1296,32,266,284)
+	text(1320,67,"室内导览       /       %02d"%(i+1),17,ink,true)
+	rect(1329,87,196,203,Color("#182840"))
+	for x in [1329,1450]:rect(x,163,75,6,MUTED)
+	for j in 4:
+		var at=Vector2(1427,210)+Vector2(plot.POINTS[j].x,plot.POINTS[j].z)*12.
+		var color=Y if j==goal else P if j==2 else A
+		diamond(at,7,color,true)
+		center(at.x,at.y-11,["线索","操作台","便笺","出口"][j],13,color,true,60)
+	var v=s.game.pilot.position-plot.interiors.position
+	var pt=Vector2(1427,210)+Vector2(v.x,v.z)*12.
+	var rot=-s.game.cam.rotation.y
+	polygon([pt+Vector2(0,-11).rotated(rot),pt+Vector2(7,7).rotated(rot),pt+Vector2(-7,7).rotated(rot)],WHITE)
+	if plot.near!=goal:marker(plot.focus()+Vector3.UP*.94,plot.label(goal))
+	draw_circle(Vector2(800,450),3,WHITE)
+	if plot.near>=0:
+		card(616,574,368,54)
+		center(800,610,"[ E ]    "+plot.label(plot.near),21,A,true,358)
+	if s.notice_time>0.:
+		card(531,686,538,44)
+		center(800,715,s.notice,18,Y,true,530)
+	card(345,808,910,49)
+	center(800,840,"E  调查      J  案件手记      C  制作      Tab  城市地图      Esc  暂停或返回街道",18,WHITE,false,897)
+
+func decision_menu():
+	var plot=s.plot
+	var i=plot.room
+	card(293,117,1014,666)
+	text(353,187,plot.TITLES[i]+"   /   "+plot.ACTIONS[i][1],22,A,true)
+	text(353,247,plot.QUESTIONS[i],31,WHITE,true)
+	line(353,274,1240,274,EDGE)
+	var n=0
+	for l in plot.FOUND[i].split("\n"):
+		text(353,315+34*n,l,19,MUTED,false,887)
+		n+=1
+	for k in plot.OPTIONS[i].size():
+		var enabled=k<2 or s.archive.count(true)==3
+		var label=plot.OPTIONS[i][k]
+		if not enabled:label+="    /    需记忆碎片 %d / 3"%s.archive.count(true)
+		button(353,396+k*80,892,62,"0%d      "%(k+1)+label,k,k==cursor,enabled)
+	if s.notice_time>0.:text(355,667,s.notice,17,Y,true)
+	text(355,724,"↑ ↓   切换      E   确认      /      也可按数字键选择",17,MUTED)
+	button(1066,693,177,48,"返回   [ Esc ]",9)
+
+func journal():
+	var plot=s.plot
+	var i=plot.ORDER[plot.journal]
+	card(137,86,1326,728)
+	text(193,154,"七号的手记   /   失踪的末班车",32,WHITE,true)
+	text(194,192,"现场调查   %d / 7          私人便笺   %d / 7          记忆碎片   %d / 3"%[plot.stage.count(2),plot.notes.count(true),s.archive.count(true)],18,A)
+	line(191,218,1404,218,EDGE)
+	for k in 7:
+		var id=plot.ORDER[k]
+		var state="完成" if plot.stage[id]==2 else "待查" if plot.missing(id)=="" else "线索不足"
+		button(192,243+k*66,364,54,plot.TITLES[id]+"       "+state,k,k==plot.journal)
+	text(616,280,plot.TITLES[i],32,Color(plot.TINT[i]),true)
+	text(616,323,plot.task(i),22,Y,true)
+	var summary=["阿岚的妹妹阿澄送来一架巡检机。去夜市，听听它留下了什么。","腕带和运单是录像室的两道凭证。录像能解出接驳艇的航向。","西岸电网恢复后，回拨地下信号，拿到接驳艇的频率。","准备好信标，去公证处查明谁签下了注销令。","往南走过高架桥。夜班护士手里有末班车司机的腕带。","从夜市旁的青色虚线进入西岸维修道，找到断电的备用机组。","沿中央站东侧货巷深入街区，核对运单里的乘客人数。"]
+	var lines=plot.FOUND[i].split("\n") if plot.stage[i]>0 else [summary[i]]
+	var y=382
+	for l in lines:
+		text(616,y,l,17,WHITE,false,794)
+		y+=32
+	if plot.stage[i]==2:
+		text(616,469,plot.REPLIES[i].split("\n")[0] if i!=3 else plot.CHOICE_LINES[maxi(plot.decision,0)],17,A,false,794)
+	line(616,505,1400,505,EDGE)
+	text(616,550,"私人便笺",20,P,true)
+	var note=plot.LETTERS[i] if plot.notes[i] else "室内入口右侧有一张手写便笺。"
+	for k in 2:text(616,590+32*k,note.substr(k*37,37),18,MUTED)
+	button(616,659,322,52,"取消追踪" if s.map_pin==plot.IDS[i] else "追踪此处   [ E ]",8,true,not s.on_roof() and plot.room!=i)
+	text(195,763,"↑ ↓   选择地点      /      青色虚线连接主街和两侧的支巷",17,MUTED)
+	button(1215,730,186,49,"关闭   [ J ]",9)

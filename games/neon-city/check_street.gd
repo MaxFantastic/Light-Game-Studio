@@ -174,6 +174,15 @@ func audio_test():
 	print("Audio wraps ",loops," minimum block peak ",low," final playhead ",prev)
 	check(loops>0 and low>.001 and player.playing and player.get_stream_playback()==playback,"uninterrupted audio through the 12-second seam")
 
+	# Let the mixer release the WAV playback before destroying its test bus.
+	player.stop()
+	playback=null
+	player.bus="Master"
+	await wait_audio(.16)
+	AudioServer.remove_bus_effect(idx,0)
+	AudioServer.remove_bus(idx)
+	await wait_audio(.12)
+
 func views():
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://artifacts"))
 	story.open_menu("pause")

@@ -46,9 +46,10 @@ if ($Play) {
     exit 0
 }
 Invoke-GameCheck 'collision' @('--headless','--fixed-fps','240','--quit-after','800','--script','res://check_flight.gd') 'Flight checks 14/14'
-$campaign = @('--headless','--fixed-fps','240','--quit-after','36000','--script','res://check_escape.gd','--','--escape-check')
+$campaign = @('--headless','--fixed-fps','240','--quit-after','90000','--script','res://check_escape.gd','--','--escape-check')
 Invoke-GameCheck 'story' $campaign 'Escape checks 57/57'
-Invoke-GameCheck 'escape' ($campaign + @('--walk')) 'Escape checks 24/24'
+Invoke-GameCheck 'districts' @('--headless','--fixed-fps','240','--quit-after','3000','--script','res://check_districts.gd','--','--escape-check') 'District checks 70/70'
+Invoke-GameCheck 'escape' ($campaign + @('--walk')) 'Escape checks 40/40'
 $street = @('--script','res://check_street.gd','--','--escape-check')
 Invoke-GameCheck 'street' (@('--headless','--fixed-fps','240','--quit-after','800') + $street) 'Street checks 44/44'
 if (-not $HeadlessOnly) {
@@ -61,4 +62,4 @@ if (-not $HeadlessOnly) {
     }
     Write-Host 'PASS in-game captures'
 }
-Write-Host "PASS 14 flight, 57 story, 24 route and 44 street checks. Logs: $artifacts"
+Write-Host "PASS 14 flight, 57 story, 70 district, 40 route and 44 street checks. Logs: $artifacts"
