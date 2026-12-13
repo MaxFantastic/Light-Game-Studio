@@ -67,7 +67,6 @@ var guard_acc=0.
 var radio=AudioStreamPlayer.new()
 var tones={}
 var auto_save=true
-var muted=false
 var map_pin=-1
 var traveled=0.
 var test_direction=Vector3.ZERO
@@ -107,7 +106,6 @@ func setup(city,automation):
 	else:
 		respawn()
 		intro()
-	if not testing and not game.sound.playing:game.sound.play()
 	update_props()
 	update_guards(.0)
 
@@ -119,7 +117,7 @@ func intro():
 	say("阿岚   /   失真信道","七号，追兵已经封了南街。你带出的名册，是旧城居民存在过的最后证据。\n我在夜市留了台黄灯终端。先捡路边的补给，我们得赶上霓虹塔的末班船。")
 
 func tone(pitch=620.0,duration=.14):
-	if muted or testing:return
+	if game.muted or testing:return
 	var key=str(pitch)+"-"+str(duration)
 	if not tones.has(key):
 		var s=AudioStreamWAV.new()
@@ -598,11 +596,8 @@ func handle(e):
 	var k=e.keycode
 	if k==KEY_F:game.fullscreen();return
 	if k==KEY_M:
-		muted=not muted
-		if muted:
-			radio.stop()
-			game.sound.stop()
-		else:game.sound.play()
+		game.audio()
+		if menu=="":message("已静音" if game.muted else "声音已恢复")
 		return
 	if menu!="":
 		screen.command(k)
@@ -629,6 +624,7 @@ func back_to_street():
 func roam():
 	save_game()
 	active=false
+	game.update_traffic(false,true)
 	world.hide()
 	screen.hide()
 	game.hud.show()
@@ -640,7 +636,7 @@ func roam():
 
 func resume():
 	active=true
-	muted=not game.sound.playing
+	game.update_traffic(true,true)
 	game.touring=false
 	game.drag=false
 	game.hud.hide()

@@ -2,7 +2,7 @@
 
 > 末班天梯即将离开霓虹塔。你手里有旧城 417 人的名册，两段接驳坐标却还留在地面。
 
-**可玩** · `0.2.0` · Windows 10 / 11 x64
+**可玩** · `0.2.1` · Windows 10 / 11 x64
 
 ![末班天梯 · 夜市来电](docs/screenshots/escape-street.png)
 
@@ -22,7 +22,7 @@
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\tools\verify.ps1
 ```
 
-可追加 `-Godot "路径"` 指定引擎。脚本会导入资源，执行 14 项飞行与碰撞、57 项剧情与交互、24 项步行撤离检查，再启动 Vulkan 图形窗口进行短程巡航并检查实机截图。日志与截图保存在 `artifacts/`。无图形环境可追加 `-HeadlessOnly`，执行全部逻辑测试并跳过图形巡航。
+可追加 `-Godot "路径"` 指定引擎。脚本会导入资源，执行 14 项飞行与碰撞、57 项剧情与交互、24 项步行撤离和 44 项街道检查，再启动 Vulkan 图形窗口测试音频循环与静音、短程巡航和实机截图。日志与截图保存在 `artifacts/`。无图形环境可追加 `-HeadlessOnly`，执行逻辑和几何测试，跳过实时混音与图形巡航。
 
 自动化测试使用独立的临时存档。选择 `--walk` 的完整路线测试从夜市连续步行至外梯，实际经历巡逻、制作、登塔和接驳流程。
 
@@ -57,6 +57,12 @@ powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\tools\verify.ps1
 
 [街区地图](docs/screenshots/escape-map.png) · [塔顶停机坪](docs/screenshots/escape-roof.png)
 
+## 声音与街道
+
+按 M 或点击静音按钮，声音会在 45 毫秒内淡出。背景音继续循环，取消静音时从当前进度淡入。逃亡模式和自由漫游共用静音状态。
+
+街边双层护栏和立柱会拦住步行的角色。沿青色标记找支巷开口，自由飞行时可以升到护栏上方通过。主街两端有回转区，车辆在弯前减速，沿弧线掉头。横向高空车辆悬停转向，两列空轨列车在各自的终点站停靠 3.6 秒后反向发车。
+
 ## 自由漫游操作
 
 | 输入 | 行为 |
@@ -76,7 +82,7 @@ powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\tools\verify.ps1
 
 - 四个观景点之间可以自由飞行。按空格切换到自动巡航，移动或转动视角即可接管。
 - 在设置中调整画面精度、雨效、辉光、飞行速度与帧率显示。
-- 玩家采用半径 0.46 米的球形碰撞体。斜碰时能贴着墙滑行，来车也会推开玩家。按 R 可脱离狭窄区域。
+- 玩家采用半径 0.46 米、高 1.75 米的胶囊碰撞体。斜碰时能贴着墙滑行，来车也会推开玩家。按 R 可脱离狭窄区域。
 
 ## 设计备注
 
@@ -95,6 +101,8 @@ neon-city/
 ├─ project.godot           Godot 入口
 ├─ city.tscn, district.tscn 主场景与街区
 ├─ city.gd, hud.gd         巡航、交通与界面
+├─ traffic_path.gd         行驶路线、减速、转向与停站
+├─ check_street.gd         护栏、整车通行、静音与循环测试
 ├─ flight.gd               飞行和碰撞
 ├─ escape.gd               剧情、巡逻、制作与存档
 ├─ escape_ui.gd            雷达、任务指引与菜单

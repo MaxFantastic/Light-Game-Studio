@@ -67,6 +67,9 @@ func command(k):
 			elif enter:choose(cursor)
 
 func choose(i):
+	if i==50 and s.menu=="pause":
+		s.game.audio()
+		return
 	if i>=100:
 		s.map_pin=-1 if s.map_pin==i-100 else i-100
 		return
@@ -455,7 +458,8 @@ func pause_menu():
 	text(348,460,"自由漫游中按 F2 返回逃亡。",18,MUTED)
 	text(348,531,"Ctrl  潜行     Shift  疾跑     C  制作",18)
 	text(348,567,"1  披风      2  投影      E  互动",18)
-	text(348,604,"M  声音      F  全屏      Tab  地图",18)
+	button(346,581,172,43,"取消静音   [ M ]" if s.game.muted else "静音   [ M ]",50)
+	text(547,609,"F  全屏      Tab  地图",18)
 	text(348,683,"%03d m    /    记忆碎片  %d / 3    /    %d FPS"%[s.traveled,s.archive.count(true),Engine.get_frames_per_second()],16,A,true)
 	for i in MENU.size():button(879,231+i*91,363,69,"返回塔下" if i==1 and s.on_roof() else MENU[i],i,cursor==i)
 

@@ -2,6 +2,7 @@ extends Node3D
 
 const CAR_VIEWS=[[-3.5,2.57,19.37,-.21,.58],[-3.14,2.06,10.65,-.15,2.375]]
 const STARTS = [0.,1.,4.,16.]
+const TrafficPath=preload("res://traffic_path.gd")
 const WORLD = preload("res://assets/scene.json")
 @onready var cam:Camera3D=$Navigator
 @onready var district=$District
@@ -48,12 +49,15 @@ var bench_low=100.
 const FAR_OFFSET=6 # 0 district, 1-5 detailed cars, 6 train, 7-11 distant cars
 var models=[]
 var footprints={}
+var routes=[null]
 var intervals=[]
 var gpu_ms=[]
 var prev_us=0
 var shading=MeshInstance3D.new()
 var steam=Node3D.new()
 var sound=AudioStreamPlayer.new()
+var muted=false
+var volume_fade:Tween
 
 func _ready():
 	verify="--verify" in OS.get_cmdline_user_args()
@@ -95,6 +99,7 @@ func _ready():
 	floor_mesh.layers=2
 	road.shader=preload("res://shaders/road.gdshader")
 	road.set_shader_parameter("reflection",mirror.get_texture())
+	road.set_shader_parameter("turnaround",Vector2(TrafficPath.NORTH,TrafficPath.SOUTH))
 	road.set_shader_parameter("noise_tex",preload("res://assets/noise.png"))
 	floor_mesh.material_override=road
 	add_child(floor_mesh)
@@ -108,7 +113,16 @@ func _ready():
 	add_child(surface)
 	surface.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(sound)
-	sound.stream=preload("res://assets/ambience.wav")
+	var ambience:AudioStreamWAV=preload("res://assets/ambience.wav")
+	# Also handle older local import caches that disabled looping.
+	if ambience.loop_mode!=AudioStreamWAV.LOOP_FORWARD or ambience.loop_end<=0:
+		ambience=ambience.duplicate()
+		ambience.loop_begin=0
+		ambience.loop_end=roundi(ambience.get_length()*ambience.mix_rate)
+		ambience.loop_mode=AudioStreamWAV.LOOP_FORWARD
+	sound.stream=ambience
+	if not (sandbox_only or verify or "--probe" in OS.get_cmdline_user_args() or "--escape-check" in OS.get_cmdline_user_args()):
+		sound.play()
 	add_child(hud)
 	hud.setup(self)
 	get_viewport().size_changed.connect(fit)
@@ -139,6 +153,7 @@ func _ready():
 		story=preload("res://escape.gd").new()
 		add_child(story)
 		story.setup(self,"--escape-check" in OS.get_cmdline_user_args())
+	if not capture_mode:update_traffic(story!=null,true)
 
 # Six 90-degree views, packed in two rows. Exclude traffic and precipitation.
 func capture_probe():
@@ -171,6 +186,7 @@ func setup_traffic():
 	var materials={}
 	for i in range(1,data.parts.size()):
 		var part=data.parts[i]
+		routes.append(TrafficPath.new(part))
 		if part.model>=6 or part.p[1]>3.:continue
 		var id=int(part.model)
 		if not materials.has(id):
@@ -355,9 +371,13 @@ func fullscreen():
 	get_window().mode=Window.MODE_WINDOWED if get_window().mode==Window.MODE_FULLSCREEN else Window.MODE_FULLSCREEN
 
 func audio():
-	if sound.playing:sound.stop()
-	else:sound.play()
-	hud.refresh()
+	# A muted track keeps its playback cursor. Never restart the loop on M.
+	muted=not muted
+	if volume_fade:volume_fade.kill()
+	volume_fade=create_tween()
+	volume_fade.tween_property(sound,"volume_linear",0.0 if muted else 1.0,.045)
+	if muted and story:story.radio.stop()
+	hud.refresh_sound()
 
 func photo():
 	hud.hide()
@@ -396,34 +416,31 @@ func toggle_trace(on):
 	mirror.render_target_update_mode=SubViewport.UPDATE_DISABLED if on else SubViewport.UPDATE_ALWAYS
 	print("RT active=",on)
 
-func _physics_process(dt):
-	if capture_mode:return
-	var escape=story!=null and story.active
-	if escape and story.menu!="":return
-	elapsed+=dt
+func update_traffic(escape:bool,initial=false):
 	for i in range(1,data.parts.size()):
 		var part=data.parts[i]
 		var obj=district.get_child(i)
-		var p=part.p
-		var x=p[0]+part.dx*elapsed
-		var z=p[2]+part.dz*elapsed
-		var y=p[1]
-		if part.model==6:x=wrapf(x,-114,114)
-		else:
-			if part.dx!=0:x=wrapf(x,-67,67)
-			z=wrapf(z,-132.5,132.5)
-			if escape and y<2. and part.dz!=0:y+=2.18
-			y+=sin(elapsed*1.7+p[2])*.065
-			obj.rotation.z=.011*sin(elapsed+p[2]*.5)
-		obj.position=Vector3(x,y,z)
-		pilot.sync_vehicle(i,obj.position)
+		var route=routes[i]
+		route.sample(elapsed,escape)
+		obj.position=route.position
+		obj.rotation=Vector3(0.,route.yaw,route.bank)
+		pilot.sync_vehicle(i,route.position,obj.rotation,initial)
 		if part.model<6:
 			var distance=cam.position.distance_squared_to(obj.position)
 			var id=int(part.model)
 			var cutoff=2304. if obj.mesh==models[id] else 1764.
 			var target=models[id+(FAR_OFFSET if distance>cutoff else 0)]
 			if obj.mesh!=target:obj.mesh=target
-			if i in footprints:footprints[i].position=Vector3(x,.016,z)
+			if i in footprints:
+				footprints[i].position=Vector3(route.position.x,.016,route.position.z)
+				footprints[i].rotation.y=route.yaw
+
+func _physics_process(dt):
+	if capture_mode:return
+	var escape=story!=null and story.active
+	if escape and story.menu!="":return
+	elapsed+=dt
+	update_traffic(escape)
 	if escape:
 		story.tick(dt)
 		return
@@ -496,8 +513,9 @@ func check_game():
 		elif frames==140:
 			hud.panel.hide()
 			audio()
-			assert(sound.playing)
+			assert(muted)
 			audio()
+			assert(not muted)
 			hud.weather(false)
 			assert(not rain.visible)
 			hud.weather(true)

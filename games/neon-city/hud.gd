@@ -149,7 +149,10 @@ func refresh():
 	decorate(title,game.data.spots[game.index][0],35,Color.WHITE,true)
 	decorate(sector,"///   S E C T O R    0"+str(game.index+1),15,ICE,true)
 	tour.text="Ⅱ   停止巡航" if game.touring else "▶   自动巡航"
-	speaker.text="静音" if game.sound.playing else "环境音"
+	refresh_sound()
+
+func refresh_sound():
+	speaker.text="取消静音" if game.muted else "静音"
 
 func message(t):
 	toast.text=t

@@ -5,6 +5,7 @@ uniform sampler2D reflection:filter_linear,repeat_disable;
 uniform sampler2D noise_tex:filter_linear_mipmap_anisotropic,repeat_enable;
 uniform bool traced=false;
 uniform float wet=1.;
+uniform vec2 turnaround;
 varying vec3 world;
 void vertex(){world=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;}
 float band(float x,float w){
@@ -41,6 +42,17 @@ void fragment(){
 	paint+=band(segment-4.5,.17)*step(x,9.);
 	float intact=smoothstep(6.,8.,segment)*smoothstep(1.,4.,44.-segment);
 	vec3 lines=vec3(.84,.92,1.)*(crosswalk+paint*intact)+vec3(1.,.63,.31)*band(x-.17,.047)*intact;
+	// End the median before the U-turn. Wrap lane paint around the return bay.
+	float end_z=max(turnaround.x-p.y,p.y-turnaround.y);
+	float r=length(vec2(x,end_z));
+	float straight=1.-smoothstep(-.16,.16,end_z);
+	lines*=straight;
+	float arc=band(r-4.84,.08)+.62*band(r-5.18,.04);
+	float kerb=band(r-9.20,.095)+.62*band(r-8.92,.04);
+	float island=band(r-.22,.06);
+	lines+=((arc+kerb)*vec3(.82,.92,1.)+island*vec3(1.,.63,.31))*(1.-straight);
+	float arrow=band((p.y>0.?-p.x:p.x)+abs(end_z-3.)*.81,.13)*band(end_z-3.,.85);
+	lines+=arrow*vec3(.99,.79,.38)*(1.-straight);
 	vec3 base=(vec3(.04,.054,.092)+lines*(.15+.34*a.g))*(.42+a.b*.68+a.r*.4);
 	float grazing=1.-abs(ray.y);
 	vec3 color=base+mirror*(.23+.47*grazing*grazing)*(1.12+.27*b.b-.295*puddle)*(.62+.38*wet);
