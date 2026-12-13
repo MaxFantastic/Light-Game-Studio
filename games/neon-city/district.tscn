@@ -1,0 +1,332 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/model0.res" id="1_7ivn0"]
+[ext_resource type="Shader" path="res://shaders/architecture.gdshader" id="2_a28bh"]
+[ext_resource type="Texture2D" path="res://assets/wall.png" id="3_0s0h3"]
+[ext_resource type="Texture2D" path="res://assets/sign.png" id="4_0vwev"]
+[ext_resource type="Texture2D" path="res://assets/poster.png" id="5_bgsoo"]
+[ext_resource type="Shader" path="res://shaders/glow.gdshader" id="6_ihjh1"]
+[ext_resource type="ArrayMesh" path="res://assets/model1.res" id="7_snxkp"]
+[ext_resource type="ArrayMesh" path="res://assets/model2.res" id="8_i46bd"]
+[ext_resource type="ArrayMesh" path="res://assets/model3.res" id="9_6f3fd"]
+[ext_resource type="ArrayMesh" path="res://assets/model4.res" id="10_kmirj"]
+[ext_resource type="ArrayMesh" path="res://assets/model5.res" id="11_wfmlq"]
+[ext_resource type="ArrayMesh" path="res://assets/model6.res" id="12_32rf4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yt4yo"]
+resource_name = "wall"
+render_priority = 0
+shader = ExtResource("2_a28bh")
+shader_parameter/artwork = ExtResource("3_0s0h3")
+shader_parameter/textured = true
+shader_parameter/lit = false
+shader_parameter/display = false
+shader_parameter/brightness = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nndnu"]
+resource_name = "solid"
+render_priority = 0
+shader = ExtResource("2_a28bh")
+shader_parameter/textured = null
+shader_parameter/lit = false
+shader_parameter/display = false
+shader_parameter/brightness = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bsreu"]
+resource_name = "light"
+render_priority = 0
+shader = ExtResource("2_a28bh")
+shader_parameter/textured = null
+shader_parameter/lit = true
+shader_parameter/display = false
+shader_parameter/brightness = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l6m8v"]
+resource_name = "sign"
+render_priority = 0
+shader = ExtResource("2_a28bh")
+shader_parameter/artwork = ExtResource("4_0vwev")
+shader_parameter/textured = true
+shader_parameter/lit = true
+shader_parameter/display = false
+shader_parameter/brightness = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r40hv"]
+resource_name = "poster"
+render_priority = 0
+shader = ExtResource("2_a28bh")
+shader_parameter/artwork = ExtResource("5_bgsoo")
+shader_parameter/textured = true
+shader_parameter/lit = true
+shader_parameter/display = true
+shader_parameter/brightness = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hcu3c"]
+resource_name = "glow"
+render_priority = 0
+shader = ExtResource("6_ihjh1")
+
+[node name="District" type="Node3D" unique_id=518695826]
+
+[node name="Architecture" type="MeshInstance3D" parent="." unique_id=1881963899]
+cast_shadow = 0
+extra_cull_margin = 3.0
+mesh = ExtResource("1_7ivn0")
+surface_material_override/0 = SubResource("ShaderMaterial_yt4yo")
+surface_material_override/1 = SubResource("ShaderMaterial_nndnu")
+surface_material_override/2 = SubResource("ShaderMaterial_bsreu")
+surface_material_override/3 = SubResource("ShaderMaterial_l6m8v")
+surface_material_override/4 = SubResource("ShaderMaterial_r40hv")
+surface_material_override/5 = SubResource("ShaderMaterial_hcu3c")
+
+[node name="Cab01" type="MeshInstance3D" parent="." unique_id=953258722]
+transform = Transform3D(1.08, 0, 0, 0, 1.08, 0, 0, 0, 1.08, -6.86, 1.1935729, 14.5)
+cast_shadow = 0
+extra_cull_margin = 3.0
+mesh = ExtResource("7_snxkp")
+surface_material_override/0 = SubResource("ShaderMaterial_nndnu")
+surface_material_override/1 = SubResource("ShaderMaterial_bsreu")
+surface_material_override/2 = SubResource("ShaderMaterial_hcu3c")
+
+[node name="Cab02" type="MeshInstance3D" parent="." unique_id=1026371178]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.73, 1.0364804, 0.4)
+cast_shadow = 0
+extra_cull_margin = 3.0
+mesh = ExtResource("8_i46bd")
+surface_material_override/0 = SubResource("ShaderMaterial_nndnu")
+surface_material_override/1 = SubResource("ShaderMaterial_bsreu")
+surface_material_override/2 = SubResource("ShaderMaterial_hcu3c")
+
+[node name="Cab03" type="MeshInstance3D" parent="." unique_id=625281531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.71, 1.0186784, -46)
+cast_shadow = 0
+extra_cull_margin = 3.0
+mesh = ExtResource("9_6f3fd")
+surface_material_override/0 = SubResource("ShaderMaterial_nndnu")
+surface_material_override/1 = SubResource("ShaderMaterial_bsreu")
+surface_material_override/2 = SubResource("ShaderMaterial_hcu3c")
+
+[node name="Cab04" type="MeshInstance3D" parent="." unique_id=542031267]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.52, 1.0869229, 53)
+cast_shadow = 0
+extra_cull_margin = 3.0
+mesh = ExtResource("10_kmirj")
+surface_material_override/0 = SubResource("ShaderMaterial_nndnu")
+surface_material_override/1 = SubResource("ShaderMaterial_bsreu")
+surface_material_override/2 = SubResource("ShaderMaterial_hcu3c")
+
+[node name="Cab05" type="MeshInstance3D" parent="." unique_id=1748179799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.21, 1.4014626, -4)
+cast_shadow = 0
+extra_cull_margin = 3.0
+mesh = ExtResource("7_snxkp")
+surface_material_override/0 = SubResource("ShaderMaterial_nndnu")
+surface_material_override/1 = SubResource("ShaderMaterial_bsreu")
+surface_material_override/2 = SubResource("ShaderMaterial_hcu3c")
+
+[node name="Cab06" type="MeshInstance3D" parent="." unique_id=1897088263]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.21, 1.3515793, -24)
+cast_shadow = 0
+extra_cull_margin = 3.0
+mesh = ExtResource("9_6f3fd")
+surface_material_override/0 = SubResource("ShaderMaterial_nndnu")
+surface_material_override/1 = SubResource("ShaderMaterial_bsreu")
+surface_material_override/2 = SubResource("ShaderMaterial_hcu3c")
+
+[node name="Cab07" type="MeshInstance3D" parent="." unique_id=592488300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.21, 1.3203408, -57)
+cast_shadow = 0
+extra_cull_margin = 3.0
+mesh = ExtResource("8_i46bd")
+surface_material_override/0 = SubResource("ShaderMaterial_nndnu")
+surface_material_override/1 = SubResource("ShaderMaterial_bsreu")
+surface_material_override/2 = SubResource("ShaderMaterial_hcu3c")
+
+[node name="Cab08" type="MeshInstance3D" parent="." unique_id=1346857406]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.21, 1.2220327, -77)
+cast_shadow = 0
+extra_cull_margin = 3.0
+mesh = ExtResource("11_wfmlq")
+surface_material_override/0 = SubResource("ShaderMaterial_nndnu")
+surface_material_override/1 = SubResource("ShaderMaterial_bsreu")
+surface_material_override/2 = SubResource("ShaderMaterial_hcu3c")
+
+[node name="Cab09" type="MeshInstance3D" parent="." unique_id=70979226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.21, 1.3530085, -110)
+cast_shadow = 0
+extra_cull_margin = 3.0
+mesh = ExtResource("9_6f3fd")
+surface_material_override/0 = SubResource("ShaderMaterial_nndnu")
+surface_material_override/1 = SubResource("ShaderMaterial_bsreu")
+surface_material_override/2 = SubResource("ShaderMaterial_hcu3c")
+
+[node name="Cab10" type="MeshInstance3D" parent="." unique_id=1391488752]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.21, 1.3532472, -130)
+cast_shadow = 0
+extra_cull_margin = 3.0
+mesh = ExtResource("10_kmirj")
+surface_material_override/0 = SubResource("ShaderMaterial_nndnu")
+surface_material_override/1 = SubResource("ShaderMaterial_bsreu")
+surface_material_override/2 = SubResource("ShaderMaterial_hcu3c")
+
+[node name="Cab11" type="MeshInstance3D" parent="." unique_id=704295958]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.21, 1.374134, 102)
+cast_shadow = 0
+extra_cull_margin = 3.0
+mesh = ExtResource("11_wfmlq")
+surface_material_override/0 = SubResource("ShaderMaterial_nndnu")
+surface_material_override/1 = SubResource("ShaderMaterial_bsreu")
+surface_material_override/2 = SubResource("ShaderMaterial_hcu3c")
+
+[node name="Cab12" type="MeshInstance3D" parent="." unique_id=41908100]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.21, 1.2418097, 82)
+cast_shadow = 0
+extra_cull_margin = 3.0
+mesh = ExtResource("7_snxkp")
+surface_material_override/0 = SubResource("ShaderMaterial_nndnu")
+surface_material_override/1 = SubResource("ShaderMaterial_bsreu")
+surface_material_override/2 = SubResource("ShaderMaterial_hcu3c")
+
+[node name="Cab13" type="MeshInstance3D" parent="." unique_id=1452532064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.21, 1.302668, 49)
+cast_shadow = 0
+extra_cull_margin = 3.0
+mesh = ExtResource("10_kmirj")
+surface_material_override/0 = SubResource("ShaderMaterial_nndnu")
+surface_material_override/1 = SubResource("ShaderMaterial_bsreu")
+surface_material_override/2 = SubResource("ShaderMaterial_hcu3c")
+
+[node name="Cab14" type="MeshInstance3D" parent="." unique_id=1506162680]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.21, 1.3152574, 29)
+cast_shadow = 0
+extra_cull_margin = 3.0
+mesh = ExtResource("8_i46bd")
+surface_material_override/0 = SubResource("ShaderMaterial_nndnu")
+surface_material_override/1 = SubResource("ShaderMaterial_bsreu")
+surface_material_override/2 = SubResource("ShaderMaterial_hcu3c")
+
+[node name="Cab15" type="MeshInstance3D" parent="." unique_id=945966820]
+transform = Transform3D(0.83, 0, 0, 0, 0.83, 0, 0, 0, 0.83, -4.44, 18.568537, 4)
+cast_shadow = 0
+extra_cull_margin = 3.0
+mesh = ExtResource("9_6f3fd")
+surface_material_override/0 = SubResource("ShaderMaterial_nndnu")
+surface_material_override/1 = SubResource("ShaderMaterial_bsreu")
+surface_material_override/2 = SubResource("ShaderMaterial_hcu3c")
+
+[node name="Cab16" type="MeshInstance3D" parent="." unique_id=1822907525]
+transform = Transform3D(-0.78, 0, -6.818976e-08, 0, 0.78, 0, 6.818976e-08, 0, -0.78, 4.28, 20.721579, -24)
+cast_shadow = 0
+extra_cull_margin = 3.0
+mesh = ExtResource("7_snxkp")
+surface_material_override/0 = SubResource("ShaderMaterial_nndnu")
+surface_material_override/1 = SubResource("ShaderMaterial_bsreu")
+surface_material_override/2 = SubResource("ShaderMaterial_hcu3c")
+
+[node name="Cab17" type="MeshInstance3D" parent="." unique_id=1843288734]
+transform = Transform3D(-3.9777365e-08, 0, 0.91, 0, 0.91, 0, -0.91, 0, -3.9777365e-08, -10, 33.95398, 73)
+cast_shadow = 0
+extra_cull_margin = 3.0
+mesh = ExtResource("7_snxkp")
+surface_material_override/0 = SubResource("ShaderMaterial_nndnu")
+surface_material_override/1 = SubResource("ShaderMaterial_bsreu")
+surface_material_override/2 = SubResource("ShaderMaterial_hcu3c")
+
+[node name="Cab18" type="MeshInstance3D" parent="." unique_id=630450389]
+transform = Transform3D(0.83, 0, 0, 0, 0.83, 0, 0, 0, 0.83, -4.44, 18.670265, -62)
+cast_shadow = 0
+extra_cull_margin = 3.0
+mesh = ExtResource("11_wfmlq")
+surface_material_override/0 = SubResource("ShaderMaterial_nndnu")
+surface_material_override/1 = SubResource("ShaderMaterial_bsreu")
+surface_material_override/2 = SubResource("ShaderMaterial_hcu3c")
+
+[node name="Cab19" type="MeshInstance3D" parent="." unique_id=1380104823]
+transform = Transform3D(-0.78, 0, -6.818976e-08, 0, 0.78, 0, 6.818976e-08, 0, -0.78, 4.28, 20.599209, -90)
+cast_shadow = 0
+extra_cull_margin = 3.0
+mesh = ExtResource("8_i46bd")
+surface_material_override/0 = SubResource("ShaderMaterial_nndnu")
+surface_material_override/1 = SubResource("ShaderMaterial_bsreu")
+surface_material_override/2 = SubResource("ShaderMaterial_hcu3c")
+
+[node name="Cab20" type="MeshInstance3D" parent="." unique_id=1302836806]
+transform = Transform3D(-3.9777365e-08, 0, -0.91, 0, 0.91, 0, 0.91, 0, -3.9777365e-08, 7, 43.035465, -56)
+cast_shadow = 0
+extra_cull_margin = 3.0
+mesh = ExtResource("8_i46bd")
+surface_material_override/0 = SubResource("ShaderMaterial_nndnu")
+surface_material_override/1 = SubResource("ShaderMaterial_bsreu")
+surface_material_override/2 = SubResource("ShaderMaterial_hcu3c")
+
+[node name="Cab21" type="MeshInstance3D" parent="." unique_id=284242753]
+transform = Transform3D(0.83, 0, 0, 0, 0.83, 0, 0, 0, 0.83, -4.44, 18.570969, -128)
+cast_shadow = 0
+extra_cull_margin = 3.0
+mesh = ExtResource("10_kmirj")
+surface_material_override/0 = SubResource("ShaderMaterial_nndnu")
+surface_material_override/1 = SubResource("ShaderMaterial_bsreu")
+surface_material_override/2 = SubResource("ShaderMaterial_hcu3c")
+
+[node name="Cab22" type="MeshInstance3D" parent="." unique_id=668008641]
+transform = Transform3D(-0.78, 0, -6.818976e-08, 0, 0.78, 0, 6.818976e-08, 0, -0.78, 4.28, 20.719961, 109)
+cast_shadow = 0
+extra_cull_margin = 3.0
+mesh = ExtResource("9_6f3fd")
+surface_material_override/0 = SubResource("ShaderMaterial_nndnu")
+surface_material_override/1 = SubResource("ShaderMaterial_bsreu")
+surface_material_override/2 = SubResource("ShaderMaterial_hcu3c")
+
+[node name="Cab23" type="MeshInstance3D" parent="." unique_id=2014289210]
+transform = Transform3D(-3.9777365e-08, 0, 0.91, 0, 0.91, 0, -0.91, 0, -3.9777365e-08, 24, 51.95398, 73)
+cast_shadow = 0
+extra_cull_margin = 3.0
+mesh = ExtResource("9_6f3fd")
+surface_material_override/0 = SubResource("ShaderMaterial_nndnu")
+surface_material_override/1 = SubResource("ShaderMaterial_bsreu")
+surface_material_override/2 = SubResource("ShaderMaterial_hcu3c")
+
+[node name="Cab24" type="MeshInstance3D" parent="." unique_id=643771164]
+transform = Transform3D(0.83, 0, 0, 0, 0.83, 0, 0, 0, 0.83, -4.44, 18.667763, 71)
+cast_shadow = 0
+extra_cull_margin = 3.0
+mesh = ExtResource("7_snxkp")
+surface_material_override/0 = SubResource("ShaderMaterial_nndnu")
+surface_material_override/1 = SubResource("ShaderMaterial_bsreu")
+surface_material_override/2 = SubResource("ShaderMaterial_hcu3c")
+
+[node name="Cab25" type="MeshInstance3D" parent="." unique_id=153365587]
+transform = Transform3D(-0.78, 0, -6.818976e-08, 0, 0.78, 0, 6.818976e-08, 0, -0.78, 4.28, 20.600912, 43)
+cast_shadow = 0
+extra_cull_margin = 3.0
+mesh = ExtResource("11_wfmlq")
+surface_material_override/0 = SubResource("ShaderMaterial_nndnu")
+surface_material_override/1 = SubResource("ShaderMaterial_bsreu")
+surface_material_override/2 = SubResource("ShaderMaterial_hcu3c")
+
+[node name="Cab26" type="MeshInstance3D" parent="." unique_id=307728114]
+transform = Transform3D(-3.9777365e-08, 0, -0.91, 0, 0.91, 0, 0.91, 0, -3.9777365e-08, 41, 61.035465, -56)
+cast_shadow = 0
+extra_cull_margin = 3.0
+mesh = ExtResource("11_wfmlq")
+surface_material_override/0 = SubResource("ShaderMaterial_nndnu")
+surface_material_override/1 = SubResource("ShaderMaterial_bsreu")
+surface_material_override/2 = SubResource("ShaderMaterial_hcu3c")
+
+[node name="Train27" type="MeshInstance3D" parent="." unique_id=108224747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 9.6, -56)
+cast_shadow = 0
+extra_cull_margin = 3.0
+mesh = ExtResource("12_32rf4")
+surface_material_override/0 = SubResource("ShaderMaterial_nndnu")
+surface_material_override/1 = SubResource("ShaderMaterial_bsreu")
+surface_material_override/2 = SubResource("ShaderMaterial_hcu3c")
+
+[node name="Train28" type="MeshInstance3D" parent="." unique_id=809986971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67, 13.1, 73)
+cast_shadow = 0
+extra_cull_margin = 3.0
+mesh = ExtResource("12_32rf4")
+surface_material_override/0 = SubResource("ShaderMaterial_nndnu")
+surface_material_override/1 = SubResource("ShaderMaterial_bsreu")
+surface_material_override/2 = SubResource("ShaderMaterial_hcu3c")

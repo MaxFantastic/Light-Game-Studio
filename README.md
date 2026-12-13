@@ -65,6 +65,32 @@
 
 ---
 
+### 03 · NEON CITY 2089 / 霓虹之城 2089
+
+[![雨夜的凌云大道](games/neon-city/docs/screenshots/hero.png)](games/neon-city/README.md)
+
+一款**赛博朋克城市漫游游戏**。从夜市摊位之间飞过，跟着悬浮车穿过高架桥，再升到云层俯瞰整条凌云大道。按空格即可沿预设路线巡航。
+
+| 项目 | 信息 |
+| --- | --- |
+| 类型 | 3D 自由漫游 |
+| 引擎 | Godot 4.7.2 · Forward+ |
+| 平台 | Windows 10 / 11 x64 |
+| 版本 | `0.1.0` |
+| 状态 | 可玩 |
+
+- 四个城区视角、两处车身特写，自由飞行和自动巡航随时切换
+- 雨夜街景、实时路面倒影、环境音和无界面拍照
+- 建筑、摊位、招牌、26 辆悬浮车和两列列车参与玩家碰撞
+
+[项目说明](games/neon-city/README.md) · [源码](games/neon-city/) · [启动脚本](games/neon-city/PlayNeonCity.cmd)
+
+| 霓光夜市 | 云端天际 |
+| --- | --- |
+| ![夜市](games/neon-city/docs/screenshots/market.png) | ![天际线](games/neon-city/docs/screenshots/skyline.png) |
+
+---
+
 ## 一座仓库，多个独立世界
 
 ```text
@@ -77,12 +103,17 @@ Light-Game-Studio/
 │  │  ├─ scripts/
 │  │  ├─ docs/screenshots/
 │  │  └─ tools/
-│  └─ balance/               # 02 · BALANCE (Web + .NET 10 WebView2)
-│     ├─ index.html
-│     ├─ js/ & css/
-│     ├─ desktop/
-│     ├─ installer/
-│     ├─ tests/
+│  ├─ balance/               # 02 · BALANCE (Web + .NET 10 WebView2)
+│  │  ├─ index.html
+│  │  ├─ js/ & css/
+│  │  ├─ desktop/
+│  │  ├─ installer/
+│  │  ├─ tests/
+│  │  └─ docs/screenshots/
+│  └─ neon-city/             # 03 · NEON CITY 2089 (Godot 4.7.2)
+│     ├─ project.godot
+│     ├─ assets/ & shaders/
+│     ├─ tools/
 │     └─ docs/screenshots/
 ├─ docs/
 │  ├─ README.md              # 文档索引
@@ -106,7 +137,7 @@ Light-Game-Studio/
 
 ## 技术栈
 
-- **Godot 4.7.2 / Forward+ · GDScript**（AIMFORGE）
+- **Godot 4.7.2 / Forward+ · GDScript**（AIMFORGE、NEON CITY 2089）
 - **HTML / CSS / ES Modules + .NET 10 / WPF / WebView2 + Inno Setup**（BALANCE）
 - **Windows 10 / 11 x64**
 
@@ -116,5 +147,6 @@ Light-Game-Studio/
 | --- | --- | --- | --- |
 | AIMFORGE | 1.0.0 | `PASS 78/78` | 继续打磨手感与科目 |
 | BALANCE | 1.4.9 | `19/19 逻辑 · 72/72 桌面 · 18/18 安装` | 推进后续经济自由与阶段扩展 |
+| NEON CITY 2089 | 0.1.0 | `PASS 14/14` · 巡航与截图 | 打磨交通互动与漫游路线 |
 
 更多项目将在完成到可玩、可验证的状态后加入 `games/`。
