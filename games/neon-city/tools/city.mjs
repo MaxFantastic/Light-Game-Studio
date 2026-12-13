@@ -410,7 +410,17 @@ export function city({scene,atlas,mats}){
         g.cyl([s*10.3,.97,z+k*2.8],.093,.074,ice,'y',-1,10)
         g.cyl([s*10.3,.245,z+k*2.8],.137,.18,steel,'y',.31,10,.104)
       }
-      if(i%2===0)g.cyl([s*10.3,.98,z],.049,5.72,trim,'z',.63,9)
+      // Keep the signed service roads open. Every other two-post span is solid.
+      const crossing=[-10,4,12].includes(i)
+      if(i%2===0 && !crossing){
+        g.cyl([s*10.3,.98,z],.059,5.72,trim,'z',.63,12)
+        g.cyl([s*10.3,.59,z],.038,5.72,steel,'z',.53,9)
+        for(const k of [-1,1])g.cyl([s*10.3,.98,z+k*2.42],.062,.30,ice,'z',-1,9)
+      }
+      if(crossing)for(const k of [-1,1]){
+        strip(s*9.67,.028,z+2.57*k,.37,.026,.18,cyan)
+        strip(s*10.32,.216,z+2.57*k,.54,.012,.18,cyan)
+      }
     }
     for(let i=-7;i<8;i++){
       const z=19*i+6.3
@@ -426,6 +436,25 @@ export function city({scene,atlas,mats}){
       for(let j=0;j<2;j++)strip(x,.79+j*.24,z,.36,.07,.36,gold)
     }
   }
+  // Close each end of the boulevard just beyond the marked return lane.
+  for(const end of [-1,1]){
+    const z=131.52*end
+    for(let j=-4;j<=4;j++){
+      const x=2.1*j
+      box(x,.31,z,2.07,.62,.57,steel)
+      box(x,.78,z,1.98,.57,.23,trim)
+      box(x,.81,z-end*.124,1.92,.42,.04,dark)
+      strip(x,.22,z-end*.29,1.79,.048,.04,cyan)
+      for(const k of [-1,0,1])for(const d of [-1,1]){
+        tube([x+k*.49,.8,z-end*.15],[x+k*.49+end*.21,.8+d*.146,z-end*.15],.035,gold,'light',6)
+      }
+      if(j%2===0){
+        g.cyl([x,1.22,z],.084,.4,steel,'y',.44,12)
+        g.cyl([x,1.45,z],.124,.15,coral,'y',-1,12)
+        glow(x,1.47,z-end*.13,1.1,1.1,coral,1.2)
+      }
+    }
+  }
   // Elevated transit line and service bridges.
   function viaduct(z,y){
     box(0,y,z,188,1.16,4.2,dark)
@@ -436,8 +465,27 @@ export function city({scene,atlas,mats}){
       for(let j=0;j<3;j++)box(0,y+.64+.21*j,z+side*2.06,188,.04,.07,trim)
     }
     for(let j=-45;j<=45;j++){
-      box(j*2,y+.11,z, .12,1.86,4.32,steel)
+      box(j*2,y-.19,z, .12,1.62,4.32,steel)
       if(j%3===0)strip(j*2,y-.49,z+2.2,.74,.11,.13,gold)
+    }
+    // Covered termini. The outboard bumper sits beyond the 27.52 m half-train.
+    for(const side of [-1,1]){
+      const x=side*79
+      box(x,y+4.66,z,30,.42,5.72,steel)
+      box(side*93.6,y+1.31,z,.63,1.42,3.69,trim)
+      for(const k of [-1,1]){
+        const edge=z+2.38*k
+        box(x,y+.19,edge,30,1.0,.86,steel)
+        strip(x,y+4.44,edge,29,.14,.14,cyan)
+        strip(x,y+4.67,z+2.88*k,29,.13,.075,gold)
+        for(let j=0;j<7;j++){
+          const px=side*(64.5+j*4.8)
+          box(px,y+2.54,edge,.32,3.96,.29,trim)
+          strip(px,y+3.07,edge+.16*k,.15,1.77,.058,ice)
+          if(j<6)box(px+side*2.4,y+1.37,edge,4.49,1.32,.13,dark)
+        }
+        strip(side*93.21,y+1.75,z+k,.11,.22,.62,coral)
+      }
     }
     for(let i=-4;i<4;i++){
       const x=11.4+22.8*i

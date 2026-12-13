@@ -119,7 +119,7 @@ func setup(world):
 	row(col,"辉光强度",power)
 	var help=Label.new()
 	col.add_child(help)
-	decorate(help,"1–4 切换视角     R 重置     P 拍照\n空格 巡航     H 隐藏界面     Esc 返回或退出",14,Color("#bed8e7"))
+	decorate(help,"1–4 切换视角     R 重置     P 拍照     F2 逃亡\n空格 巡航     H 隐藏界面     Esc 返回或退出",14,Color("#bed8e7"))
 	panel.hide()
 
 func row(parent,text,c):
@@ -149,7 +149,10 @@ func refresh():
 	decorate(title,game.data.spots[game.index][0],35,Color.WHITE,true)
 	decorate(sector,"///   S E C T O R    0"+str(game.index+1),15,ICE,true)
 	tour.text="Ⅱ   停止巡航" if game.touring else "▶   自动巡航"
-	speaker.text="静音" if game.sound.playing else "环境音"
+	refresh_sound()
+
+func refresh_sound():
+	speaker.text="取消静音" if game.muted else "静音"
 
 func message(t):
 	toast.text=t

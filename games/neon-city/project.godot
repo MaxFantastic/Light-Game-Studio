@@ -1,6 +1,6 @@
 config_version=5
 [application]
-config/version="0.1.0"
+config/version="0.3.0"
 config/name="霓虹之城 2089"
 run/main_scene="res://city.tscn"
 config/features=PackedStringArray("4.7","Forward Plus")

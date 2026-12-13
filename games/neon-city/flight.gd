@@ -1,9 +1,10 @@
 extends CharacterBody3D
-# The camera flies at the center of this sphere. All translations use swept
-# physics queries, including wheel zoom and the endpoints of cruise segments.
+# The pilot position is eye height. Extend the collider down to 39 cm so it
+# reaches rails, bollards and low props while clearing the 36 cm kerb.
 const RADIUS=.46
-const LOWER=Vector3(-100,1.68,-132)
-const UPPER=Vector3(100,126,132)
+const HEIGHT=1.75
+var lower=Vector3(-100,1.68,-132)
+var upper=Vector3(100,126,132)
 var traffic:Array[AnimatableBody3D]=[]
 var impulse=Vector3.ZERO
 var last_hit=""
@@ -20,13 +21,18 @@ func box(body,center,extent,scale):
 	shape.size=extent*scale
 	attach(body,shape,center*scale)
 
+func set_deck(rooftop):
+	lower=Vector3(-17.5,145.68,-150.6) if rooftop else Vector3(-100,1.68,-132)
+	upper=Vector3(7.5,145.68,-123.46) if rooftop else Vector3(100,126,132)
+
 func setup(parts):
 	motion_mode=MOTION_MODE_FLOATING
 	collision_layer=4
 	collision_mask=3
-	var sphere=SphereShape3D.new()
-	sphere.radius=RADIUS
-	attach(self,sphere)
+	var capsule=CapsuleShape3D.new()
+	capsule.radius=RADIUS
+	capsule.height=HEIGHT
+	attach(self,capsule,Vector3.DOWN*(HEIGHT*.5-RADIUS))
 	var city=StaticBody3D.new()
 	city.name="Street"
 	city.collision_layer=1
@@ -50,21 +56,22 @@ func setup(parts):
 		get_parent().add_child(body)
 		traffic.append(body)
 
-func sync_vehicle(i,at):
+func sync_vehicle(i,at,angles,initial):
 	var body=traffic[i-1]
 	var step=at-body.position
-	# A lane wraps at the world edge. Never impart the teleport as velocity.
 	body.position=at
-	body.constant_linear_velocity=step*Engine.physics_ticks_per_second if step.length_squared()<1. else Vector3.ZERO
+	body.rotation=angles
+	# Mode switches change the altitude without imparting an impulse.
+	body.constant_linear_velocity=step*Engine.physics_ticks_per_second if not initial and step.length_squared()<1. else Vector3.ZERO
 
 func teleport(target):
-	position=target.clamp(LOWER,UPPER)
+	position=target.clamp(lower,upper)
 	impulse=Vector3.ZERO
 	last_hit=""
 
 func sweep(offset):
 	# Bound the length of a projected slide on rounded corners for wheel bursts.
-	var path=(position+offset).clamp(LOWER,UPPER)-position
+	var path=(position+offset).clamp(lower,upper)-position
 	var steps=maxi(1,ceili(path.length()/.45))
 	for j in steps:
 		var start=position
@@ -88,9 +95,9 @@ func step_slide(motion:Vector3):
 		if impulse.dot(normal)<0.:impulse=impulse.slide(normal)
 		var rest=hit.get_remainder()
 		motion=rest.slide(normal) if rest.dot(normal)<0. else rest
-		motion=(position+motion).clamp(LOWER,UPPER)-position
+		motion=(position+motion).clamp(lower,upper)-position
 		if motion.length_squared()<.0000001:break
-	position=position.clamp(LOWER,UPPER)
+	position=position.clamp(lower,upper)
 
 func advance(motion,dt):
 	sweep(motion+impulse*dt)

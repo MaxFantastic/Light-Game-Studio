@@ -14,7 +14,7 @@ func _initialize():
 			var c=pos[idx[i+2]]
 			if minf(minf(a.x,b.x),c.x)>101 or maxf(maxf(a.x,b.x),c.x)<-101:continue
 			if minf(minf(a.z,b.z),c.z)>133 or maxf(maxf(a.z,b.z),c.z)<-133:continue
-			if minf(minf(a.y,b.y),c.y)>127 or maxf(maxf(a.y,b.y),c.y)<1.:continue
+			if minf(minf(a.y,b.y),c.y)>127 or maxf(maxf(a.y,b.y),c.y)<.38:continue
 			# Skip degenerate faces and tiny decorative trim.
 			if (b-a).cross(c-a).length_squared()<.000016:continue
 			faces.append(a)
