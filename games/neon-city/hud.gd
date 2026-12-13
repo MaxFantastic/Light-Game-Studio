@@ -119,7 +119,7 @@ func setup(world):
 	row(col,"辉光强度",power)
 	var help=Label.new()
 	col.add_child(help)
-	decorate(help,"1–4 切换视角     R 重置     P 拍照\n空格 巡航     H 隐藏界面     Esc 返回或退出",14,Color("#bed8e7"))
+	decorate(help,"1–4 切换视角     R 重置     P 拍照     F2 逃亡\n空格 巡航     H 隐藏界面     Esc 返回或退出",14,Color("#bed8e7"))
 	panel.hide()
 
 func row(parent,text,c):

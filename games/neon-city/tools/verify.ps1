@@ -46,6 +46,9 @@ if ($Play) {
     exit 0
 }
 Invoke-GameCheck 'collision' @('--headless','--fixed-fps','240','--quit-after','800','--script','res://check_flight.gd') 'Flight checks 14/14'
+$campaign = @('--headless','--fixed-fps','240','--quit-after','36000','--script','res://check_escape.gd','--','--escape-check')
+Invoke-GameCheck 'story' $campaign 'Escape checks 57/57'
+Invoke-GameCheck 'escape' ($campaign + @('--walk')) 'Escape checks 24/24'
 if (-not $HeadlessOnly) {
     $before = [DateTime]::UtcNow
     Invoke-GameCheck 'cruise' ($render + @('--quit-after','9000','--','--verify','--live','--short')) 'Cruise benchmark:'
@@ -55,4 +58,4 @@ if (-not $HeadlessOnly) {
     }
     Write-Host 'PASS in-game captures'
 }
-Write-Host "PASS 14/14 flight checks. Logs: $artifacts"
+Write-Host "PASS 14 flight, 57 story and 24 route checks. Logs: $artifacts"

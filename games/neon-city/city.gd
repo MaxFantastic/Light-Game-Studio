@@ -12,6 +12,8 @@ var road=ShaderMaterial.new()
 var rain=MeshInstance3D.new()
 var post=ShaderMaterial.new()
 var hud=preload("res://hud.gd").new()
+var sandbox_only=false
+var story
 var pilot=preload("res://flight.gd").new()
 var wheel=Vector3.ZERO
 var capture_mode=false
@@ -132,6 +134,11 @@ func _ready():
 		for i in [0,1]:
 			var mat=district.get_child(0).get_surface_override_material(i)
 			mat.set_shader_parameter("env_atlas",atlas)
+
+	if not sandbox_only and not verify and not capture_mode and "--roam" not in OS.get_cmdline_user_args():
+		story=preload("res://escape.gd").new()
+		add_child(story)
+		story.setup(self,"--escape-check" in OS.get_cmdline_user_args())
 
 # Six 90-degree views, packed in two rows. Exclude traffic and precipitation.
 func capture_probe():
@@ -306,6 +313,13 @@ func turn(v):
 	cam.rotation.y+=v.x
 
 func _unhandled_input(e):
+	if story:
+		if story.active:
+			story.handle(e)
+			return
+		if e is InputEventKey and e.pressed and not e.echo and e.keycode==KEY_F2:
+			story.resume()
+			return
 	if e is InputEventMouseButton:
 		if e.button_index==MOUSE_BUTTON_LEFT:drag=e.pressed
 		if e.pressed and e.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
@@ -384,6 +398,8 @@ func toggle_trace(on):
 
 func _physics_process(dt):
 	if capture_mode:return
+	var escape=story!=null and story.active
+	if escape and story.menu!="":return
 	elapsed+=dt
 	for i in range(1,data.parts.size()):
 		var part=data.parts[i]
@@ -396,6 +412,7 @@ func _physics_process(dt):
 		else:
 			if part.dx!=0:x=wrapf(x,-67,67)
 			z=wrapf(z,-132.5,132.5)
+			if escape and y<2. and part.dz!=0:y+=2.18
 			y+=sin(elapsed*1.7+p[2])*.065
 			obj.rotation.z=.011*sin(elapsed+p[2]*.5)
 		obj.position=Vector3(x,y,z)
@@ -407,6 +424,9 @@ func _physics_process(dt):
 			var target=models[id+(FAR_OFFSET if distance>cutoff else 0)]
 			if obj.mesh!=target:obj.mesh=target
 			if i in footprints:footprints[i].position=Vector3(x,.016,z)
+	if escape:
+		story.tick(dt)
+		return
 	var movement=wheel
 	wheel=Vector3.ZERO
 	if not hud.panel.visible and not verify:
@@ -454,7 +474,9 @@ func _process(delta):
 				if vp.scaling_3d_scale>=cap-.001:vp.msaa_3d=Viewport.MSAA_4X
 				else:vp.scaling_3d_scale=minf(vp.scaling_3d_scale*1.06,cap)
 				fast=0
-	hud.compass.queue_redraw()
+	if story and story.active:
+		story.screen.queue_redraw()
+	else:hud.compass.queue_redraw()
 	if verify:check_game()
 
 func check_game():

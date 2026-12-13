@@ -20,6 +20,7 @@ func sweep(start,motion):
 
 func run():
 	game=load("res://city.tscn").instantiate()
+	game.sandbox_only=true
 	root.add_child(game)
 	pilot=game.pilot
 	game.hud.panel.show()
